@@ -8,6 +8,6 @@ Su Balthasar c'è un server nuovo, per la rete di casa: *Insurgency: Sandstorm*,
 
 **Il resto del pannello.** Gli scenari delle 13 mappe, di giorno o di notte, con mutator e rotazione; tutte le regole delle nove modalità, modificabili anche a partita in corso e senza riavvii; la cronaca della battaglia dal vivo, con obiettivi e round; statistiche, console RCON e diagnostica con tick, CPU e temperatura.
 
-Il server si raggiunge solo dalla rete di casa, e per giocare serve una propria copia del gioco nella stessa versione.
+Il codice del pannello e il reverse engineering sono liberi, sotto licenza GPL-3.0, sul [repository GitHub](https://github.com/Indr1d-C0ld/Sandstorm_LAN), con la descrizione completa e altre schermate. Il server si raggiunge solo dalla rete di casa, e per giocare serve una propria copia del gioco nella stessa versione.
 
 Nelle immagini: la pagina dal vivo durante una battaglia da 80 bot; la libreria delle battaglie; i parametri del singolo soldato; la diagnostica.
