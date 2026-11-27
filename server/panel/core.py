@@ -1,0 +1,775 @@
+"""Controller del pannello: server sotto Wine, configurazione, stato dal vivo, storico, metriche."""
+from __future__ import annotations
+
+import asyncio
+import collections
+import copy
+import json
+import logging
+import os
+import re
+import secrets
+import time
+
+from . import ini as INI
+from . import logtail as LT
+from .ai import AiCatalog
+from .botskill import BotSkill
+from .config import Config
+from .gamedata import SCOPES, GameData
+from .history import History
+from .rcon import Rcon, RconError, parse_listplayers, parse_property
+from .supervisor import Supervisor, find_server_pid
+from .sysmon import ProcSampler, SystemSampler
+
+log = logging.getLogger("sandlan.core")
+
+POLL_S = 3.0
+MAPCYCLE = "MapCycleSandLAN"
+TEAM_SECURITY, TEAM_INSURGENTS = 0, 1
+TEAM_NAMES = {0: "Sicurezza", 1: "Insorgenti", 255: "nessuno"}
+POST_STATES = ("GameOver", "WaitingPostMatch")      # stati osservati: …RoundActive, RoundWon, PostRound
+URL_SAFE = re.compile(r"^[A-Za-z0-9_.\-]+$")
+
+
+class PanelError(Exception):
+    def __init__(self, msg, status=400):
+        super().__init__(msg)
+        self.status = status
+
+
+def _bool(v) -> bool:
+    return v in (True, 1, "1", "true", "True", "on")
+
+
+class Controller:
+    def __init__(self, cfg: Config):
+        self.cfg = cfg
+        self.gd = GameData()
+        self.ai = AiCatalog()
+        self.bs = BotSkill(cfg.game_root)
+        self.booted_bs = ""                # impronta del pak del soldato con cui è partito il server
+        self._bs_meta = None
+        os.makedirs(cfg.data_dir, exist_ok=True)
+        self.rcon_pw = self._secret("rcon_password")
+        g = cfg["game"]
+        self.sup = Supervisor(int(g["port"]), self.wine_env(), cfg["log_lines"],
+                              on_line=self._on_sup_line, on_exit=self._on_exit)
+        self.rcon = Rcon("127.0.0.1", int(g["rcon_port"]), self.rcon_pw)
+        self.tail = LT.LogTail(self.log_path(), self._on_log_line)
+        self.hist = History(os.path.join(cfg.data_dir, "sandlan.db"))
+        self.proc_s, self.sys_s = ProcSampler(), SystemSampler()
+        self.clients: set = set()
+        self.state = "stopped"             # stopped | starting | running | stopping | crashed
+        self.state_since = time.time()
+        self.session_id = None
+        self.live: dict = self._empty_live()
+        self.match: dict | None = None
+        self.metrics: collections.deque = collections.deque(maxlen=2400)   # ~2 h a 3 s
+        self.events: collections.deque = collections.deque(maxlen=300)
+        self.loglines: collections.deque = collections.deque(maxlen=cfg["log_lines"])
+        self.booted_ini = ""               # Game.ini con cui è partito il server
+        self.pending: dict | None = None   # scenario richiesto (per sapere luce/mutator)
+        self._last_rcon_mark = None
+        self._poll_task = None
+        self._lock = asyncio.Lock()
+        self._mode_checked = 0.0
+        self._last_sys = None
+
+    # ------------------------------------------------------------------ utilità
+    def _secret(self, name: str) -> str:
+        path = os.path.join(self.cfg.data_dir, name)
+        if os.path.isfile(path):
+            with open(path) as f:
+                return f.read().strip()
+        val = secrets.token_hex(12)
+        with open(path, "w") as f:
+            f.write(val)
+        os.chmod(path, 0o600)
+        return val
+
+    @property
+    def gcfg(self) -> dict:
+        return self.cfg["game"]
+
+    @property
+    def session(self) -> dict:
+        return self.cfg["session"]
+
+    def wine_env(self) -> dict:
+        g = self.cfg["game"]
+        return {"WINEPREFIX": os.path.expanduser(g["wineprefix"]), "WINEDEBUG": "-all",
+                "WINEDLLOVERRIDES": "mscoree,mshtml="}
+
+    def exe_path(self) -> str:
+        return os.path.join(self.cfg.game_root, self.gcfg["exe"])
+
+    def installed(self) -> bool:
+        return os.path.isfile(self.exe_path())
+
+    def log_path(self) -> str:
+        return os.path.join(self.cfg.game_root, "Insurgency", "Saved", "Logs", "Insurgency.log")
+
+    def config_dir(self) -> str:
+        return os.path.join(self.cfg.game_root, "Insurgency", "Saved", "Config", "WindowsServer")
+
+    def _empty_live(self) -> dict:
+        return {"scenario": None, "mode": None, "lighting": None, "match_state": None, "round": None,
+                "players": [], "humans": 0, "bots": 0, "tick": None, "cpu": None, "rss_mb": None,
+                "objectives": {}, "since": None}
+
+    def set_state(self, st: str):
+        if st != self.state:
+            self.state, self.state_since = st, time.time()
+            self.broadcast_status()
+
+    # ------------------------------------------------------------------ ciclo di vita
+    @property
+    def _resume_flag(self) -> str:
+        return os.path.join(self.cfg.data_dir, "resume_server")
+
+    async def startup(self):
+        self._poll_task = asyncio.create_task(self._poll_loop())
+        pid = find_server_pid(int(self.gcfg["port"]))
+        if pid:                                    # pannello riavviato con il server acceso
+            self.sup.adopt(pid)
+            self.tail.start(fresh=False)
+            self.set_state("starting")
+            log.info("server di gioco già acceso (PID %s): ripreso", pid)
+            return
+        resume = os.path.exists(self._resume_flag)
+        if resume:
+            os.remove(self._resume_flag)
+        if (resume or self.cfg.get("autostart")) and self.installed():
+            try:
+                await self.start()
+                log.info("server di gioco riavviato (%s)", "ripresa" if resume else "avvio automatico")
+            except PanelError as e:
+                log.error("avvio automatico non riuscito: %s", e)
+
+    async def shutdown(self):
+        if self._poll_task:
+            self._poll_task.cancel()
+        if self.sup.running:
+            with open(self._resume_flag, "w") as f:
+                f.write(str(time.time()))
+        await self.stop()
+        await self.rcon.close()
+
+    # ------------------------------------------------------------------ validazione
+    def validate_session(self, patch: dict) -> dict:
+        gd = self.gd
+        out = copy.deepcopy(self.session)
+        for k, v in (patch or {}).items():
+            out[k] = copy.deepcopy(v)
+        if out["scenario"] not in gd.scenarios:
+            raise PanelError(f"scenario sconosciuto: {out['scenario']}")
+        if out.get("lighting") not in gd.lighting:
+            out["lighting"] = "Day"
+        out["hardcore"] = _bool(out.get("hardcore")) and gd.scenarios[out["scenario"]]["mode"] == "INSCheckpointGameMode"
+        try:
+            out["maxplayers"] = max(1, min(32, int(out.get("maxplayers", 8))))
+        except (TypeError, ValueError):
+            raise PanelError("giocatori massimi non validi")
+        out["mutators"] = [m for m in (out.get("mutators") or []) if m in gd.mutators]
+        rot = []
+        for r in out.get("rotation") or []:
+            if isinstance(r, str):
+                r = {"scenario": r}
+            if r.get("scenario") in gd.scenarios:
+                rot.append({"scenario": r["scenario"], "lighting": r.get("lighting") if r.get("lighting") in gd.lighting else "Day",
+                            "hardcore": _bool(r.get("hardcore")) and gd.scenarios[r["scenario"]]["mode"] == "INSCheckpointGameMode"})
+        out["rotation"] = rot[:64]
+        out["rotation_enabled"] = _bool(out.get("rotation_enabled"))
+        out["game_password"] = str(out.get("game_password") or "")[:40]
+        if out["game_password"] and not URL_SAFE.match(out["game_password"]):
+            raise PanelError("password di gioco: solo lettere, cifre, punto, trattino e trattino basso")
+        out["extra_url"] = str(out.get("extra_url") or "").strip()[:400]
+        if out["extra_url"] and not out["extra_url"].startswith("?"):
+            out["extra_url"] = "?" + out["extra_url"]
+        if re.search(r"[\s\"']", out["extra_url"]):
+            raise PanelError("opzioni URL extra: niente spazi o virgolette")
+        ov = {}
+        for scope, props in (out.get("overrides") or {}).items():
+            if scope not in SCOPES and scope not in gd.modes:
+                continue
+            clean = {}
+            for k, v in (props or {}).items():
+                if v is None or v == "":
+                    continue
+                try:
+                    clean[k] = gd.check_value(scope, k, v)
+                except ValueError as e:
+                    raise PanelError(str(e))
+            if clean:
+                ov[scope] = clean
+        out["overrides"] = ov
+        try:
+            out["ai"] = self.ai.validate(out.get("ai") or {})
+        except ValueError as e:
+            raise PanelError(str(e))
+        try:
+            out["botskill"] = self.bs.validate(out.get("botskill"))
+        except ValueError as e:
+            raise PanelError(str(e))
+        if out.get("ai_preset") not in self.ai.presets and out.get("ai_preset") != "personalizzato":
+            out["ai_preset"] = "personalizzato"
+        self._check_bots(out)
+        return out
+
+    def estimate_bots(self, s: dict, sid: str | None = None, hardcore=None) -> int:
+        sid = sid or s["scenario"]
+        cls = self.gd.mode_class(sid, s.get("hardcore") if hardcore is None else hardcore)
+        eff = self.gd.effective_overrides(s.get("overrides") or {}, cls)
+
+        def num(name):
+            v = eff.get(name)
+            if v is None:
+                p = self.gd.prop(cls, name)
+                v = p["default"] if p else 0
+            try:
+                return int(float(v))
+            except ValueError:
+                return 0
+        if self.gd.is_coop(cls):
+            enemies = max(num("SoloEnemies"), num("MaximumEnemies") if s.get("maxplayers", 1) > 1 else 0)
+            return num("FriendlyBotQuota") + enemies
+        bots = eff.get("bBots", (self.gd.prop(cls, "bBots") or {}).get("default", "False"))
+        return 2 * num("BotQuota") if str(bots).lower() == "true" else 0
+
+    def _check_bots(self, s: dict):
+        lim = self.cfg["limits"]
+        n = self.estimate_bots(s)
+        if n > int(lim["bots_max"]):
+            raise PanelError(f"troppi bot: circa {n}, il massimo impostato è {lim['bots_max']} "
+                             f"(consigliati fino a {lim['bots_recommended']})")
+
+    def save_session(self, patch: dict) -> dict:
+        s = self.validate_session(patch)
+        self.cfg.replace("session", s)
+        self.broadcast({"t": "settings", "session": self.public_session()})
+        return s
+
+    def public_session(self) -> dict:
+        s = copy.deepcopy(self.session)
+        s["has_password"] = bool(s.pop("game_password", ""))
+        s["bots_estimate"] = self.estimate_bots(self.session)
+        return s
+
+    # ------------------------------------------------------------------ file e riga di comando
+    def game_ini_sections(self, s: dict | None = None) -> dict:
+        s = s or self.session
+        sec = {}
+        for cls in self.gd.modes:
+            vals = self.gd.effective_overrides(s.get("overrides") or {}, cls)
+            if vals:
+                sec[f"/Script/Insurgency.{cls}"] = vals
+        for name, vals in (s.get("ai") or {}).items():
+            sec.setdefault(name, {}).update(vals)
+        return sec
+
+    def engine_ini_sections(self) -> dict:
+        sec = {}
+        tr = int(self.gcfg.get("tick_rate") or 0)
+        if tr:
+            sec["/Script/OnlineSubsystemUtils.IpNetDriver"] = {"NetServerMaxTickRate": tr}
+        return sec
+
+    def mapcycle_lines(self, s: dict | None = None) -> list[str]:
+        s = s or self.session
+        entries = [{"scenario": s["scenario"], "lighting": s["lighting"], "hardcore": s["hardcore"]}]
+        if s["rotation_enabled"]:
+            entries += [r for r in s["rotation"] if r != entries[0]]
+        out = []
+        for e in entries:
+            bits = [f'Scenario="{e["scenario"]}"', f'Lighting="{e["lighting"]}"']
+            if e.get("hardcore"):
+                bits.append('Mode="CheckpointHardcore"')
+            out.append("(" + ",".join(bits) + ")")
+        return out
+
+    def write_files(self, s: dict | None = None) -> str:
+        s = s or self.session
+        cdir = self.config_dir()
+        game = INI.render(self.game_ini_sections(s))
+        INI.write(os.path.join(cdir, "Game.ini"), self.game_ini_sections(s))
+        INI.write(os.path.join(cdir, "Engine.ini"), self.engine_ini_sections())
+        try:
+            self.booted_bs = self.bs.write_pak(s.get("botskill") or {})
+        except (OSError, ValueError) as e:
+            raise PanelError(f"pak del soldato non creato: {e}", 500)
+        mc = os.path.join(self.cfg.game_root, "Insurgency", "Config", "Server", MAPCYCLE + ".txt")
+        os.makedirs(os.path.dirname(mc), exist_ok=True)
+        with open(mc, "w", encoding="utf-8", newline="\r\n") as f:
+            f.write("\n".join(self.mapcycle_lines(s)) + "\n")
+        return game
+
+    def build_url(self, s: dict | None = None, entry: dict | None = None, with_overrides=False) -> str:
+        s = s or self.session
+        e = entry or {"scenario": s["scenario"], "lighting": s["lighting"], "hardcore": s["hardcore"]}
+        sc = self.gd.scenario(e["scenario"])
+        opts = [f"Scenario={e['scenario']}", f"MaxPlayers={s['maxplayers']}"]
+        if e.get("lighting") and e["lighting"] != "Day":
+            opts.append(f"Lighting={e['lighting']}")
+        if e.get("hardcore"):
+            opts.append("Game=CheckpointHardcore")
+        if s.get("game_password"):
+            opts.append(f"Password={s['game_password']}")
+        if s.get("mutators"):
+            opts.append("Mutators=" + ",".join(s["mutators"]))
+        if with_overrides:
+            cls = self.gd.mode_class(e["scenario"], e.get("hardcore"))
+            for k, v in self.gd.effective_overrides(s.get("overrides") or {}, cls).items():
+                if URL_SAFE.match(str(v)):
+                    opts.append(f"{k}={v}")
+        return sc["level"] + "?" + "?".join(opts) + (s.get("extra_url") or "")
+
+    def argv(self, url: str) -> list[str]:
+        g = self.gcfg
+        a = []
+        if int(g.get("nice") or 0):
+            a += ["nice", "-n", str(int(g["nice"]))]
+        a += [g["wine"], g["exe"], url, f"-Port={g['port']}", f"-QueryPort={g['query_port']}", "-log",
+              f"-hostname={self.cfg['server_name']}", "-NoEAC", "-Rcon", f"-RconPassword={self.rcon_pw}",
+              f"-RconListenPort={g['rcon_port']}", "-RconListenAddress=127.0.0.1", f"-MapCycle={MAPCYCLE}"]
+        if g.get("log_filters"):
+            a.append(f"-LogCmds={g['log_filters']}")
+        return a + list(g.get("extra_args") or [])
+
+    def preview(self) -> dict:
+        s = self.session
+        url = self.build_url(s)
+        argv = [a.replace(self.rcon_pw, "••••") for a in self.argv(url)]   # la password RCON non si mostra
+        return {"url": url, "argv": argv, "game_ini": INI.render(self.game_ini_sections(s)),
+                "engine_ini": INI.render(self.engine_ini_sections()), "mapcycle": self.mapcycle_lines(s),
+                "travel_url": self.build_url(s, with_overrides=True),
+                "botskill": s.get("botskill") or {}, "botskill_pak": not BotSkill.is_empty(s.get("botskill") or {}),
+                "restart_needed": self.restart_needed()}
+
+    def restart_needed(self) -> bool:
+        """Impostazioni che un travel non applica (sezioni IA fuori dalle modalità, tick)."""
+        if not self.sup.running:
+            return False
+        return (INI.render(self.game_ini_sections()) != self.booted_ini
+                or BotSkill.digest(self.session.get("botskill") or {}) != self.booted_bs)
+
+    def botskill_meta(self) -> dict:
+        if self._bs_meta is None:
+            self._bs_meta = self.bs.meta()
+        return self._bs_meta
+
+    # ------------------------------------------------------------------ server
+    async def start(self):
+        async with self._lock:
+            if not self.installed():
+                raise PanelError(f"server non trovato in {self.cfg.game_root}")
+            if self.sup.running:
+                raise PanelError("il server è già avviato", 409)
+            s = self.validate_session({})
+            self.booted_ini = self.write_files(s)
+            url = self.build_url(s)
+            self.pending = {"scenario": s["scenario"], "lighting": s["lighting"], "hardcore": s["hardcore"],
+                            "mutators": list(s["mutators"])}
+            self.live = self._empty_live()
+            self.match = None
+            self._last_rcon_mark = None
+            self.set_state("starting")
+            await self.rcon.close()
+            try:
+                await self.sup.start(self.argv(url), cwd=self.cfg.game_root)
+            except (OSError, RuntimeError) as e:
+                self.set_state("stopped")
+                raise PanelError(f"avvio non riuscito: {e}", 500)
+            self.session_id = self.hist.session_start(" ".join(self.sup.cmdline))
+            self.tail.start(fresh=True)
+            self.event("panel", f"avvio del server: {self.gd.scenarios[s['scenario']]['title']}")
+
+    async def stop(self):
+        if not self.sup.running:
+            return
+        self.set_state("stopping")
+        self._close_match("server fermato")
+        await self.rcon.close()
+        await self.sup.stop(float(self.gcfg.get("stop_timeout", 15)))
+
+    async def restart(self):
+        await self.stop()
+        await asyncio.sleep(1)
+        await self.start()
+
+    def _on_exit(self, code, requested):
+        self.tail.stop()
+        self._close_match("server terminato")
+        self.hist.session_end(self.session_id, "fermato" if requested else f"uscito ({code})")
+        self.session_id = None
+        self.live = self._empty_live()
+        self.set_state("stopped" if requested else "crashed")
+        if not requested:
+            self.event("panel", "il server è terminato da solo: controlla il log")
+        asyncio.ensure_future(self.rcon.close())
+
+    def _on_sup_line(self, item):
+        self.loglines.append(item)
+        self.broadcast({"t": "log", "line": item}, admin_only=True)
+
+    # ------------------------------------------------------------------ comandi
+    async def command(self, cmd: str) -> str:
+        if not self.sup.running:
+            raise PanelError("il server non è avviato", 409)
+        try:
+            return await self.rcon.command(cmd)
+        except RconError as e:
+            raise PanelError(f"RCON: {e}", 502)
+
+    async def travel(self, entry: dict, apply_overrides=True):
+        """Cambia scenario subito (le proprietà delle modalità passano nell'URL)."""
+        sc = self.gd.scenario(entry.get("scenario", ""))
+        if not sc:
+            raise PanelError("scenario sconosciuto")
+        e = {"scenario": sc["id"], "lighting": entry.get("lighting") or "Day",
+             "hardcore": _bool(entry.get("hardcore")) and sc["mode"] == "INSCheckpointGameMode"}
+        url = self.build_url(self.session, e, with_overrides=apply_overrides)
+        self.pending = dict(e, mutators=list(self.session["mutators"]))
+        out = await self.command("travel " + url)
+        self.event("panel", f"cambio scenario: {sc['title']}" + (" (notte)" if e["lighting"] == "Night" else ""))
+        return out
+
+    async def next_scenario(self):
+        s = self.session
+        rot = [{"scenario": s["scenario"], "lighting": s["lighting"], "hardcore": s["hardcore"]}] + \
+            [r for r in s["rotation"] if r.get("scenario") != s["scenario"]]
+        cur = self.live.get("scenario")
+        idx = next((i for i, r in enumerate(rot) if r["scenario"] == cur), -1)
+        return await self.travel(rot[(idx + 1) % len(rot)])
+
+    async def set_live_property(self, name: str, value: str) -> str:
+        cls = self.live.get("mode")
+        if cls and cls in self.gd.modes:
+            try:
+                value = self.gd.check_value(cls, name, value)
+            except ValueError as e:
+                raise PanelError(str(e))
+        elif not re.match(r"^\w+$", name):
+            raise PanelError("nome di proprietà non valido")
+        out = await self.command(f"gamemodeproperty {name} {value}")
+        self.event("panel", f"{name} = {value} (fino al cambio di scenario)")
+        return out
+
+    async def live_properties(self, flt: str = "") -> list[dict]:
+        if flt and not re.match(r"^\w+$", flt):
+            raise PanelError("filtro non valido")
+        text = await self.command("listgamemodeproperties" + (f" {flt}" if flt else ""))
+        out = []
+        for line in text.splitlines():
+            m = re.match(r"^(\w+) = (.*) \(([^,()]+), ([^()]+)\)\s*$", line)
+            if m:
+                out.append({"name": m.group(1), "value": m.group(2), "type": m.group(3), "config": "Config" in m.group(4)})
+        return out
+
+    # ------------------------------------------------------------------ eventi e log
+    def event(self, kind: str, text: str, t: float | None = None, **extra):
+        ev = {"t": t or time.time(), "kind": kind, "text": text}
+        ev.update(extra)
+        self.events.append(ev)
+        if self.match is not None and kind != "rcon":
+            self.match["events"].append(ev)
+            if len(self.match["events"]) > 600:
+                del self.match["events"][:100]
+        self.broadcast({"t": "event", "event": ev})
+
+    def _on_log_line(self, line: str):
+        rec = LT.parse_line(line)
+        item = {"ts": rec["t"] if rec else time.time(), "src": "log", "text": line}
+        self.loglines.append(item)
+        self.broadcast({"t": "log", "line": item}, admin_only=True)
+        if not rec:
+            return
+        ev = LT.classify(rec)
+        if not ev:
+            return
+        k, a, t = ev["kind"], ev["args"], ev["t"]
+        if k == "rcon":
+            self._tick_from(rec)
+        elif k == "state":
+            self.live["match_state"] = a[1]
+            if a[1] == "RoundActive" and a[0] == "PreRound":
+                n = (self.live.get("round") or 0) + 1
+                self.live["round"] = n
+                if self.match is not None:
+                    self.match["rounds"].append({"round": n, "start": t})
+                self.event("round", f"round {n}: combattimento", t)
+            elif a[1] == "RoundWon":
+                asyncio.ensure_future(self._round_result(t))
+            elif a[1] in POST_STATES:
+                self.event("state", "fine partita", t)
+                asyncio.ensure_future(self._after_match())
+        elif k == "round_start":
+            self.live["round"] = int(a[0])
+            if self.match:
+                self.match["rounds"].append({"round": int(a[0]), "start": t})
+            self.event("round", f"round {a[0]} iniziato", t)
+        elif k == "round_over":
+            team = int(a[1])
+            if self.match:
+                r = next((x for x in reversed(self.match["rounds"]) if x["round"] == int(a[0])), None)
+                if not r:
+                    r = {"round": int(a[0]), "start": None}
+                    self.match["rounds"].append(r)
+                r.update({"end": t, "winner": team, "reason": a[2]})
+            self.event("round", f"round {a[0]} vinto da {TEAM_NAMES.get(team, team)} ({a[2]})", t, team=team)
+        elif k == "objective":
+            name, old, new = a[0], int(a[1]), int(a[2])
+            self.live["objectives"][name] = new
+            if old != new and old != 255:
+                if self.match:
+                    self.match["objectives"].append({"t": t, "name": name, "from": old, "to": new})
+                self.event("objective", f"obiettivo {name}: {TEAM_NAMES.get(old, old)} → {TEAM_NAMES.get(new, new)}",
+                           t, team=new)
+        elif k == "scenario":
+            self._open_match(a[0], t)
+        elif k == "world":
+            if "/Transition" not in a[0]:
+                self.event("world", "mappa caricata: " + a[0].rsplit("/", 1)[-1].split(".")[0], t)
+        elif k == "travel":
+            self._close_match("cambio scenario")
+        elif k == "kill":
+            self._on_kill(a, t)
+        elif k == "join":
+            self.event("join", f"entrato: {a[0]}", t)
+        elif k == "leave":
+            self.event("join", f"uscito: {a[0]}", t)
+
+    def _tick_from(self, rec: dict):
+        """Tick reale dai contatori di frame delle righe LogRcon (una ogni POLL_S)."""
+        prev, self._last_rcon_mark = self._last_rcon_mark, (rec["t"], rec["frame"])
+        if not prev:
+            return
+        dt = rec["t"] - prev[0]
+        if 1.0 <= dt <= 12.0:
+            tick = ((rec["frame"] - prev[1]) % 1000) / dt
+            if 0 < tick < 200:
+                self.live["tick"] = round(tick, 1)
+                if self.match is not None:
+                    self.match["ticks"].append(tick)
+
+    def _on_kill(self, a, t):
+        killer, victim, weapon = a
+        killer = re.sub(r"^\W+", "", killer).strip()
+        humans = {p["name"] for p in self.live.get("players", []) if not p["bot"]}
+        if self.match is not None:
+            k = self.match["kills"]
+            k["total"] += 1
+            if killer in humans:
+                k["human_kills"] += 1
+                k["weapons"][weapon] = k["weapons"].get(weapon, 0) + 1
+            if victim in humans:
+                k["human_deaths"] += 1
+        if killer in humans or victim in humans:
+            self.event("kill", f"{killer} ha ucciso {victim} ({weapon})", t)
+
+    # ------------------------------------------------------------------ partite (storico)
+    def _open_match(self, scenario: str, t: float):
+        self._close_match("nuovo scenario")
+        p = self.pending if self.pending and self.pending.get("scenario") == scenario else {}
+        sc = self.gd.scenario(scenario) or {"level": "?", "mode": None}
+        mode = "INSCheckpointHardcoreGameMode" if p.get("hardcore") else sc.get("mode")
+        self.live.update({"scenario": scenario, "mode": mode, "lighting": p.get("lighting") or "Day",
+                          "round": None, "objectives": {}, "since": t})
+        self.match = {"started": t, "scenario": scenario, "level": sc.get("level"), "mode": mode,
+                      "lighting": p.get("lighting") or "Day", "mutators": p.get("mutators") or [],
+                      "rounds": [], "objectives": [], "events": [], "players": {}, "ticks": [], "cpus": [],
+                      "rss_peak": 0, "bots_peak": 0, "humans_peak": 0,
+                      "kills": {"total": 0, "human_kills": 0, "human_deaths": 0, "weapons": {}},
+                      "settings": {"overrides": self.gd.effective_overrides(self.session.get("overrides") or {}, mode)
+                                   if mode else {}, "ai_preset": self.session.get("ai_preset")}}
+        self.pending = None
+        self._mode_checked = 0
+        self.event("scenario", "scenario: " + (self.gd.scenarios.get(scenario, {}).get("title") or scenario), t)
+        self.broadcast_live()
+
+    def human_team(self, scenario: str | None) -> int:
+        sc = self.gd.scenario(scenario or "") or {}
+        if sc.get("side") == "security" and self.gd.is_coop(sc.get("mode")):
+            return TEAM_SECURITY
+        return TEAM_INSURGENTS          # si gioca sempre da insorgenti
+
+    def _close_match(self, why: str):
+        m, self.match = self.match, None
+        if not m:
+            return
+        ended = time.time()
+        if ended - m["started"] < 60:
+            return
+        team = self.human_team(m["scenario"])
+        wins = sum(1 for r in m["rounds"] if r.get("winner") == team)
+        losses = sum(1 for r in m["rounds"] if r.get("winner") not in (None, team, 255))
+        result = "win" if wins > losses else "loss" if losses > wins else ("draw" if wins else "unfinished")
+        ticks, cpus = m["ticks"], m["cpus"]
+        players = sorted(m["players"].values(), key=lambda p: -p.get("score", 0))
+        rec = {"started": m["started"], "ended": ended, "scenario": m["scenario"], "level": m["level"],
+               "mode": m["mode"], "lighting": m["lighting"], "mutators": m["mutators"], "result": result,
+               "rounds": m["rounds"], "objectives": m["objectives"], "players": players, "kills": m["kills"],
+               "bots_peak": m["bots_peak"], "humans_peak": m["humans_peak"],
+               "tick_avg": round(sum(ticks) / len(ticks), 1) if ticks else None,
+               "tick_min": round(min(ticks), 1) if ticks else None,
+               "cpu_avg": round(sum(cpus) / len(cpus), 1) if cpus else None,
+               "cpu_peak": round(max(cpus), 1) if cpus else None, "rss_peak": m["rss_peak"],
+               "settings": dict(m["settings"], why=why, human_team=team), "events": m["events"][-400:]}
+        try:
+            self.hist.add_match(rec)
+            self.broadcast({"t": "history_changed"})
+        except Exception:
+            log.exception("salvataggio della partita")
+
+    async def _round_result(self, t: float):
+        """Fine round (RoundWon): il vincitore si legge da LastWinningTeam via RCON."""
+        try:
+            team = int(parse_property(await self.rcon.command("gamemodeproperty LastWinningTeam")) or 255)
+        except (RconError, ValueError, TypeError):
+            team = 255
+        n = self.live.get("round") or 1
+        if self.match is not None:
+            r = next((x for x in reversed(self.match["rounds"]) if x["round"] == n), None)
+            if not r:
+                r = {"round": n, "start": None}
+                self.match["rounds"].append(r)
+            r.update({"end": t, "winner": team})
+        mine = team == self.human_team(self.live.get("scenario"))
+        self.event("round", f"round {n} vinto da {TEAM_NAMES.get(team, team)}" +
+                   (" — vittoria!" if mine else " — sconfitta" if team in (0, 1) else ""), t, team=team)
+
+    async def _after_match(self):
+        """Fine partita: se le impostazioni sono cambiate dall'avvio, il pannello sceglie il prossimo
+        scenario con l'URL completo (il ciclo interno del server userebbe i valori vecchi)."""
+        if not self.restart_needed() and not self._url_overrides_changed():
+            return
+        await asyncio.sleep(8)
+        if self.state == "running" and self.live.get("match_state") in POST_STATES:
+            try:
+                if self.session["rotation_enabled"]:
+                    await self.next_scenario()
+                else:
+                    await self.travel({"scenario": self.session["scenario"], "lighting": self.session["lighting"],
+                                       "hardcore": self.session["hardcore"]})
+            except PanelError as e:
+                log.warning("cambio scenario a fine partita: %s", e)
+
+    def _url_overrides_changed(self) -> bool:
+        return INI.render(self.game_ini_sections()) != self.booted_ini
+
+    # ------------------------------------------------------------------ stato dal vivo
+    async def _poll_loop(self):
+        while True:
+            try:
+                await self._poll_once()
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                log.exception("poll")
+            await asyncio.sleep(POLL_S)
+
+    async def _poll_once(self):
+        sysm = self.sys_s.sample()
+        self._last_sys = sysm
+        if not self.sup.running:
+            if self.state in ("running", "starting"):
+                self.set_state("stopped")
+            self.proc_s.sample(None)
+            self.broadcast({"t": "sys", "sys": sysm}, admin_only=True)
+            return
+        if self.state in ("stopped", "crashed"):      # acceso fuori dal pannello o stato incoerente
+            self.set_state("starting")
+        procm = self.proc_s.sample(self.sup.pid) or {}
+        try:
+            text = await self.rcon.command("listplayers")
+        except RconError:
+            if self.state == "running" and time.time() - self.state_since > 20:
+                self.event("panel", "RCON non risponde")
+            text = None
+        if text is not None:
+            if self.state == "starting":
+                self.set_state("running")
+                self.event("panel", "server pronto")
+            players = parse_listplayers(text)
+            self.live["players"] = [p for p in players if not p["bot"]]
+            self.live["humans"] = len(self.live["players"])
+            self.live["bots"] = sum(1 for p in players if p["bot"])
+            self.live["bot_scores"] = sum(p["score"] for p in players if p["bot"])
+            if time.time() - self._mode_checked > 30:
+                self._mode_checked = time.time()
+                await self._refresh_mode()
+        self.live["cpu"], self.live["rss_mb"] = procm.get("cpu"), procm.get("rss_mb")
+        if self.match is not None:
+            m = self.match
+            m["bots_peak"] = max(m["bots_peak"], self.live["bots"])
+            m["humans_peak"] = max(m["humans_peak"], self.live["humans"])
+            if procm.get("cpu") is not None:
+                m["cpus"].append(procm["cpu"])
+            m["rss_peak"] = max(m["rss_peak"], procm.get("rss_mb") or 0)
+            for p in self.live["players"]:
+                q = m["players"].setdefault(p["name"], {"name": p["name"], "first": time.time()})
+                q.update({"score": p["score"], "last": time.time()})
+        sample = {"t": round(time.time(), 1), "tick": self.live.get("tick"), "cpu": procm.get("cpu"),
+                  "rss": procm.get("rss_mb"), "bots": self.live["bots"], "humans": self.live["humans"],
+                  "sys_cpu": sysm.get("cpu"), "temp": sysm.get("temp_c"), "load": sysm["load"][0]}
+        self.metrics.append(sample)
+        self.broadcast({"t": "metric", "m": sample})
+        self.broadcast({"t": "sys", "sys": sysm, "proc": procm}, admin_only=True)
+        self.broadcast_live()
+
+    async def _refresh_mode(self):
+        try:
+            head = await self.rcon.command("listgamemodeproperties MatchState")
+        except RconError:
+            return
+        m = re.search(r"gamemode (\w+)", head)
+        if m and m.group(1) in self.gd.modes:
+            self.live["mode"] = m.group(1)
+        st = re.search(r"^MatchState = (\w+)", head, re.M)      # non SubMatchState
+        if st:
+            self.live["match_state"] = st.group(1)
+
+    def live_view(self) -> dict:
+        lv = dict(self.live)
+        sc = self.gd.scenario(lv.get("scenario") or "")
+        if sc:
+            lv["scenario_title"] = sc["title"]
+            lv["map_title"] = self.gd.maps.get(sc["level"], {}).get("title")
+            lv["level"] = sc["level"]
+        if lv.get("mode") in self.gd.modes:
+            lv["mode_label"] = self.gd.modes[lv["mode"]]["label"]
+            lv["coop"] = self.gd.modes[lv["mode"]]["coop"]
+        lv["human_team"] = self.human_team(lv.get("scenario"))
+        lv["objectives"] = [{"name": k, "owner": v} for k, v in sorted(lv["objectives"].items())]
+        return lv
+
+    def status(self) -> dict:
+        return {"state": self.state, "since": self.state_since, "running": self.sup.running, "pid": self.sup.pid,
+                "started_at": self.sup.started_at if self.sup.running else None, "exit_code": self.sup.exit_code,
+                "installed": self.installed(), "game_port": int(self.gcfg["port"]),
+                "restart_needed": self.restart_needed()}
+
+    # ------------------------------------------------------------------ broadcast
+    def broadcast_status(self):
+        self.broadcast({"t": "status", "status": self.status()})
+
+    def broadcast_live(self):
+        self.broadcast({"t": "live", "live": self.live_view()})
+
+    def broadcast(self, msg: dict, admin_only: bool = False):
+        if not self.clients:
+            return
+        data = json.dumps(msg, default=str)
+        for ws in list(self.clients):
+            if admin_only and not getattr(ws, "sandlan_admin", False):
+                continue
+            if ws.closed:
+                self.clients.discard(ws)
+                continue
+            asyncio.ensure_future(self._send(ws, data))
+
+    async def _send(self, ws, data):
+        try:
+            await ws.send_str(data)
+        except Exception:
+            self.clients.discard(ws)

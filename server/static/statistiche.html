@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e0b">
+<title>SandLAN – Statistiche</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header id="topbar"></header>
+<main class="page">
+  <section class="kpis" id="totals"></section>
+  <div class="grid-2">
+    <section class="card">
+      <header><h2>Per scenario</h2></header>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Scenario</th><th class="num">Partite</th><th class="num">Vinte</th><th class="num">Perse</th><th class="num">Tempo</th></tr></thead><tbody id="by-scen"></tbody></table></div>
+    </section>
+    <div class="stack" style="gap:14px">
+      <section class="card">
+        <header><h2>Per modalità</h2></header>
+        <table class="table"><thead><tr><th>Modalità</th><th class="num">Partite</th><th class="num">% vittorie</th><th class="num">Tempo</th></tr></thead><tbody id="by-mode"></tbody></table>
+      </section>
+      <section class="card">
+        <header><h2>Giorno e notte</h2></header>
+        <table class="table"><thead><tr><th>Luce</th><th class="num">Partite</th><th class="num">% vittorie</th><th class="num">Tempo</th></tr></thead><tbody id="by-light"></tbody></table>
+      </section>
+      <section class="card">
+        <header><h2>Armi più efficaci</h2><span class="muted small">uccisioni dei giocatori, se il log le riporta</span></header>
+        <table class="table"><tbody id="weapons"></tbody></table>
+      </section>
+    </div>
+  </div>
+  <section class="card">
+    <header><h2>Minuti di gioco al giorno</h2></header>
+    <svg class="chart" id="days" style="height:120px"></svg>
+  </section>
+  <section class="card stack">
+    <header><h2>Storico delle partite</h2><span class="muted small">partite di almeno un minuto</span></header>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Data</th><th>Scenario</th><th>Esito</th><th class="num">Durata</th><th class="num">Bot max</th><th class="num">Obiettivi</th><th class="num">Tick medio / min</th><th></th></tr></thead><tbody id="matches"></tbody></table></div>
+    <div class="row"><button class="small" id="more">Altre partite</button></div>
+  </section>
+  <section class="card stack hidden" id="detail">
+    <header><h2 id="d-title">Partita</h2><button class="small ghost" id="d-close">Chiudi</button></header>
+    <div class="kpis" id="d-kpis"></div>
+    <div class="grid-2">
+      <div class="stack"><h3>Round</h3><table class="table"><tbody id="d-rounds"></tbody></table>
+        <h3>Impostazioni</h3><pre class="logbox" id="d-settings" style="height:200px"></pre></div>
+      <div class="stack"><h3>Cronaca</h3><div class="feed" id="d-events"></div></div>
+    </div>
+  </section>
+</main>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/statistiche.js"></script>
+</body>
+</html>

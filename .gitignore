@@ -1,0 +1,17 @@
+# file del gioco (si usa la propria copia del server dedicato)
+sandstorm_server/
+*.pak
+*.uasset
+*.uexp
+
+# dati locali del pannello: password, storico, sessioni
+server/config.json
+server/data/
+
+# intermedi rigenerabili del reverse engineering (tools/re/run_all.py)
+tools/re/work/
+
+__pycache__/
+*.pyc
+*.tmp
+.venv/

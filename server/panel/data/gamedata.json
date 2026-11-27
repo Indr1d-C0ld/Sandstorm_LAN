@@ -1,0 +1,6967 @@
+{
+ "build": 148558,
+ "maps": [
+  {
+   "level": "Bab",
+   "title": "Bab",
+   "info": "città vecchia, vicoli e cortili"
+  },
+  {
+   "level": "Buhriz",
+   "title": "Tideway",
+   "info": "villaggio fluviale tra palmeti e canali"
+  },
+  {
+   "level": "Canyon",
+   "title": "Crossing",
+   "info": "gola rocciosa con ponte e villaggio"
+  },
+  {
+   "level": "Compound",
+   "title": "Outskirts",
+   "info": "periferia con compound murati"
+  },
+  {
+   "level": "Farmhouse",
+   "title": "Farmhouse",
+   "info": "campagna, fattorie e campi aperti"
+  },
+  {
+   "level": "Ministry",
+   "title": "Ministry",
+   "info": "complesso ministeriale urbano"
+  },
+  {
+   "level": "Mountain",
+   "title": "Summit",
+   "info": "villaggio di montagna e osservatorio"
+  },
+  {
+   "level": "Oilfield",
+   "title": "Refinery",
+   "info": "raffineria e impianti industriali"
+  },
+  {
+   "level": "PowerPlant",
+   "title": "Power Plant",
+   "info": "centrale elettrica e quartiere operaio"
+  },
+  {
+   "level": "Precinct",
+   "title": "Precinct",
+   "info": "quartiere urbano e commissariato"
+  },
+  {
+   "level": "Sinjar",
+   "title": "Hillside",
+   "info": "collina, cittadella e case in pendio"
+  },
+  {
+   "level": "Tell",
+   "title": "Tell",
+   "info": "sito archeologico e villaggio sul tell"
+  },
+  {
+   "level": "Town",
+   "title": "Hideout",
+   "info": "cittadina, vicoli e mercato"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "Scenario_Bab_Checkpoint_Insurgents",
+   "level": "Bab",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Bab_Checkpoint_Security",
+   "level": "Bab",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Bab_Domination",
+   "level": "Bab",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Bab_Firefight_East",
+   "level": "Bab",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "East"
+  },
+  {
+   "id": "Scenario_Bab_Outpost",
+   "level": "Bab",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Bab_Push_Insurgents",
+   "level": "Bab",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Bab_Push_Security",
+   "level": "Bab",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tideway_Checkpoint_Insurgents",
+   "level": "Buhriz",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tideway_Checkpoint_Security",
+   "level": "Buhriz",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tideway_Domination",
+   "level": "Buhriz",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tideway_Firefight_West",
+   "level": "Buhriz",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Tideway_Frontline",
+   "level": "Buhriz",
+   "mode": "INSFrontlineGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tideway_Outpost",
+   "level": "Buhriz",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tideway_Push_Insurgents",
+   "level": "Buhriz",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tideway_Push_Security",
+   "level": "Buhriz",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Crossing_Checkpoint_Insurgents",
+   "level": "Canyon",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Crossing_Checkpoint_Security",
+   "level": "Canyon",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Crossing_Domination",
+   "level": "Canyon",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Crossing_Firefight_West",
+   "level": "Canyon",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Crossing_Frontline",
+   "level": "Canyon",
+   "mode": "INSFrontlineGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Crossing_Outpost",
+   "level": "Canyon",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Crossing_Push_Insurgents",
+   "level": "Canyon",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Crossing_Push_Security",
+   "level": "Canyon",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Crossing_Skirmish",
+   "level": "Canyon",
+   "mode": "INSSkirmishGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Crossing_Team_Deathmatch",
+   "level": "Canyon",
+   "mode": "INSTeamDeathmatchGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Outskirts_Checkpoint_Insurgents",
+   "level": "Compound",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Outskirts_Checkpoint_Security",
+   "level": "Compound",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Outskirts_Domination",
+   "level": "Compound",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Outskirts_Firefight_East",
+   "level": "Compound",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "East"
+  },
+  {
+   "id": "Scenario_Outskirts_Firefight_West",
+   "level": "Compound",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Outskirts_Frontline",
+   "level": "Compound",
+   "mode": "INSFrontlineGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Outskirts_Outpost",
+   "level": "Compound",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Outskirts_Push_Insurgents",
+   "level": "Compound",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Outskirts_Push_Security",
+   "level": "Compound",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Outskirts_Skirmish",
+   "level": "Compound",
+   "mode": "INSSkirmishGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Outskirts_Team_Deathmatch",
+   "level": "Compound",
+   "mode": "INSTeamDeathmatchGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Checkpoint_Insurgents",
+   "level": "Farmhouse",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Checkpoint_Security",
+   "level": "Farmhouse",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Domination",
+   "level": "Farmhouse",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Firefight_East",
+   "level": "Farmhouse",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "East"
+  },
+  {
+   "id": "Scenario_Farmhouse_Firefight_West",
+   "level": "Farmhouse",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Farmhouse_Frontline",
+   "level": "Farmhouse",
+   "mode": "INSFrontlineGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Outpost",
+   "level": "Farmhouse",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Push_Insurgents",
+   "level": "Farmhouse",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Push_Security",
+   "level": "Farmhouse",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Range",
+   "level": "Farmhouse",
+   "mode": "INSRangeMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Skirmish",
+   "level": "Farmhouse",
+   "mode": "INSSkirmishGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Farmhouse_Team_Deathmatch",
+   "level": "Farmhouse",
+   "mode": "INSTeamDeathmatchGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Ministry_Checkpoint_Insurgents",
+   "level": "Ministry",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Ministry_Checkpoint_Security",
+   "level": "Ministry",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Ministry_Domination",
+   "level": "Ministry",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Ministry_Firefight_A",
+   "level": "Ministry",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "A"
+  },
+  {
+   "id": "Scenario_Ministry_Outpost",
+   "level": "Ministry",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Ministry_Skirmish",
+   "level": "Ministry",
+   "mode": "INSSkirmishGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Ministry_Team_Deathmatch",
+   "level": "Ministry",
+   "mode": "INSTeamDeathmatchGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Summit_Checkpoint_Insurgents",
+   "level": "Mountain",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Summit_Checkpoint_Security",
+   "level": "Mountain",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Summit_Domination",
+   "level": "Mountain",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Summit_Firefight_East",
+   "level": "Mountain",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "East"
+  },
+  {
+   "id": "Scenario_Summit_Firefight_West",
+   "level": "Mountain",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Summit_Frontline",
+   "level": "Mountain",
+   "mode": "INSFrontlineGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Summit_Push_Insurgents",
+   "level": "Mountain",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Summit_Push_Security",
+   "level": "Mountain",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Summit_Skirmish",
+   "level": "Mountain",
+   "mode": "INSSkirmishGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Summit_Team_Deathmatch",
+   "level": "Mountain",
+   "mode": "INSTeamDeathmatchGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Refinery_Checkpoint_Insurgents",
+   "level": "Oilfield",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Refinery_Checkpoint_Security",
+   "level": "Oilfield",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Refinery_Domination",
+   "level": "Oilfield",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Refinery_Firefight_West",
+   "level": "Oilfield",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Refinery_Frontline",
+   "level": "Oilfield",
+   "mode": "INSFrontlineGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Refinery_Push_Insurgents",
+   "level": "Oilfield",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Refinery_Push_Security",
+   "level": "Oilfield",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Refinery_Skirmish",
+   "level": "Oilfield",
+   "mode": "INSSkirmishGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Refinery_Team_Deathmatch",
+   "level": "Oilfield",
+   "mode": "INSTeamDeathmatchGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_PowerPlant_Checkpoint_Insurgents",
+   "level": "PowerPlant",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_PowerPlant_Checkpoint_Security",
+   "level": "PowerPlant",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_PowerPlant_Domination",
+   "level": "PowerPlant",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_PowerPlant_Firefight_East",
+   "level": "PowerPlant",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "East"
+  },
+  {
+   "id": "Scenario_PowerPlant_Firefight_West",
+   "level": "PowerPlant",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_PowerPlant_Outpost",
+   "level": "PowerPlant",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_PowerPlant_Push_Insurgents",
+   "level": "PowerPlant",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_PowerPlant_Push_Security",
+   "level": "PowerPlant",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Precinct_Checkpoint_Insurgents",
+   "level": "Precinct",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Precinct_Checkpoint_Security",
+   "level": "Precinct",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Precinct_Domination",
+   "level": "Precinct",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Precinct_Firefight_East",
+   "level": "Precinct",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "East"
+  },
+  {
+   "id": "Scenario_Precinct_Firefight_West",
+   "level": "Precinct",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Precinct_Frontline",
+   "level": "Precinct",
+   "mode": "INSFrontlineGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Precinct_Push_Insurgents",
+   "level": "Precinct",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Precinct_Push_Security",
+   "level": "Precinct",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Precinct_Skirmish",
+   "level": "Precinct",
+   "mode": "INSSkirmishGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Precinct_Team_Deathmatch",
+   "level": "Precinct",
+   "mode": "INSTeamDeathmatchGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hillside_Checkpoint_Insurgents",
+   "level": "Sinjar",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hillside_Checkpoint_Security",
+   "level": "Sinjar",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hillside_Domination",
+   "level": "Sinjar",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hillside_Firefight_East",
+   "level": "Sinjar",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "East"
+  },
+  {
+   "id": "Scenario_Hillside_Firefight_West",
+   "level": "Sinjar",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Hillside_Frontline",
+   "level": "Sinjar",
+   "mode": "INSFrontlineGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hillside_Outpost",
+   "level": "Sinjar",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hillside_Push_Insurgents",
+   "level": "Sinjar",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hillside_Push_Security",
+   "level": "Sinjar",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tell_Checkpoint_Insurgents",
+   "level": "Tell",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tell_Checkpoint_Security",
+   "level": "Tell",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tell_Domination",
+   "level": "Tell",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tell_Firefight_East",
+   "level": "Tell",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "East"
+  },
+  {
+   "id": "Scenario_Tell_Firefight_West",
+   "level": "Tell",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Tell_Outpost",
+   "level": "Tell",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tell_Push_Insurgents",
+   "level": "Tell",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Tell_Push_Security",
+   "level": "Tell",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Checkpoint_Insurgents",
+   "level": "Town",
+   "mode": "INSCheckpointGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Checkpoint_Security",
+   "level": "Town",
+   "mode": "INSCheckpointGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Domination",
+   "level": "Town",
+   "mode": "DominationGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Firefight_East",
+   "level": "Town",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "East"
+  },
+  {
+   "id": "Scenario_Hideout_Firefight_West",
+   "level": "Town",
+   "mode": "INSFirefightGameMode",
+   "side": null,
+   "variant": "West"
+  },
+  {
+   "id": "Scenario_Hideout_Frontline",
+   "level": "Town",
+   "mode": "INSFrontlineGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Outpost",
+   "level": "Town",
+   "mode": "INSOutpostGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Push_Insurgents",
+   "level": "Town",
+   "mode": "INSPushGameMode",
+   "side": "insurgents",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Push_Security",
+   "level": "Town",
+   "mode": "INSPushGameMode",
+   "side": "security",
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Skirmish",
+   "level": "Town",
+   "mode": "INSSkirmishGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Team_Deathmatch",
+   "level": "Town",
+   "mode": "INSTeamDeathmatchGameMode",
+   "side": null,
+   "variant": null
+  },
+  {
+   "id": "Scenario_Hideout_Tutorial",
+   "level": "Town",
+   "mode": "INSCheckpointTutorialGameMode",
+   "side": null,
+   "variant": null
+  }
+ ],
+ "modes": {
+  "INSCheckpointGameMode": {
+   "label": "Checkpoint",
+   "coop": true,
+   "description": "Cooperativa: la squadra avanza conquistando un obiettivo dopo l'altro contro i bot, che contrattaccano dopo ogni conquista.",
+   "game": null,
+   "props": [
+    {
+     "name": "BotAmbushRatioCheckpointMinDeaths",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatioCheckpointMaxDeaths",
+     "default": "0.600000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "DefendTimer",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "DefendTimerFinal",
+     "default": "180.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RetreatTimer",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RespawnDPR",
+     "default": "0.100000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RespawnDelay",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bCounterAttackReinforce",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "PostCaptureRushTimer",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "CounterAttackRespawnDPR",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "CounterAttackRespawnDelay",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveTotalEnemyRespawnMultiplierMin",
+     "default": "0.600000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveTotalEnemyRespawnMultiplierMax",
+     "default": "0.800000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FinalCacheBotQuotaMultiplier",
+     "default": "1.500000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bUseRandomCounterAttackTypes",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBotsUseHumanLoadouts",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SoloWaves",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "SoloWaveIncrementOnObjectiveCapture",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "SoloReinforcementTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SoloRoundTime",
+     "default": "420.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MaxPlayersToScaleEnemyCount",
+     "default": "8",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bUseVehicleInsertion",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AIDifficulty",
+     "default": "0.500000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyBotQuota",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "SoloEnemies",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MinimumEnemies",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumEnemies",
+     "default": "12",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bLoseWhenAllPlayersDead",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AlarmDuration",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumPlayers",
+     "default": "0",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bMinimumPlayersRequiresSingleTeam",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bHasSeparateMinimumPlayersInProgress",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MinimumPlayersInProgress",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "GameStartingIntermissionTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundLimit",
+     "default": "5",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinLimit",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GameTimeLimit",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PreRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundTime",
+     "default": "300",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "OvertimeTime",
+     "default": "60",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bRedoRoundOnDraw",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bGamemodeHasOvertime",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalRounds",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalWins",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeSwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTimeExp",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamSwitchTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAutoAssignTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAllowPlayerTeamSelect",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowThirdPersonSpectate",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowDeathCamera",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bFireSupportAllowed",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowFriendlyFire",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "FriendlyFireModifier",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyFireReflect",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotWanderRadius",
+     "default": "10000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotTerritoryRadius",
+     "default": "12000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatio",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLocalGame",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBots",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "BotQuota",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAutoBalanceTeams",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableAutoBalanceTeamsAtZeroWaves",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutoBalanceDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bRestrictClassByPlayerLevel",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutobalanceRoundEndThreshold",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AutobalanceCheckInterval",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bMapVoting",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseMapCycle",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseObjectiveCaptureGraceRespawn",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "ObjectiveCaptureGraceRespawnTime",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "InitialSupply",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumSupply",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bSupplyGainEnabled",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAwardSupplyInstantly",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SupplyGainFrequency",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bVoiceIntermissionAllowAll",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceRadioBroadcastLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAutoRecordReplaysDedicated",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "IdleLimit",
+     "default": "150.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLowReinforcements",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingSpawnZone",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingCombatZone",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleCheckFrequency",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyGameStartTimeLimit",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyPlayerLeftTimeLimit",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ServerHostname",
+     "default": "Prova",
+     "type": "FString",
+     "kind": "string"
+    },
+    {
+     "name": "OverrideTheaterDefinition",
+     "default": "None",
+     "type": "TSoftObjectPtr<UTheaterDefinition>",
+     "kind": "raw"
+    },
+    {
+     "name": "bKillFeed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillFeedSpectator",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfo",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfoRevealDistance",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "TeamKillLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "TeamKillGrace",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamKillReduceTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumTotalFriendlyFireDamageToReflect",
+     "default": "200.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bEnforceFriendlyFireReflect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowRestrictedAreas",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableVehicles",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpawnProtectionTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionTimeOutsideSpawn",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLoseSpawnProtectionOnMove",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "LoseSpawnProtectionOnMoveGrace",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveCaptureTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveResetTime",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveSpeedup",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveRadioSpeedup",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveMaxSpeedupPlayers",
+     "default": "4",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaxSpawnedPlayersEachFrame",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeadSay",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDeadSayTeam",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceAllowDeadChat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceEnemyHearsLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DroppedWeaponLifespan",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bHandleDedicatedServerReplays",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefaultUpdateOverlapsMethodDuringLevelStreaming",
+     "default": "OnlyUpdateMovable",
+     "type": "EActorUpdateOverlapsMethod",
+     "kind": "raw"
+    }
+   ]
+  },
+  "INSCheckpointHardcoreGameMode": {
+   "label": "Checkpoint Hardcore",
+   "coop": true,
+   "description": "Checkpoint senza interfaccia di aiuto, rinforzi limitati e armi raccolte sul campo.",
+   "game": "CheckpointHardcore",
+   "props": [
+    {
+     "name": "AmmoBoxSpawnChance",
+     "default": "1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MaxAmmoPerObjective",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MinAmmoPerObjective",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bStripWeaponsOnRespawn",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "RandonPrimaryWeaponsToGiveOnSpawn",
+     "default": "",
+     "type": "TArray",
+     "kind": "raw"
+    },
+    {
+     "name": "MinObjectiveForCrate",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MaxObjectiveForCrate",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "BotAmbushRatioCheckpointMinDeaths",
+     "default": "0.400000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatioCheckpointMaxDeaths",
+     "default": "0.800000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "DefendTimer",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "DefendTimerFinal",
+     "default": "180.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RetreatTimer",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RespawnDPR",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RespawnDelay",
+     "default": "25.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bCounterAttackReinforce",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "PostCaptureRushTimer",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "CounterAttackRespawnDPR",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "CounterAttackRespawnDelay",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveTotalEnemyRespawnMultiplierMin",
+     "default": "1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveTotalEnemyRespawnMultiplierMax",
+     "default": "0.800000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FinalCacheBotQuotaMultiplier",
+     "default": "1.500000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bUseRandomCounterAttackTypes",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBotsUseHumanLoadouts",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SoloWaves",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "SoloWaveIncrementOnObjectiveCapture",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "SoloReinforcementTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SoloRoundTime",
+     "default": "600.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MaxPlayersToScaleEnemyCount",
+     "default": "8",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bUseVehicleInsertion",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AIDifficulty",
+     "default": "0.500000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyBotQuota",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "SoloEnemies",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MinimumEnemies",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumEnemies",
+     "default": "12",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bLoseWhenAllPlayersDead",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AlarmDuration",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumPlayers",
+     "default": "0",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bMinimumPlayersRequiresSingleTeam",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bHasSeparateMinimumPlayersInProgress",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MinimumPlayersInProgress",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "GameStartingIntermissionTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundLimit",
+     "default": "5",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinLimit",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GameTimeLimit",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PreRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundTime",
+     "default": "600",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "OvertimeTime",
+     "default": "60",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bRedoRoundOnDraw",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bGamemodeHasOvertime",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalRounds",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalWins",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeSwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTimeExp",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamSwitchTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAutoAssignTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAllowPlayerTeamSelect",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowThirdPersonSpectate",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowDeathCamera",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bFireSupportAllowed",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowFriendlyFire",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "FriendlyFireModifier",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyFireReflect",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotWanderRadius",
+     "default": "10000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotTerritoryRadius",
+     "default": "12000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRadius",
+     "default": "4000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatio",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLocalGame",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBots",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "BotQuota",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAutoBalanceTeams",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableAutoBalanceTeamsAtZeroWaves",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutoBalanceDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bRestrictClassByPlayerLevel",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutobalanceRoundEndThreshold",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AutobalanceCheckInterval",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bMapVoting",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseMapCycle",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseObjectiveCaptureGraceRespawn",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "ObjectiveCaptureGraceRespawnTime",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "InitialSupply",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumSupply",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bSupplyGainEnabled",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAwardSupplyInstantly",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SupplyGainFrequency",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bVoiceIntermissionAllowAll",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceRadioBroadcastLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAutoRecordReplaysDedicated",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "IdleLimit",
+     "default": "150.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLowReinforcements",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingSpawnZone",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingCombatZone",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleCheckFrequency",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyGameStartTimeLimit",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyPlayerLeftTimeLimit",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ServerHostname",
+     "default": "Prova",
+     "type": "FString",
+     "kind": "string"
+    },
+    {
+     "name": "OverrideTheaterDefinition",
+     "default": "None",
+     "type": "TSoftObjectPtr<UTheaterDefinition>",
+     "kind": "raw"
+    },
+    {
+     "name": "bKillFeed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillFeedSpectator",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfo",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfoRevealDistance",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "TeamKillLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "TeamKillGrace",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamKillReduceTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumTotalFriendlyFireDamageToReflect",
+     "default": "200.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bEnforceFriendlyFireReflect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowRestrictedAreas",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableVehicles",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpawnProtectionTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionTimeOutsideSpawn",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLoseSpawnProtectionOnMove",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "LoseSpawnProtectionOnMoveGrace",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveCaptureTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveResetTime",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveSpeedup",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveRadioSpeedup",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveMaxSpeedupPlayers",
+     "default": "4",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaxSpawnedPlayersEachFrame",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeadSay",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDeadSayTeam",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceAllowDeadChat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceEnemyHearsLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DroppedWeaponLifespan",
+     "default": "300.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bHandleDedicatedServerReplays",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefaultUpdateOverlapsMethodDuringLevelStreaming",
+     "default": "OnlyUpdateMovable",
+     "type": "EActorUpdateOverlapsMethod",
+     "kind": "raw"
+    }
+   ]
+  },
+  "INSOutpostGameMode": {
+   "label": "Outpost",
+   "coop": true,
+   "description": "Cooperativa difensiva: tenere le posizioni contro ondate di attaccanti.",
+   "game": null,
+   "props": [
+    {
+     "name": "InitialPrepareTimer",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PrepareTimer",
+     "default": "45.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "WaveSurvivalSupplyAward",
+     "default": "2",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "NumWaves",
+     "default": "7",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeductWaveAfterRetreat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bResetWavesOnRetreat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bForceRespawnOnRetreat",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bRetreatOnElimination",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "EliminationRetreatDelay",
+     "default": "2.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAllowRetreatOnFinalWave",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefendTimer",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FinalDefendTimer",
+     "default": "180.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RetreatTimer",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumBotsPerAdditionalObjective",
+     "default": "2",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumBotsPerAdditionalObjective",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MinimumBotsPerCompletedWave",
+     "default": "0.500000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MaximumBotsPerCompletedWave",
+     "default": "1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotDPRRespawnFinal",
+     "default": "0.100000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotDPRRespawnFirst",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotDPRMinimumTimeRemaining",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bUseSpecialWaves",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpecialWaveFrequency",
+     "default": "2",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bResetLoadoutOnNewRound",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MaximumBotFireSupportPerWave",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "BotFireSupportCooldown",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FireSupportMinimumTimeRemaining",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MaximumBotFireSupportFinalWave",
+     "default": "2",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "BotFireSupportFinalWaveCooldown",
+     "default": "45.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FireSupportMinimumTimeRemainingFinalWave",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "StartingItems",
+     "default": "((Item=/Game/Game/Actors/Weapons/SideArm/BP_Firearm_Makarov.BP_Firearm_Makarov_C))",
+     "type": "TArray",
+     "kind": "raw"
+    },
+    {
+     "name": "OutpostWaveConfigAssetPath",
+     "default": "/Game/Game/Data/Gamemodes/OutpostWaveConfig_Default.OutpostWaveConfig_Default",
+     "type": "TSoftObjectPtr<UOutpostWaveConfig>",
+     "kind": "raw"
+    },
+    {
+     "name": "bBotsUseHumanLoadouts",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SoloWaves",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "SoloWaveIncrementOnObjectiveCapture",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "SoloReinforcementTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SoloRoundTime",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MaxPlayersToScaleEnemyCount",
+     "default": "8",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bUseVehicleInsertion",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AIDifficulty",
+     "default": "0.500000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyBotQuota",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "SoloEnemies",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MinimumEnemies",
+     "default": "10",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumEnemies",
+     "default": "16",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bLoseWhenAllPlayersDead",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AlarmDuration",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumPlayers",
+     "default": "0",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bMinimumPlayersRequiresSingleTeam",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bHasSeparateMinimumPlayersInProgress",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MinimumPlayersInProgress",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "GameStartingIntermissionTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundLimit",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinLimit",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GameTimeLimit",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PreRoundTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundTime",
+     "default": "600",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "OvertimeTime",
+     "default": "60",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bRedoRoundOnDraw",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bGamemodeHasOvertime",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalRounds",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalWins",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeSwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTimeExp",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamSwitchTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAutoAssignTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAllowPlayerTeamSelect",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowThirdPersonSpectate",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowDeathCamera",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bFireSupportAllowed",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowFriendlyFire",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "FriendlyFireModifier",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyFireReflect",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotWanderRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotTerritoryRadius",
+     "default": "10000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatio",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLocalGame",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBots",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "BotQuota",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAutoBalanceTeams",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableAutoBalanceTeamsAtZeroWaves",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutoBalanceDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bRestrictClassByPlayerLevel",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutobalanceRoundEndThreshold",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AutobalanceCheckInterval",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bMapVoting",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseMapCycle",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseObjectiveCaptureGraceRespawn",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "ObjectiveCaptureGraceRespawnTime",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "InitialSupply",
+     "default": "2",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumSupply",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bSupplyGainEnabled",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAwardSupplyInstantly",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SupplyGainFrequency",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bVoiceIntermissionAllowAll",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceRadioBroadcastLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAutoRecordReplaysDedicated",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "IdleLimit",
+     "default": "150.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLowReinforcements",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingSpawnZone",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingCombatZone",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleCheckFrequency",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyGameStartTimeLimit",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyPlayerLeftTimeLimit",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ServerHostname",
+     "default": "Prova",
+     "type": "FString",
+     "kind": "string"
+    },
+    {
+     "name": "OverrideTheaterDefinition",
+     "default": "None",
+     "type": "TSoftObjectPtr<UTheaterDefinition>",
+     "kind": "raw"
+    },
+    {
+     "name": "bKillFeed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillFeedSpectator",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfo",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfoRevealDistance",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "TeamKillLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "TeamKillGrace",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamKillReduceTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumTotalFriendlyFireDamageToReflect",
+     "default": "200.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bEnforceFriendlyFireReflect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowRestrictedAreas",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableVehicles",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpawnProtectionTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionTimeOutsideSpawn",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLoseSpawnProtectionOnMove",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "LoseSpawnProtectionOnMoveGrace",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveCaptureTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveResetTime",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveSpeedup",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveRadioSpeedup",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveMaxSpeedupPlayers",
+     "default": "4",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaxSpawnedPlayersEachFrame",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeadSay",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDeadSayTeam",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceAllowDeadChat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceEnemyHearsLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DroppedWeaponLifespan",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bHandleDedicatedServerReplays",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefaultUpdateOverlapsMethodDuringLevelStreaming",
+     "default": "OnlyUpdateMovable",
+     "type": "EActorUpdateOverlapsMethod",
+     "kind": "raw"
+    }
+   ]
+  },
+  "INSPushGameMode": {
+   "label": "Push",
+   "coop": false,
+   "description": "Versus: gli attaccanti spingono sugli obiettivi in sequenza, i difensori arretrano.",
+   "game": null,
+   "props": [
+    {
+     "name": "RoundTimeExtension",
+     "default": "300",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AttackerWavesPerObjective",
+     "default": "5",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AttackerWaveDPR",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "AttackerWaveTimer",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "DefenderWavesPerObjective",
+     "default": "5",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "DefenderWaveDPR",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "DefenderWaveTimer",
+     "default": "35.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionLastStandAddtionalTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LastStandSetupDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "AdvanceAttackerSpawnsDelay",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LastManStandingClockTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "WavesDepletedClockTime",
+     "default": "300.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumPlayers",
+     "default": "0",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bMinimumPlayersRequiresSingleTeam",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bHasSeparateMinimumPlayersInProgress",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MinimumPlayersInProgress",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "GameStartingIntermissionTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinLimit",
+     "default": "2",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GameTimeLimit",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PreRoundTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundTime",
+     "default": "600",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "OvertimeTime",
+     "default": "60",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bRedoRoundOnDraw",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bGamemodeHasOvertime",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalRounds",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalWins",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeSwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTimeExp",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamSwitchTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAutoAssignTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SwitchTeamsEveryRound",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAllowPlayerTeamSelect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowThirdPersonSpectate",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowDeathCamera",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bFireSupportAllowed",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowFriendlyFire",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "FriendlyFireModifier",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyFireReflect",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotWanderRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotTerritoryRadius",
+     "default": "10000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatio",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLocalGame",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBots",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "BotQuota",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAutoBalanceTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableAutoBalanceTeamsAtZeroWaves",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutoBalanceDelay",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bRestrictClassByPlayerLevel",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutobalanceRoundEndThreshold",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AutobalanceCheckInterval",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bMapVoting",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseMapCycle",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseObjectiveCaptureGraceRespawn",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "ObjectiveCaptureGraceRespawnTime",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "InitialSupply",
+     "default": "15",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumSupply",
+     "default": "15",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bSupplyGainEnabled",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAwardSupplyInstantly",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SupplyGainFrequency",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bVoiceIntermissionAllowAll",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceRadioBroadcastLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAutoRecordReplaysDedicated",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "IdleLimit",
+     "default": "150.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLowReinforcements",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingSpawnZone",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingCombatZone",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleCheckFrequency",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyGameStartTimeLimit",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyPlayerLeftTimeLimit",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ServerHostname",
+     "default": "Prova",
+     "type": "FString",
+     "kind": "string"
+    },
+    {
+     "name": "OverrideTheaterDefinition",
+     "default": "None",
+     "type": "TSoftObjectPtr<UTheaterDefinition>",
+     "kind": "raw"
+    },
+    {
+     "name": "bKillFeed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillFeedSpectator",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfo",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfoRevealDistance",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "TeamKillLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "TeamKillGrace",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamKillReduceTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumTotalFriendlyFireDamageToReflect",
+     "default": "200.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bEnforceFriendlyFireReflect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowRestrictedAreas",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableVehicles",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpawnProtectionTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionTimeOutsideSpawn",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLoseSpawnProtectionOnMove",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "LoseSpawnProtectionOnMoveGrace",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveCaptureTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveResetTime",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveSpeedup",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveRadioSpeedup",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveMaxSpeedupPlayers",
+     "default": "4",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaxSpawnedPlayersEachFrame",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeadSay",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDeadSayTeam",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceAllowDeadChat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceEnemyHearsLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DroppedWeaponLifespan",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bHandleDedicatedServerReplays",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefaultUpdateOverlapsMethodDuringLevelStreaming",
+     "default": "OnlyUpdateMovable",
+     "type": "EActorUpdateOverlapsMethod",
+     "kind": "raw"
+    }
+   ]
+  },
+  "INSFrontlineGameMode": {
+   "label": "Frontline",
+   "coop": false,
+   "description": "Versus: una linea del fronte si sposta in base agli obiettivi conquistati.",
+   "game": null,
+   "props": [
+    {
+     "name": "StartingWaves",
+     "default": "20",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "CapturingBonusWave",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "RegressSpawnsTimer",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LastStandDisableSpawnsDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumPlayers",
+     "default": "0",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bMinimumPlayersRequiresSingleTeam",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bHasSeparateMinimumPlayersInProgress",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MinimumPlayersInProgress",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "GameStartingIntermissionTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinLimit",
+     "default": "2",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GameTimeLimit",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PreRoundTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundTime",
+     "default": "1200",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "OvertimeTime",
+     "default": "60",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bRedoRoundOnDraw",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bGamemodeHasOvertime",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalRounds",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalWins",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeSwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTimeExp",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamSwitchTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAutoAssignTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SwitchTeamsEveryRound",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAllowPlayerTeamSelect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowThirdPersonSpectate",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowDeathCamera",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bFireSupportAllowed",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowFriendlyFire",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "FriendlyFireModifier",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyFireReflect",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotWanderRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotTerritoryRadius",
+     "default": "10000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatio",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLocalGame",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBots",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "BotQuota",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAutoBalanceTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableAutoBalanceTeamsAtZeroWaves",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutoBalanceDelay",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bRestrictClassByPlayerLevel",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutobalanceRoundEndThreshold",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AutobalanceCheckInterval",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bMapVoting",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseMapCycle",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseObjectiveCaptureGraceRespawn",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "ObjectiveCaptureGraceRespawnTime",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "InitialSupply",
+     "default": "15",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumSupply",
+     "default": "15",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bSupplyGainEnabled",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAwardSupplyInstantly",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SupplyGainFrequency",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bVoiceIntermissionAllowAll",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceRadioBroadcastLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAutoRecordReplaysDedicated",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "IdleLimit",
+     "default": "150.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLowReinforcements",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingSpawnZone",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingCombatZone",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleCheckFrequency",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyGameStartTimeLimit",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyPlayerLeftTimeLimit",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ServerHostname",
+     "default": "Prova",
+     "type": "FString",
+     "kind": "string"
+    },
+    {
+     "name": "OverrideTheaterDefinition",
+     "default": "None",
+     "type": "TSoftObjectPtr<UTheaterDefinition>",
+     "kind": "raw"
+    },
+    {
+     "name": "bKillFeed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillFeedSpectator",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfo",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfoRevealDistance",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "TeamKillLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "TeamKillGrace",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamKillReduceTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumTotalFriendlyFireDamageToReflect",
+     "default": "200.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bEnforceFriendlyFireReflect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowRestrictedAreas",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableVehicles",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpawnProtectionTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionTimeOutsideSpawn",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLoseSpawnProtectionOnMove",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "LoseSpawnProtectionOnMoveGrace",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveCaptureTime",
+     "default": "23.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveResetTime",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveSpeedup",
+     "default": "0.350000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveRadioSpeedup",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveMaxSpeedupPlayers",
+     "default": "6",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaxSpawnedPlayersEachFrame",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeadSay",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDeadSayTeam",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceAllowDeadChat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceEnemyHearsLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DroppedWeaponLifespan",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bHandleDedicatedServerReplays",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefaultUpdateOverlapsMethodDuringLevelStreaming",
+     "default": "OnlyUpdateMovable",
+     "type": "EActorUpdateOverlapsMethod",
+     "kind": "raw"
+    }
+   ]
+  },
+  "INSFirefightGameMode": {
+   "label": "Firefight",
+   "coop": false,
+   "description": "Versus senza rientri: i compagni tornano solo conquistando obiettivi.",
+   "game": null,
+   "props": [
+    {
+     "name": "MinimumPlayers",
+     "default": "0",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bMinimumPlayersRequiresSingleTeam",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bHasSeparateMinimumPlayersInProgress",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MinimumPlayersInProgress",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "GameStartingIntermissionTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundLimit",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinLimit",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GameTimeLimit",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PreRoundTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundTime",
+     "default": "300",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "OvertimeTime",
+     "default": "60",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bRedoRoundOnDraw",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bGamemodeHasOvertime",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalRounds",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalWins",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeSwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTimeExp",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamSwitchTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAutoAssignTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SwitchTeamsEveryRound",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAllowPlayerTeamSelect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowThirdPersonSpectate",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowDeathCamera",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bFireSupportAllowed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowFriendlyFire",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "FriendlyFireModifier",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyFireReflect",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotWanderRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotTerritoryRadius",
+     "default": "10000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatio",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLocalGame",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBots",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "BotQuota",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAutoBalanceTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableAutoBalanceTeamsAtZeroWaves",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutoBalanceDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bRestrictClassByPlayerLevel",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutobalanceRoundEndThreshold",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AutobalanceCheckInterval",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bMapVoting",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseMapCycle",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseObjectiveCaptureGraceRespawn",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "ObjectiveCaptureGraceRespawnTime",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "InitialSupply",
+     "default": "15",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumSupply",
+     "default": "15",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bSupplyGainEnabled",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAwardSupplyInstantly",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SupplyGainFrequency",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bVoiceIntermissionAllowAll",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceRadioBroadcastLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAutoRecordReplaysDedicated",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "IdleLimit",
+     "default": "150.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLowReinforcements",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingSpawnZone",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingCombatZone",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleCheckFrequency",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyGameStartTimeLimit",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyPlayerLeftTimeLimit",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ServerHostname",
+     "default": "Prova",
+     "type": "FString",
+     "kind": "string"
+    },
+    {
+     "name": "OverrideTheaterDefinition",
+     "default": "None",
+     "type": "TSoftObjectPtr<UTheaterDefinition>",
+     "kind": "raw"
+    },
+    {
+     "name": "bKillFeed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillFeedSpectator",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfo",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfoRevealDistance",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "TeamKillLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "TeamKillGrace",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamKillReduceTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumTotalFriendlyFireDamageToReflect",
+     "default": "200.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bEnforceFriendlyFireReflect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowRestrictedAreas",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableVehicles",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpawnProtectionTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionTimeOutsideSpawn",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLoseSpawnProtectionOnMove",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "LoseSpawnProtectionOnMoveGrace",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveCaptureTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveResetTime",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveSpeedup",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveRadioSpeedup",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveMaxSpeedupPlayers",
+     "default": "4",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaxSpawnedPlayersEachFrame",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeadSay",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDeadSayTeam",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceAllowDeadChat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceEnemyHearsLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DroppedWeaponLifespan",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bHandleDedicatedServerReplays",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefaultUpdateOverlapsMethodDuringLevelStreaming",
+     "default": "OnlyUpdateMovable",
+     "type": "EActorUpdateOverlapsMethod",
+     "kind": "raw"
+    }
+   ]
+  },
+  "INSSkirmishGameMode": {
+   "label": "Skirmish",
+   "coop": false,
+   "description": "Versus: conquista degli obiettivi e distruzione del deposito nemico, rientri a ondate.",
+   "game": null,
+   "props": [
+    {
+     "name": "DefaultReinforcementWaves",
+     "default": "5",
+     "type": "int16",
+     "kind": "int"
+    },
+    {
+     "name": "CaptureBonusWaves",
+     "default": "1",
+     "type": "int16",
+     "kind": "int"
+    },
+    {
+     "name": "MinimumPlayers",
+     "default": "0",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bMinimumPlayersRequiresSingleTeam",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bHasSeparateMinimumPlayersInProgress",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MinimumPlayersInProgress",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "GameStartingIntermissionTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinLimit",
+     "default": "2",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GameTimeLimit",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PreRoundTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundTime",
+     "default": "900",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "OvertimeTime",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bRedoRoundOnDraw",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bGamemodeHasOvertime",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalRounds",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalWins",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeSwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTimeExp",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamSwitchTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAutoAssignTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAllowPlayerTeamSelect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowThirdPersonSpectate",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowDeathCamera",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bFireSupportAllowed",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowFriendlyFire",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "FriendlyFireModifier",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyFireReflect",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotWanderRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotTerritoryRadius",
+     "default": "10000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatio",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLocalGame",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBots",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "BotQuota",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAutoBalanceTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableAutoBalanceTeamsAtZeroWaves",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutoBalanceDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bRestrictClassByPlayerLevel",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutobalanceRoundEndThreshold",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AutobalanceCheckInterval",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bMapVoting",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseMapCycle",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseObjectiveCaptureGraceRespawn",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "ObjectiveCaptureGraceRespawnTime",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "InitialSupply",
+     "default": "15",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumSupply",
+     "default": "15",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bSupplyGainEnabled",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAwardSupplyInstantly",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SupplyGainFrequency",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bVoiceIntermissionAllowAll",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceRadioBroadcastLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAutoRecordReplaysDedicated",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "IdleLimit",
+     "default": "150.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLowReinforcements",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingSpawnZone",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingCombatZone",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleCheckFrequency",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyGameStartTimeLimit",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyPlayerLeftTimeLimit",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ServerHostname",
+     "default": "Prova",
+     "type": "FString",
+     "kind": "string"
+    },
+    {
+     "name": "OverrideTheaterDefinition",
+     "default": "None",
+     "type": "TSoftObjectPtr<UTheaterDefinition>",
+     "kind": "raw"
+    },
+    {
+     "name": "bKillFeed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillFeedSpectator",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfo",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfoRevealDistance",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "TeamKillLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "TeamKillGrace",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamKillReduceTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumTotalFriendlyFireDamageToReflect",
+     "default": "200.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bEnforceFriendlyFireReflect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowRestrictedAreas",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableVehicles",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpawnProtectionTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionTimeOutsideSpawn",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLoseSpawnProtectionOnMove",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "LoseSpawnProtectionOnMoveGrace",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveCaptureTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveResetTime",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveSpeedup",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveRadioSpeedup",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveMaxSpeedupPlayers",
+     "default": "4",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaxSpawnedPlayersEachFrame",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeadSay",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDeadSayTeam",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceAllowDeadChat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceEnemyHearsLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DroppedWeaponLifespan",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bHandleDedicatedServerReplays",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefaultUpdateOverlapsMethodDuringLevelStreaming",
+     "default": "OnlyUpdateMovable",
+     "type": "EActorUpdateOverlapsMethod",
+     "kind": "raw"
+    }
+   ]
+  },
+  "DominationGameMode": {
+   "label": "Domination",
+   "coop": false,
+   "description": "Versus: tenere più punti contemporaneamente per accumulare punteggio.",
+   "game": null,
+   "props": [
+    {
+     "name": "DominationScoreFrequency",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringMaxDistance",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringMinDistanceFriendly",
+     "default": "350.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringMinDistanceEnemy",
+     "default": "2000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringFriendyDistanceFactor",
+     "default": "1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringEnemyDistanceFactor",
+     "default": "2.500000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringRecentSpawnPenalty",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringRecentSpawnCheckTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "DeathmatchSpawnPointDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "NearWinLimitThreshold",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MinimumPlayers",
+     "default": "0",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bMinimumPlayersRequiresSingleTeam",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bHasSeparateMinimumPlayersInProgress",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MinimumPlayersInProgress",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "GameStartingIntermissionTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundLimit",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinLimit",
+     "default": "200",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GameTimeLimit",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PreRoundTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundTime",
+     "default": "900",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "OvertimeTime",
+     "default": "60",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bRedoRoundOnDraw",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bGamemodeHasOvertime",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalRounds",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalWins",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeSwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTimeExp",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamSwitchTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAutoAssignTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAllowPlayerTeamSelect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowThirdPersonSpectate",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowDeathCamera",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bFireSupportAllowed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowFriendlyFire",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "FriendlyFireModifier",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyFireReflect",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotWanderRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotTerritoryRadius",
+     "default": "10000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatio",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLocalGame",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBots",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "BotQuota",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAutoBalanceTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableAutoBalanceTeamsAtZeroWaves",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutoBalanceDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bRestrictClassByPlayerLevel",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutobalanceRoundEndThreshold",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AutobalanceCheckInterval",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bMapVoting",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseMapCycle",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseObjectiveCaptureGraceRespawn",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "ObjectiveCaptureGraceRespawnTime",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "InitialSupply",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumSupply",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bSupplyGainEnabled",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAwardSupplyInstantly",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SupplyGainFrequency",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bVoiceIntermissionAllowAll",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceRadioBroadcastLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAutoRecordReplaysDedicated",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "IdleLimit",
+     "default": "150.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLowReinforcements",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingSpawnZone",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingCombatZone",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleCheckFrequency",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyGameStartTimeLimit",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyPlayerLeftTimeLimit",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ServerHostname",
+     "default": "Prova",
+     "type": "FString",
+     "kind": "string"
+    },
+    {
+     "name": "OverrideTheaterDefinition",
+     "default": "None",
+     "type": "TSoftObjectPtr<UTheaterDefinition>",
+     "kind": "raw"
+    },
+    {
+     "name": "bKillFeed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillFeedSpectator",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfo",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfoRevealDistance",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "TeamKillLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "TeamKillGrace",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamKillReduceTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumTotalFriendlyFireDamageToReflect",
+     "default": "400.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bEnforceFriendlyFireReflect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowRestrictedAreas",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableVehicles",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpawnProtectionTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionTimeOutsideSpawn",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLoseSpawnProtectionOnMove",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "LoseSpawnProtectionOnMoveGrace",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveCaptureTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveResetTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveSpeedup",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveRadioSpeedup",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveMaxSpeedupPlayers",
+     "default": "4",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaxSpawnedPlayersEachFrame",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeadSay",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDeadSayTeam",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceAllowDeadChat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceEnemyHearsLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DroppedWeaponLifespan",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bHandleDedicatedServerReplays",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefaultUpdateOverlapsMethodDuringLevelStreaming",
+     "default": "OnlyUpdateMovable",
+     "type": "EActorUpdateOverlapsMethod",
+     "kind": "raw"
+    }
+   ]
+  },
+  "INSTeamDeathmatchGameMode": {
+   "label": "Team Deathmatch",
+   "coop": false,
+   "description": "Versus: vince chi elimina di più.",
+   "game": null,
+   "props": [
+    {
+     "name": "SpawnScoringMaxDistance",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringMinDistanceFriendly",
+     "default": "350.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringMinDistanceEnemy",
+     "default": "2000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringFriendyDistanceFactor",
+     "default": "1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringEnemyDistanceFactor",
+     "default": "2.500000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringRecentSpawnPenalty",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnScoringRecentSpawnCheckTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "DeathmatchSpawnPointDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "NearWinLimitThreshold",
+     "default": "10",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MinimumPlayers",
+     "default": "0",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bMinimumPlayersRequiresSingleTeam",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bHasSeparateMinimumPlayersInProgress",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "MinimumPlayersInProgress",
+     "default": "1",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "GameStartingIntermissionTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundLimit",
+     "default": "1",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinLimit",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GameTimeLimit",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PreRoundTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "RoundTime",
+     "default": "900",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "OvertimeTime",
+     "default": "60",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bRedoRoundOnDraw",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bGamemodeHasOvertime",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalRounds",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeAdditionalWins",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "GamemodeOvertimeSwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "WinTime",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostRoundTime",
+     "default": "15.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTime",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "PostGameTimeExp",
+     "default": "20.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamSwitchTime",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bAutoAssignTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SwitchTeamsEveryRound",
+     "default": "0",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAllowPlayerTeamSelect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowThirdPersonSpectate",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowDeathCamera",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bFireSupportAllowed",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowFriendlyFire",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "FriendlyFireModifier",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "FriendlyFireReflect",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotWanderRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotTerritoryRadius",
+     "default": "10000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRadius",
+     "default": "5000.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "BotAmbushRatio",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLocalGame",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bBots",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "BotQuota",
+     "default": "4",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bAutoBalanceTeams",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableAutoBalanceTeamsAtZeroWaves",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutoBalanceDelay",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bRestrictClassByPlayerLevel",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "AutobalanceRoundEndThreshold",
+     "default": "120",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "AutobalanceCheckInterval",
+     "default": "5.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bMapVoting",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseMapCycle",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bUseObjectiveCaptureGraceRespawn",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "ObjectiveCaptureGraceRespawnTime",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "InitialSupply",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaximumSupply",
+     "default": "20",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "bSupplyGainEnabled",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAwardSupplyInstantly",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SupplyGainFrequency",
+     "default": "150",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bVoiceIntermissionAllowAll",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceRadioBroadcastLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAutoRecordReplaysDedicated",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "IdleLimit",
+     "default": "150.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLowReinforcements",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingSpawnZone",
+     "default": "10.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleLimitLastOneStandingCombatZone",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "IdleCheckFrequency",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyGameStartTimeLimit",
+     "default": "60.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "LeaverPenaltyPlayerLeftTimeLimit",
+     "default": "120.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ServerHostname",
+     "default": "Prova",
+     "type": "FString",
+     "kind": "string"
+    },
+    {
+     "name": "OverrideTheaterDefinition",
+     "default": "None",
+     "type": "TSoftObjectPtr<UTheaterDefinition>",
+     "kind": "raw"
+    },
+    {
+     "name": "bKillFeed",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillFeedSpectator",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfo",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bKillerInfoRevealDistance",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "TeamKillLimit",
+     "default": "3",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "TeamKillGrace",
+     "default": "0.200000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "TeamKillReduceTime",
+     "default": "90.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "MinimumTotalFriendlyFireDamageToReflect",
+     "default": "400.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bEnforceFriendlyFireReflect",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bAllowRestrictedAreas",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDisableVehicles",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "SpawnProtectionTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "SpawnProtectionTimeOutsideSpawn",
+     "default": "3.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bLoseSpawnProtectionOnMove",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "LoseSpawnProtectionOnMoveGrace",
+     "default": "0.300000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveCaptureTime",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveResetTime",
+     "default": "-1.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveSpeedup",
+     "default": "0.250000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveRadioSpeedup",
+     "default": "0.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "ObjectiveMaxSpeedupPlayers",
+     "default": "4",
+     "type": "uint8",
+     "kind": "int"
+    },
+    {
+     "name": "MaxSpawnedPlayersEachFrame",
+     "default": "6",
+     "type": "int32",
+     "kind": "int"
+    },
+    {
+     "name": "bDeadSay",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bDeadSayTeam",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceAllowDeadChat",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "bVoiceEnemyHearsLocal",
+     "default": "True",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DroppedWeaponLifespan",
+     "default": "30.000000",
+     "type": "float",
+     "kind": "float"
+    },
+    {
+     "name": "bHandleDedicatedServerReplays",
+     "default": "False",
+     "type": "bool",
+     "kind": "bool"
+    },
+    {
+     "name": "DefaultUpdateOverlapsMethodDuringLevelStreaming",
+     "default": "OnlyUpdateMovable",
+     "type": "EActorUpdateOverlapsMethod",
+     "kind": "raw"
+    }
+   ]
+  }
+ },
+ "mutators": [
+  {
+   "id": "AllYouCanEat",
+   "label": "Punti equipaggiamento illimitati"
+  },
+  {
+   "id": "AntiMaterielRiflesOnly",
+   "label": "Solo fucili anti-materiale"
+  },
+  {
+   "id": "BoltActionsOnly",
+   "label": "Solo fucili a otturatore"
+  },
+  {
+   "id": "Broke",
+   "label": "Pochi punti equipaggiamento"
+  },
+  {
+   "id": "BulletSponge",
+   "label": "Salute molto più alta"
+  },
+  {
+   "id": "Competitive",
+   "label": "Regole competitive"
+  },
+  {
+   "id": "CompetitiveLoadouts",
+   "label": "Equipaggiamenti competitivi"
+  },
+  {
+   "id": "FastMovement",
+   "label": "Movimento più rapido"
+  },
+  {
+   "id": "Frenzy",
+   "label": "Frenesia: nemici solo corpo a corpo (evento)"
+  },
+  {
+   "id": "Guerrillas",
+   "label": "Guerriglia: equipaggiamenti economici e improvvisati"
+  },
+  {
+   "id": "Hardcore",
+   "label": "Hardcore: niente HUD d'aiuto, danni realistici"
+  },
+  {
+   "id": "HeadshotOnly",
+   "label": "Solo colpi alla testa"
+  },
+  {
+   "id": "HotPotato",
+   "label": "Granata alla morte"
+  },
+  {
+   "id": "LockedAim",
+   "label": "Mira bloccata al centro"
+  },
+  {
+   "id": "NoAim",
+   "label": "Niente mira con i congegni"
+  },
+  {
+   "id": "OfficialRules",
+   "label": "Regole ufficiali"
+  },
+  {
+   "id": "PistolsOnly",
+   "label": "Solo pistole"
+  },
+  {
+   "id": "ShotgunsOnly",
+   "label": "Solo fucili a pompa"
+  },
+  {
+   "id": "SlowCaptureTimes",
+   "label": "Conquista degli obiettivi più lenta"
+  },
+  {
+   "id": "SlowMovement",
+   "label": "Movimento più lento"
+  },
+  {
+   "id": "SoldierOfFortune",
+   "label": "I punti equipaggiamento si guadagnano uccidendo"
+  },
+  {
+   "id": "SpecialOperations",
+   "label": "Operazioni speciali: pochi giocatori, molto equipaggiamento"
+  },
+  {
+   "id": "Strapped",
+   "label": "Munizioni scarse"
+  },
+  {
+   "id": "Ultralethal",
+   "label": "Ultraletale: un colpo, un morto"
+  },
+  {
+   "id": "Vampirism",
+   "label": "Le uccisioni restituiscono salute"
+  },
+  {
+   "id": "Warlords",
+   "label": "Signori della guerra"
+  },
+  {
+   "id": "Welrods",
+   "label": "Welrod per tutti"
+  },
+  {
+   "id": "WelrodsOnly",
+   "label": "Solo Welrod"
+  }
+ ],
+ "lighting": [
+  {
+   "id": "Day",
+   "label": "Giorno"
+  },
+  {
+   "id": "Night",
+   "label": "Notte"
+  }
+ ]
+}

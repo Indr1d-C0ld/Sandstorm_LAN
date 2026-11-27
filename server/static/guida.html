@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e0b">
+<title>SandLAN – Guida</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header id="topbar"></header>
+<main class="page">
+  <section class="card guide">
+    <h1>Guida</h1>
+    <p>SandLAN fa girare il server dedicato di <b>Insurgency: Sandstorm</b> (build 148558, 2021) su Balthasar
+      sotto Wine, solo in rete locale. Il server di gioco resta <b>spento</b> finché l'amministratore non lo avvia dal pannello;
+      il pannello invece è sempre acceso e consuma pochissimo.</p>
+
+    <h2>Entrare in partita</h2>
+    <ol>
+      <li>L'amministratore avvia il server (Admin › <i>Avvia server</i>, oppure <i>Gioca ora</i> su una battaglia).
+        Serve circa mezzo minuto.</li>
+      <li>Nel gioco apri la console con il tasto <code>~</code> (o <code>ò</code>/<code>\</code> sulle tastiere italiane) e scrivi
+        il comando mostrato nella pagina <a href="/">Live</a>, per esempio <code>open 192.168.178.27:27102</code>.</li>
+      <li>Con la password di gioco impostata: <code>open 192.168.178.27:27102?Password=xxxx</code>.</li>
+    </ol>
+    <p>Il server non compare nell'elenco dei server del gioco: sotto Wine, senza Steam, la query della porta 27131 non risponde.
+      Il collegamento diretto funziona comunque.</p>
+
+    <h2>Le pagine</h2>
+    <ul>
+      <li><b>Live</b>: scenario, stato della partita, obiettivi conquistati, giocatori, bot, cronaca della battaglia e prestazioni.</li>
+      <li><b>Battaglie</b>: situazioni pronte (sempre dalla parte degli insorgenti) e quelle salvate dall'admin.</li>
+      <li><b>Statistiche</b>: partite giocate, vittorie per scenario, modalità, giorno/notte, armi, storico con la cronaca di ogni partita.</li>
+      <li><b>Admin</b> (utente <code>admin</code>): avvio e arresto, partita, IA, tutte le regole delle modalità, comandi dal vivo,
+        console RCON, diagnostica e log.</li>
+    </ul>
+
+    <h2>Cooperativa e versus</h2>
+    <p><b>Checkpoint</b>, <b>Checkpoint Hardcore</b> e <b>Outpost</b> sono cooperative: tu e i compagni bot contro l'IA.
+      Scegli gli scenari che finiscono con <i>insorgenti</i> per giocare da ribelle. <b>Push</b>, <b>Frontline</b>,
+      <b>Firefight</b>, <b>Skirmish</b>, <b>Domination</b> e <b>Team Deathmatch</b> sono versus: con i bot attivi ogni squadra
+      viene riempita fino a <i>Bot per squadra</i>, e ne nascono vere battaglie campali. Entrando scegli la squadra degli insorgenti.
+      Con "la battaglia comincia anche senza giocatori" i bot combattono anche prima che tu entri.</p>
+
+    <h2>Quanti bot</h2>
+    <p>L'IA gira su un solo core: su Balthasar (i7-4770TE) il server tiene i 60 tick fino a circa <b>90-100 bot</b>, poi rallenta
+      (112 bot: 49 tick, 128: 36). Il pannello avvisa sopra 90 e non accetta più di 120 bot stimati; il tick reale è sempre
+      visibile in Live e in Diagnostica. Sotto i 30 tick la partita diventa scattosa.</p>
+
+    <h2>L'intelligenza artificiale</h2>
+    <p>Lo studio del binario del server (vedi <code>docs/re-ia.md</code> nel progetto) ha chiarito cosa si può regolare:</p>
+    <ul>
+      <li><b>Comportamento tattico</b>, per modalità: difficoltà globale, quota e raggio delle imboscate, pattuglie, territori
+        difesi, rinforzi e contrattacchi, supporto di fuoco, equipaggiamenti da soldato. Si cambiano anche durante la partita.</li>
+      <li><b>Percezione e decisioni</b> (modulo IA di Unreal): ampiezza della visione periferica, memoria di ciò che si è visto o
+        sentito, budget dei controlli di visibilità e delle query di copertura/aggiramento. Valgono dopo un riavvio.</li>
+      <li><b>Il singolo soldato</b> (precisione, reazione, vista, udito, mimetismo, soppressione, morale, granate: circa 70
+        parametri) sta nell'asset <code>BotSkillConfig</code> del gioco, che gli ini non raggiungono. Il pannello legge
+        l'originale dai pak del gioco, applica le modifiche e scrive <code>SandLAN-BotSkill_P.pak</code>, che il server monta
+        con la priorità più alta. I giocatori non installano nulla: l'IA gira solo sul server. Vale dal riavvio successivo.</li>
+    </ul>
+    <p>I preset (<i>Reclute</i>, <i>Realistico</i>, <i>Veterani</i>) regolano insieme tattica, percezione e soldato e lasciano
+      intatto il resto. L'obiettivo è un nemico credibile. Reagisce con tempi umani e impiega qualche istante a stringere la mira.
+      Sotto fuoco si ripara davvero e sbaglia di più. Dopo perdite pesanti la squadra ripiega invece di combattere fino all'ultimo
+      uomo. Nota chi si muove o corre più di chi resta fermo e accovacciato, e sente gli spari da lontano. Niente mira sovrumana.</p>
+    <p>Nella prova su Balthasar (Push con 80 bot, 150 s di combattimento) i punti fatti dai bot sono stati 490 con precisione
+      0,02, 760 con i valori originali e 965 con precisione 50: il pak agisce davvero sul comportamento.</p>
+
+    <h2>Applicare le modifiche</h2>
+    <ul>
+      <li><b>Salva e applica</b> con il server acceso ricarica lo scenario passando tutte le proprietà nell'URL: niente riavvio.</li>
+      <li>Le leve del modulo IA e il tick valgono solo dopo un riavvio: in quel caso compare un avviso con il pulsante.</li>
+      <li><b>Dal vivo › Proprietà della modalità</b> cambia un valore all'istante, fino al prossimo cambio di scenario.</li>
+      <li>A fine partita, se le impostazioni sono cambiate dall'avvio, è il pannello a scegliere lo scenario successivo, così valgono
+        i valori nuovi.</li>
+    </ul>
+
+    <h2>Se qualcosa non va</h2>
+    <ul>
+      <li><b>Il server non parte</b>: Admin › Log (righe del pannello in giallo) e Diagnostica › riga di comando.</li>
+      <li><b>"Terminato con errore"</b>: di solito una proprietà con un valore non valido. Torna al preset e riprova.</li>
+      <li><b>Partita lenta</b>: guarda il tick in Diagnostica e riduci i bot.</li>
+      <li>Il file <code>Insurgency.log</code> completo si scarica da Admin › Log.</li>
+    </ul>
+
+    <h2>Tecnica</h2>
+    <p>Pannello in Python (aiohttp) con pagine HTML/JS senza dipendenze, servizio systemd utente <code>sandlan-panel</code> su
+      Balthasar, porta 8027. Il server di gioco gira con Wine nel prefisso <code>~/.local/share/sandstorm-wine</code>, RCON
+      solo su 127.0.0.1. Ogni avvio rigenera <code>Game.ini</code>, <code>Engine.ini</code> e il ciclo degli scenari.</p>
+  </section>
+</main>
+<script src="/static/js/common.js"></script>
+<script>new SL.LiveSocket(() => {});</script>
+</body>
+</html>

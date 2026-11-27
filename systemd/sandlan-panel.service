@@ -1,0 +1,21 @@
+# Servizio systemd UTENTE per il pannello SandLAN (installato da deploy/installa.sh,
+# che sostituisce @ROOT@ con la cartella dell'applicazione).
+# Log: journalctl --user -u sandlan-panel -f
+[Unit]
+Description=SandLAN - pannello del server di Insurgency: Sandstorm
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@/server
+ExecStart=@ROOT@/server/start_panel.sh
+Environment=PYTHONUNBUFFERED=1
+UnsetEnvironment=DISPLAY WAYLAND_DISPLAY
+Restart=on-failure
+RestartSec=3
+# SIGTERM solo al pannello, che ferma con garbo il server di gioco (e se serve wineserver -k)
+KillMode=mixed
+TimeoutStopSec=45
+
+[Install]
+WantedBy=default.target

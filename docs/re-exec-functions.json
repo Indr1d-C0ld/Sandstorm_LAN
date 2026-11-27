@@ -1,0 +1,1367 @@
+[
+ {
+  "package": "/Script/AIModule",
+  "class": "AISystem",
+  "function": "AIIgnorePlayers",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/AIModule",
+  "class": "AISystem",
+  "function": "AILoggingVerbose",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "BugIt",
+  "flags": "0x00020600",
+  "params": [
+   "ScreenShotDescription"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "BugItGo",
+  "flags": "0x00020600",
+  "params": [
+   "X",
+   "Y",
+   "Z",
+   "Pitch",
+   "Yaw",
+   "Roll"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "BugItStringCreator",
+  "flags": "0x00c20600",
+  "params": [
+   "ViewLocation",
+   "ViewRotation",
+   "GoString",
+   "LocString"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "ChangeSize",
+  "flags": "0x04020600",
+  "params": [
+   "F"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "CheatScript",
+  "flags": "0x00020601",
+  "params": [
+   "ScriptName"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DamageTarget",
+  "flags": "0x04020600",
+  "params": [
+   "DamageAmount"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DebugCapsuleSweep",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DebugCapsuleSweepCapture",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DebugCapsuleSweepChannel",
+  "flags": "0x00020600",
+  "params": [
+   "Channel"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DebugCapsuleSweepClear",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DebugCapsuleSweepComplex",
+  "flags": "0x00020600",
+  "params": [
+   "bTraceComplex"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DebugCapsuleSweepPawn",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DebugCapsuleSweepSize",
+  "flags": "0x00020600",
+  "params": [
+   "HalfHeight",
+   "Radius"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DestroyAll",
+  "flags": "0x00020600",
+  "params": [
+   "aClass"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DestroyAllPawnsExceptTarget",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DestroyPawns",
+  "flags": "0x00020600",
+  "params": [
+   "aClass"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DestroyServerStatReplicator",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DestroyTarget",
+  "flags": "0x04020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DumpChatState",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DumpOnlineSessionState",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DumpPartyState",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "DumpVoiceMutingState",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "FlushLog",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "Fly",
+  "flags": "0x04020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "FreezeFrame",
+  "flags": "0x04020600",
+  "params": [
+   "Delay"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "Ghost",
+  "flags": "0x04020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "God",
+  "flags": "0x04020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "InvertMouse",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "LogLoc",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "OnlyLoadLevel",
+  "flags": "0x00020600",
+  "params": [
+   "PackageName"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "PlayersOnly",
+  "flags": "0x04020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "SetMouseSensitivityToDefault",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "SetWorldOrigin",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "Slomo",
+  "flags": "0x04020600",
+  "params": [
+   "NewTimeDilation"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "SpawnServerStatReplicator",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "StreamLevelIn",
+  "flags": "0x00020600",
+  "params": [
+   "PackageName"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "StreamLevelOut",
+  "flags": "0x00020600",
+  "params": [
+   "PackageName"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "Summon",
+  "flags": "0x00020600",
+  "params": [
+   "ClassName"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "Teleport",
+  "flags": "0x04020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "TestCollisionDistance",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "ToggleAILogging",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "ToggleDebugCamera",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "ToggleServerStatReplicatorClientOverwrite",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "ToggleServerStatReplicatorUpdateStatNet",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "UpdateSafeArea",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "ViewActor",
+  "flags": "0x00020600",
+  "params": [
+   "ActorName"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "ViewClass",
+  "flags": "0x00020600",
+  "params": [
+   "DesiredClass"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "ViewPlayer",
+  "flags": "0x00020600",
+  "params": [
+   "S"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "ViewSelf",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "CheatManager",
+  "function": "Walk",
+  "flags": "0x04020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "DebugCameraController",
+  "function": "ShowDebugSelectedInfo",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "GameInstance",
+  "function": "DebugCreatePlayer",
+  "flags": "0x00020600",
+  "params": [
+   "ControllerId"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "GameInstance",
+  "function": "DebugRemovePlayer",
+  "flags": "0x00020600",
+  "params": [
+   "ControllerId"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "GameMode",
+  "function": "Say",
+  "flags": "0x04020600",
+  "params": [
+   "Msg"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "GameMode",
+  "function": "SetBandwidthLimit",
+  "flags": "0x00020600",
+  "params": [
+   "AsyncIOBandwidthLimit"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "GameViewportClient",
+  "function": "SSSwapControllers",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "GameViewportClient",
+  "function": "SetConsoleTarget",
+  "flags": "0x00020600",
+  "params": [
+   "PlayerIndex"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "GameViewportClient",
+  "function": "ShowTitleSafeArea",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "HUD",
+  "function": "NextDebugTarget",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "HUD",
+  "function": "PreviousDebugTarget",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "HUD",
+  "function": "ShowDebug",
+  "flags": "0x00020600",
+  "params": [
+   "DebugType"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "HUD",
+  "function": "ShowDebugForReticleTargetToggle",
+  "flags": "0x00020601",
+  "params": [
+   "DesiredClass"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "HUD",
+  "function": "ShowDebugToggleSubCategory",
+  "flags": "0x00020601",
+  "params": [
+   "Category"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "HUD",
+  "function": "ShowHUD",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "HealthSnapshotBlueprintLibrary",
+  "function": "LogPerformanceSnapshot",
+  "flags": "0x04022601",
+  "params": [
+   "SnapshotTitle",
+   "bResetStats"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "HealthSnapshotBlueprintLibrary",
+  "function": "StartPerformanceSnapshots",
+  "flags": "0x04022601",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "HealthSnapshotBlueprintLibrary",
+  "function": "StopPerformanceSnapshots",
+  "flags": "0x04022601",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "Camera",
+  "flags": "0x00020600",
+  "params": [
+   "NewMode"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "ConsoleKey",
+  "flags": "0x00020600",
+  "params": [
+   "Key"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "EnableCheats",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "FOV",
+  "flags": "0x00020600",
+  "params": [
+   "NewFOV"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "LocalTravel",
+  "flags": "0x00020600",
+  "params": [
+   "URL"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "Pause",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "RestartLevel",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "SendToConsole",
+  "flags": "0x00020600",
+  "params": [
+   "Command"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "ServerExec",
+  "flags": "0x00020601",
+  "params": [
+   "Msg"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "SetName",
+  "flags": "0x00020600",
+  "params": [
+   "S"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "StartFire",
+  "flags": "0x00020600",
+  "params": [
+   "FireModeNum"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "SwitchLevel",
+  "flags": "0x00020600",
+  "params": [
+   "URL"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "TestServerLevelVisibilityChange",
+  "flags": "0x00040601",
+  "params": [
+   "PackageName",
+   "FileName"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerController",
+  "function": "ToggleSpeaking",
+  "flags": "0x00020600",
+  "params": [
+   "bInSpeaking"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerInput",
+  "function": "ClearSmoothing",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerInput",
+  "function": "InvertAxis",
+  "flags": "0x00020601",
+  "params": [
+   "AxisName"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerInput",
+  "function": "InvertAxisKey",
+  "flags": "0x00020601",
+  "params": [
+   "AxisKey"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerInput",
+  "function": "SetBind",
+  "flags": "0x00020601",
+  "params": [
+   "BindName",
+   "Command"
+  ]
+ },
+ {
+  "package": "/Script/Engine",
+  "class": "PlayerInput",
+  "function": "SetMouseSensitivity",
+  "flags": "0x00020601",
+  "params": [
+   "Sensitivity"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "HUDBase",
+  "function": "DebugToggleOverlay",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSBasePlayerController",
+  "function": "ResetPlayerAccount",
+  "flags": "0x00040601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIDebugHUD",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIDebugHUDSpectate",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIDebugThreats",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIDifficulty",
+  "flags": "0x00020601",
+  "params": [
+   "NewDifficulty"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIModifyMorale",
+  "flags": "0x00020601",
+  "params": [
+   "Amount"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AINoTargetPlayer",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIPurge",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIPurgeEnemy",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIPurgeFriendly",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIRespawnBots",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIRespawnEnemyBots",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIRespawnFriendlyBots",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AISetBotsAmount",
+  "flags": "0x00020601",
+  "params": [
+   "Amount"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AISpawn",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AIToggle",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AddCompassTestMarker",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "AiPerceptionToggle",
+  "flags": "0x40020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "BlindMe",
+  "flags": "0x00020601",
+  "params": [
+   "Duration",
+   "FadeTime",
+   "Suppression"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "ForceObjectiveCapture",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "GiveAmmo",
+  "flags": "0x00020601",
+  "params": [
+   "Count"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "GiveItem",
+  "flags": "0x00420601",
+  "params": [
+   "ItemClass"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "GiveSupplyPoints",
+  "flags": "0x00020601",
+  "params": [
+   "Count"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "GiveWeapon",
+  "flags": "0x00420601",
+  "params": [
+   "WeaponClass"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "GiveWeaponUpgrade",
+  "flags": "0x00420601",
+  "params": [
+   "UpgradeClass"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "GoToLocation",
+  "flags": "0x00420601",
+  "params": [
+   "Location"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "GodMode",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "HurtMe",
+  "flags": "0x00020601",
+  "params": [
+   "DamageAmount"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "IgnoreRoundOver",
+  "flags": "0x00020601",
+  "params": [
+   "bIgnoreRoundOver"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "Noclip",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "RemoveWeaponUpgrade",
+  "flags": "0x00420601",
+  "params": [
+   "UpgradeClass"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "RespawnMe",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "ResupplyNow",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "SetExperience",
+  "flags": "0x00020601",
+  "params": [
+   "Experience"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "SpawnFireSupport",
+  "flags": "0x00420601",
+  "params": [
+   "FireSupportClassName",
+   "bEnemy"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "SpewSpawnZones",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "SuppressMe",
+  "flags": "0x00020601",
+  "params": [
+   "Suppression",
+   "HoldTime"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheatManager",
+  "function": "TestNavSpawning",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheckpointGameMode",
+  "function": "CheatCounterAttack",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheckpointGameMode",
+  "function": "CheatFinishCounterAttack",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSCheckpointGameMode",
+  "function": "CheatRespawnBotsRandomCounterAttackClass",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSGameInstance",
+  "function": "MountMod",
+  "flags": "0x00020601",
+  "params": [
+   "PluginName",
+   "Path"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSGameInstance",
+  "function": "MountPak",
+  "flags": "0x00020601",
+  "params": [
+   "PakPath"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSGameInstance",
+  "function": "MountPaksInDirectory",
+  "flags": "0x00020601",
+  "params": [
+   "Directory"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSGameState",
+  "function": "DebugStartMapVoteFromCycle",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSGameViewportClient",
+  "function": "SSForceGamepadId",
+  "flags": "0x00040601",
+  "params": [
+   "NewControllerId"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSGameViewportClient",
+  "function": "SSForceKeyboardId",
+  "flags": "0x00040601",
+  "params": [
+   "NewControllerId"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSMultiplayerMode",
+  "function": "CheatCaptureObjective",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSMultiplayerMode",
+  "function": "RespawnAllBots",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminBanPlayer",
+  "flags": "0x00020601",
+  "params": [
+   "PlayerId",
+   "BanDuration"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminCheat",
+  "flags": "0x00020601",
+  "params": [
+   "Command"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminConsoleCommand",
+  "flags": "0x00020601",
+  "params": [
+   "Command"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminDebugLightLevels",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminDebugPlayerState",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminExtendRoundTimer",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminForceGameOver",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminGetGamemodeProperty",
+  "flags": "0x00020601",
+  "params": [
+   "Property"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminKickPlayer",
+  "flags": "0x00020601",
+  "params": [
+   "PlayerId"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminRespawnAllPlayers",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminRestartRound",
+  "flags": "0x00020601",
+  "params": [
+   "bSwitchTeams"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminSetGamemodeProperty",
+  "flags": "0x00020601",
+  "params": [
+   "Property",
+   "Value"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminTravelMap",
+  "flags": "0x00020601",
+  "params": [
+   "TravelArgs"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminTravelScenario",
+  "flags": "0x00020601",
+  "params": [
+   "Scenario"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "AdminUnbanPlayer",
+  "flags": "0x00020601",
+  "params": [
+   "UniqueId"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "BenchmarkStart",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "ConfirmLoadout",
+  "flags": "0x04020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "CycleDebugCamera",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "DebugFireSupportRadialMenu",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "JoinFaction",
+  "flags": "0x04020601",
+  "params": [
+   "FactionId"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "JoinPlayerClass",
+  "flags": "0x04020601",
+  "params": [
+   "DesiredClass"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "Kill",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "PrintAvailableFireSupport",
+  "flags": "0x00020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "QAGetPos",
+  "flags": "0x00020601",
+  "params": [
+   "bCopyToClipboard"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSPlayerController",
+  "function": "SaveCurrentLoadout",
+  "flags": "0x04020601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSSoldier",
+  "function": "Incapacitate",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSSoldier",
+  "function": "IncrementSuppression",
+  "flags": "0x04020601",
+  "params": [
+   "Increment",
+   "HoldTime",
+   "InSuppressionContext",
+   "DistToSrc"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSSoldier",
+  "function": "Revive",
+  "flags": "0x00020600",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSSoldier",
+  "function": "SpawnRandomInventoryFromAvailableItems",
+  "flags": "0x00080601",
+  "params": []
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSSpectatorPawn",
+  "function": "AdminCheat",
+  "flags": "0x00020601",
+  "params": [
+   "Command"
+  ]
+ },
+ {
+  "package": "/Script/Insurgency",
+  "class": "INSSpectatorPawn",
+  "function": "ResetCameraPosition",
+  "flags": "0x00020601",
+  "params": []
+ }
+]

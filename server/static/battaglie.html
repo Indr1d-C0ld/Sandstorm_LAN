@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e0b">
+<title>SandLAN – Battaglie</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header id="topbar"></header>
+<main class="page">
+  <section class="card stack">
+    <header><h2>Libreria delle battaglie</h2><span class="muted small" id="who"></span></header>
+    <p class="muted" style="margin:0">Ogni battaglia è uno scenario del gioco reso una situazione precisa: luce, forze in campo, mutator,
+      preset dell'IA e regole. Si gioca sempre dalla parte degli insorgenti. Quelle salvate dall'amministratore compaiono
+      accanto a quelle pronte; si creano dalla scheda <i>Partita</i> del pannello admin.</p>
+    <div class="row">
+      <select id="f-map"><option value="">Tutte le mappe</option></select>
+      <select id="f-kind"><option value="">Tutte</option><option value="builtin">Pronte</option><option value="user">Salvate</option></select>
+      <input type="search" id="f-text" class="grow" placeholder="Cerca…">
+    </div>
+  </section>
+  <section class="cards" id="list"></section>
+
+  <section class="card stack">
+    <header><h2>Mappe disponibili</h2><span class="muted small">build 148558 · 13 mappe, ogni mappa ha scenari per più modalità</span></header>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Mappa</th><th>Ambientazione</th><th class="num">Scenari</th><th>Modalità</th></tr></thead><tbody id="maps"></tbody></table></div>
+  </section>
+</main>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/battaglie.js"></script>
+</body>
+</html>

@@ -1,0 +1,1883 @@
+{
+ "engine": "UE 4.25 (Insurgency: Sandstorm server CL 148558)",
+ "classes": {
+  "BotSkillConfig": [
+   {
+    "name": "HearAwareDistanceRadial",
+    "type": "FloatProperty",
+    "offset": 48,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 3000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "HearAwareDistanceGunshot",
+    "type": "FloatProperty",
+    "offset": 52,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 5000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "HearAwareDistanceSprintFootstep",
+    "type": "FloatProperty",
+    "offset": 56,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "HearAwareDistanceFootsteps",
+    "type": "FloatProperty",
+    "offset": 60,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 500.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "HearAwareDistanceBreach",
+    "type": "FloatProperty",
+    "offset": 64,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "HearAwareDistanceDoor",
+    "type": "FloatProperty",
+    "offset": 68,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 500.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "HearAwareDistanceRigExplosive",
+    "type": "FloatProperty",
+    "offset": 72,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 500.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "HearDistanceFootstepsSprinting",
+    "type": "FloatProperty",
+    "offset": 76,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 3500.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "HearDistanceFootstepsRunning",
+    "type": "FloatProperty",
+    "offset": 80,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "SightRangeAlert",
+    "type": "FloatProperty",
+    "offset": 84,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 20000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "SightRangeIdle",
+    "type": "FloatProperty",
+    "offset": 88,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 5000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "SightRangeWithinSmokeGrenade",
+    "type": "FloatProperty",
+    "offset": 92,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1500.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "SightRangeWithinSmokeGrenadeEye",
+    "type": "FloatProperty",
+    "offset": 96,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 250.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "SightRangeSmokeEyeFrac",
+    "type": "FloatProperty",
+    "offset": 100,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.8,
+    "default_source": "ctor"
+   },
+   {
+    "name": "TurnSpeedMaxAngleThreshold",
+    "type": "FloatProperty",
+    "offset": 104,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 90.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "TurnSpeedMinAngleThreshold",
+    "type": "FloatProperty",
+    "offset": 108,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 5.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "TurnSpeedMaxAngle",
+    "type": "FloatProperty",
+    "offset": 112,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 20.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "TurnSpeedMinAngle",
+    "type": "FloatProperty",
+    "offset": 116,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 45.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "AccuracyMultiplier",
+    "type": "FloatProperty",
+    "offset": 120,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "SuppressionAccuracyMultiplier",
+    "type": "FloatProperty",
+    "offset": 124,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.4,
+    "default_source": "ctor"
+   },
+   {
+    "name": "AttackDelayClose",
+    "type": "FloatProperty",
+    "offset": 128,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.5,
+    "default_source": "ctor"
+   },
+   {
+    "name": "AttackDelayDistant",
+    "type": "FloatProperty",
+    "offset": 132,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1.2,
+    "default_source": "ctor"
+   },
+   {
+    "name": "AttackDelayMelee",
+    "type": "FloatProperty",
+    "offset": 136,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.5,
+    "default_source": "ctor"
+   },
+   {
+    "name": "DistanceRange",
+    "type": "FloatProperty",
+    "offset": 140,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 10000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "CloseRange",
+    "type": "FloatProperty",
+    "offset": 144,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ChanceAtDistanceStanding",
+    "type": "FloatProperty",
+    "offset": 148,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 10.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ChanceAtCloseRangeStanding",
+    "type": "FloatProperty",
+    "offset": 152,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 100.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ChanceAtDistanceCrouched",
+    "type": "FloatProperty",
+    "offset": 156,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2.5,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ChanceAtCloseRangeCrouched",
+    "type": "FloatProperty",
+    "offset": 160,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 50.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ChanceAtDistanceProne",
+    "type": "FloatProperty",
+    "offset": 164,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ChanceAtCloseRangeProne",
+    "type": "FloatProperty",
+    "offset": 168,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 20.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ChanceSprintMultiplier",
+    "type": "FloatProperty",
+    "offset": 172,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ChanceMovingMultiplier",
+    "type": "FloatProperty",
+    "offset": 176,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1.25,
+    "default_source": "ctor"
+   },
+   {
+    "name": "WeaponCategoryConfigs",
+    "type": "MapProperty",
+    "offset": 184,
+    "size": 80,
+    "array_dim": 1,
+    "key": "EnumProperty<EFirearmCategory>",
+    "value": "StructProperty<FirearmAIConfig>",
+    "flags": "0x10000000000005",
+    "default": {},
+    "default_source": "zero-init"
+   },
+   {
+    "name": "DefaultCategoryConfig",
+    "type": "StructProperty",
+    "offset": 264,
+    "array_dim": 1,
+    "struct": "FirearmAIConfig",
+    "flags": "0x10000000000005",
+    "default": {
+     "MaxDistance": 30000.0,
+     "MinAttackDegrees": 0.2,
+     "MinAttackDegreesClose": 20.0,
+     "MaxAttackDegrees": 0.4,
+     "ProjectileSpreadZeroTimeFar": 6.0,
+     "ProjectileSpreadZeroTimeClose": 3.0,
+     "BloatBoxMin": {
+      "X": 150.0,
+      "Y": 50.0
+     },
+     "BloatBoxMax": {
+      "X": 300.0,
+      "Y": 100.0
+     }
+    },
+    "default_source": "ctor"
+   },
+   {
+    "name": "ValidBehaviors",
+    "type": "SetProperty",
+    "offset": 304,
+    "size": 80,
+    "array_dim": 1,
+    "inner": "ClassProperty<BotBehavior>",
+    "flags": "0x14000000000005",
+    "default": [
+     "BotBehavior_Ambush",
+     "BotBehavior_AttackMelee",
+     "BotBehavior_AttackRanged",
+     "BotBehavior_DestroyObjective",
+     "BotBehavior_FireRocket",
+     "BotBehavior_FleeGrenade",
+     "BotBehavior_FlushTarget",
+     "BotBehavior_FollowSquadLeader",
+     "BotBehavior_Investigate",
+     "BotBehavior_MoveToObjective",
+     "BotBehavior_MoveToSeat",
+     "BotBehavior_Pursue",
+     "BotBehavior_RequestFireSupport",
+     "BotBehavior_Retreat",
+     "BotBehavior_SuppressTarget",
+     "BotBehavior_ThrowBackGrenade",
+     "BotBehavior_ThrowGrenade",
+     "BotBehavior_ThrowGrenadeAtWindows",
+     "BotBehavior_ThrowSmokeGrenade",
+     "BotBehavior_UseSmartActor",
+     "BotBehavior_Vehicle",
+     "BotBehavior_Wander"
+    ],
+    "default_source": "ctor"
+   },
+   {
+    "name": "DoorBreachAwareDistance",
+    "type": "FloatProperty",
+    "offset": 384,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 3000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "FragGrenadeMinDetonateTime",
+    "type": "FloatProperty",
+    "offset": 388,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1.5,
+    "default_source": "ctor"
+   },
+   {
+    "name": "bOnlyGrenadeUnreachable",
+    "type": "BoolProperty",
+    "offset": 392,
+    "size": 1,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "bool_mask": 255,
+    "bool_kind": "native bool",
+    "default": false,
+    "default_source": "ctor"
+   },
+   {
+    "name": "bCanGrenadeWithLOS",
+    "type": "BoolProperty",
+    "offset": 393,
+    "size": 1,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "bool_mask": 255,
+    "bool_kind": "native bool",
+    "default": false,
+    "default_source": "ctor"
+   },
+   {
+    "name": "GrenadeMinimumDistance",
+    "type": "FloatProperty",
+    "offset": 396,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "GrenadeInaccuracyMaxDistance",
+    "type": "FloatProperty",
+    "offset": 400,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1500.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "SquadGrenadeCooldown",
+    "type": "FloatProperty",
+    "offset": 404,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 45.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "GrenadeInaccuracyMin",
+    "type": "StructProperty",
+    "offset": 408,
+    "array_dim": 1,
+    "struct": "Vector2D",
+    "flags": "0x10000000000005",
+    "default": {
+     "X": 200.0,
+     "Y": 200.0
+    },
+    "default_source": "ctor"
+   },
+   {
+    "name": "GrenadeInaccuracyMax",
+    "type": "StructProperty",
+    "offset": 416,
+    "array_dim": 1,
+    "struct": "Vector2D",
+    "flags": "0x10000000000005",
+    "default": {
+     "X": 400.0,
+     "Y": 400.0
+    },
+    "default_source": "ctor"
+   },
+   {
+    "name": "RocketMinimumDistance",
+    "type": "FloatProperty",
+    "offset": 424,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "RocketSquadCooldown",
+    "type": "FloatProperty",
+    "offset": 428,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 45.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "RocketMinimumClusterSize",
+    "type": "IntProperty",
+    "offset": 432,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ZeroTimeMultiplierEasy",
+    "type": "FloatProperty",
+    "offset": 436,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 3.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ZeroTimeMultiplierHard",
+    "type": "FloatProperty",
+    "offset": 440,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.5,
+    "default_source": "ctor"
+   },
+   {
+    "name": "BloatBoxMultiplierEasy",
+    "type": "FloatProperty",
+    "offset": 444,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "BloatBoxMultiplierHard",
+    "type": "FloatProperty",
+    "offset": 448,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.5,
+    "default_source": "ctor"
+   },
+   {
+    "name": "BloatBoxMultiplierDistance",
+    "type": "FloatProperty",
+    "offset": 452,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "BloatBoxMultiplierMaxDistance",
+    "type": "FloatProperty",
+    "offset": 456,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 10000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "BloatBoxMultiplierMinDistance",
+    "type": "FloatProperty",
+    "offset": 460,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "bBotIgnoresDamage",
+    "type": "BoolProperty",
+    "offset": 464,
+    "size": 1,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "bool_mask": 255,
+    "bool_kind": "native bool",
+    "default": false,
+    "default_source": "ctor"
+   },
+   {
+    "name": "bBotHasInfiniteAmmo",
+    "type": "BoolProperty",
+    "offset": 465,
+    "size": 1,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "bool_mask": 255,
+    "bool_kind": "native bool",
+    "default": false,
+    "default_source": "ctor"
+   },
+   {
+    "name": "bBotUsesVehicles",
+    "type": "BoolProperty",
+    "offset": 466,
+    "size": 1,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "bool_mask": 255,
+    "bool_kind": "native bool",
+    "default": true,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MemoryMaxAge",
+    "type": "FloatProperty",
+    "offset": 468,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 90.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "CoverSuppressionToCowerCombat",
+    "type": "FloatProperty",
+    "offset": 472,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.75,
+    "default_source": "ctor"
+   },
+   {
+    "name": "CoverSuppressionToCower",
+    "type": "FloatProperty",
+    "offset": 476,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.5,
+    "default_source": "ctor"
+   },
+   {
+    "name": "CoverSuppressionToRecover",
+    "type": "FloatProperty",
+    "offset": 480,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.25,
+    "default_source": "ctor"
+   },
+   {
+    "name": "CoverCowerMinTime",
+    "type": "FloatProperty",
+    "offset": 484,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2.5,
+    "default_source": "ctor"
+   },
+   {
+    "name": "AmbushBonusDistance",
+    "type": "FloatProperty",
+    "offset": 488,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 2000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "AmbushReactionTimeMultiplier",
+    "type": "FloatProperty",
+    "offset": 492,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1.6,
+    "default_source": "ctor"
+   },
+   {
+    "name": "AmbushAccuracyMultiplier",
+    "type": "FloatProperty",
+    "offset": 496,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1.25,
+    "default_source": "ctor"
+   },
+   {
+    "name": "AmbushTurnSpeedMultiplier",
+    "type": "FloatProperty",
+    "offset": 500,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 1.8,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MoraleRestoreTime",
+    "type": "FloatProperty",
+    "offset": 504,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 10.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MoraleLostOnHeadShot",
+    "type": "FloatProperty",
+    "offset": 508,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 50.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MoraleLostOnDeath",
+    "type": "FloatProperty",
+    "offset": 512,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 15.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MoraleLostOnGruesomeDeath",
+    "type": "FloatProperty",
+    "offset": 516,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 35.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MoraleToRetreat",
+    "type": "FloatProperty",
+    "offset": 520,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 10.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MoraleToRecover",
+    "type": "FloatProperty",
+    "offset": 524,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 90.0,
+    "default_source": "ctor"
+   }
+  ]
+ },
+ "structs": {
+  "FirearmAIConfig": [
+   {
+    "name": "MaxDistance",
+    "type": "FloatProperty",
+    "offset": 0,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 30000.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MinAttackDegrees",
+    "type": "FloatProperty",
+    "offset": 4,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.2,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MinAttackDegreesClose",
+    "type": "FloatProperty",
+    "offset": 8,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 20.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "MaxAttackDegrees",
+    "type": "FloatProperty",
+    "offset": 12,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000000005",
+    "default": 0.4,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ProjectileSpreadZeroTimeFar",
+    "type": "FloatProperty",
+    "offset": 16,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000010015",
+    "default": 6.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "ProjectileSpreadZeroTimeClose",
+    "type": "FloatProperty",
+    "offset": 20,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000000010015",
+    "default": 3.0,
+    "default_source": "ctor"
+   },
+   {
+    "name": "BloatBoxMin",
+    "type": "StructProperty",
+    "offset": 24,
+    "array_dim": 1,
+    "struct": "Vector2D",
+    "flags": "0x10000000010015",
+    "default": {
+     "X": 150.0,
+     "Y": 50.0
+    },
+    "default_source": "ctor"
+   },
+   {
+    "name": "BloatBoxMax",
+    "type": "StructProperty",
+    "offset": 32,
+    "array_dim": 1,
+    "struct": "Vector2D",
+    "flags": "0x10000000010015",
+    "default": {
+     "X": 300.0,
+     "Y": 100.0
+    },
+    "default_source": "ctor"
+   }
+  ],
+  "Vector2D": [
+   {
+    "name": "X",
+    "type": "FloatProperty",
+    "offset": 0,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000001000005",
+    "default": null,
+    "default_source": "unknown"
+   },
+   {
+    "name": "Y",
+    "type": "FloatProperty",
+    "offset": 4,
+    "size": 4,
+    "array_dim": 1,
+    "flags": "0x10000001000005",
+    "default": null,
+    "default_source": "unknown"
+   }
+  ]
+ },
+ "enums": {
+  "EFirearmCategory": [
+   {
+    "name": "EFirearmCategory::AssaultRifle",
+    "value": 0
+   },
+   {
+    "name": "EFirearmCategory::LightMachineGun",
+    "value": 1
+   },
+   {
+    "name": "EFirearmCategory::BoltRifle",
+    "value": 2
+   },
+   {
+    "name": "EFirearmCategory::MarksmanRifle",
+    "value": 3
+   },
+   {
+    "name": "EFirearmCategory::Carbine",
+    "value": 4
+   },
+   {
+    "name": "EFirearmCategory::Shotgun",
+    "value": 5
+   },
+   {
+    "name": "EFirearmCategory::SubmachineGun",
+    "value": 6
+   },
+   {
+    "name": "EFirearmCategory::Pistol",
+    "value": 7
+   },
+   {
+    "name": "EFirearmCategory::Launcher",
+    "value": 8
+   },
+   {
+    "name": "EFirearmCategory::HeavyMachineGun",
+    "value": 9
+   },
+   {
+    "name": "EFirearmCategory::Count",
+    "value": 10
+   }
+  ]
+ },
+ "meta": {
+  "class_info": {
+   "name": "UBotSkillConfig",
+   "super": "DataAsset",
+   "package": "/Script/Insurgency",
+   "size": 528,
+   "class_params_va": "0x14710a680",
+   "static_class": "0x1445e0a10",
+   "internal_constructor": "0x1445e0c70",
+   "native_constructor": "0x14426e230"
+  },
+  "struct_info": {
+   "FirearmAIConfig": {
+    "size": 40,
+    "align": 4,
+    "structflags": "0x1",
+    "params_va": "0x148031380",
+    "native_constructor": "0x1445e0cc0",
+    "note": null
+   },
+   "Vector2D": {
+    "size": 8,
+    "align": 4,
+    "structflags": "0x38",
+    "params_va": "0x148094470",
+    "native_constructor": null,
+    "note": "nessun TCppStructOps con Construct trovato: default non determinati (struct di engine senza inizializzazione nel costruttore di default)"
+   }
+  },
+  "unhandled_ctor_insns": [],
+  "ctor_stores_outside_properties": [
+   [
+    "0xb8",
+    "0xc8"
+   ],
+   [
+    "0xd8",
+    "0xf0"
+   ],
+   [
+    "0xf8",
+    "0x104"
+   ],
+   [
+    "0x130",
+    "0x140"
+   ],
+   [
+    "0x150",
+    "0x168"
+   ],
+   [
+    "0x170",
+    "0x17c"
+   ]
+  ],
+  "ctor_container_adds": [
+   [
+    "0x130",
+    "BotBehavior_FollowSquadLeader"
+   ],
+   [
+    "0x130",
+    "BotBehavior_MoveToObjective"
+   ],
+   [
+    "0x130",
+    "BotBehavior_Wander"
+   ],
+   [
+    "0x130",
+    "BotBehavior_ThrowBackGrenade"
+   ],
+   [
+    "0x130",
+    "BotBehavior_AttackRanged"
+   ],
+   [
+    "0x130",
+    "BotBehavior_ThrowGrenade"
+   ],
+   [
+    "0x130",
+    "BotBehavior_ThrowSmokeGrenade"
+   ],
+   [
+    "0x130",
+    "BotBehavior_ThrowGrenadeAtWindows"
+   ],
+   [
+    "0x130",
+    "BotBehavior_FireRocket"
+   ],
+   [
+    "0x130",
+    "BotBehavior_FlushTarget"
+   ],
+   [
+    "0x130",
+    "BotBehavior_SuppressTarget"
+   ],
+   [
+    "0x130",
+    "BotBehavior_FleeGrenade"
+   ],
+   [
+    "0x130",
+    "BotBehavior_AttackMelee"
+   ],
+   [
+    "0x130",
+    "BotBehavior_Retreat"
+   ],
+   [
+    "0x130",
+    "BotBehavior_RequestFireSupport"
+   ],
+   [
+    "0x130",
+    "BotBehavior_Ambush"
+   ],
+   [
+    "0x130",
+    "BotBehavior_Pursue"
+   ],
+   [
+    "0x130",
+    "BotBehavior_Investigate"
+   ],
+   [
+    "0x130",
+    "BotBehavior_Vehicle"
+   ],
+   [
+    "0x130",
+    "BotBehavior_MoveToSeat"
+   ],
+   [
+    "0x130",
+    "BotBehavior_DestroyObjective"
+   ],
+   [
+    "0x130",
+    "BotBehavior_UseSmartActor"
+   ]
+  ]
+ },
+ "asset_validation": {
+  "DefaultBotSkillConfig": {
+   "overrides": {
+    "TurnSpeedMaxAngle": 60.0,
+    "TurnSpeedMinAngle": 90.0,
+    "SuppressionAccuracyMultiplier": 0.3,
+    "AttackDelayDistant": 1.5,
+    "DistanceRange": 15000.0,
+    "CloseRange": 500.0,
+    "ChanceAtDistanceStanding": 5.0,
+    "ChanceAtDistanceCrouched": 2.0,
+    "WeaponCategoryConfigs": {
+     "EFirearmCategory::Launcher": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 0.0,
+      "ProjectileSpreadZeroTimeClose": 0.0,
+      "BloatBoxMin": {
+       "X": 150.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 200.0,
+       "Y": 100.0
+      }
+     },
+     "EFirearmCategory::MarksmanRifle": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 0.2,
+      "MinAttackDegreesClose": 10.0,
+      "MaxAttackDegrees": 0.4,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 125.0,
+       "Y": 80.0
+      }
+     },
+     "EFirearmCategory::BoltRifle": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 0.2,
+      "MinAttackDegreesClose": 10.0,
+      "MaxAttackDegrees": 0.5,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 125.0,
+       "Y": 80.0
+      }
+     },
+     "EFirearmCategory::Shotgun": {
+      "MaxDistance": 15000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 5.0,
+      "ProjectileSpreadZeroTimeClose": 2.5,
+      "BloatBoxMin": {
+       "X": 75.0,
+       "Y": 75.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 150.0
+      }
+     },
+     "EFirearmCategory::LightMachineGun": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 2.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 3.0,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 2.0,
+      "BloatBoxMin": {
+       "X": 50.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 150.0
+      }
+     },
+     "EFirearmCategory::HeavyMachineGun": {
+      "MaxDistance": 50000.0,
+      "MinAttackDegrees": 2.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 3.0,
+      "ProjectileSpreadZeroTimeFar": 7.0,
+      "ProjectileSpreadZeroTimeClose": 2.0,
+      "BloatBoxMin": {
+       "X": 50.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 200.0,
+       "Y": 100.0
+      }
+     },
+     "EFirearmCategory::SubmachineGun": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 1.5,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 100.0,
+       "Y": 75.0
+      }
+     }
+    },
+    "DefaultCategoryConfig": {
+     "MinAttackDegrees": 1.0,
+     "MaxAttackDegrees": 2.0,
+     "ProjectileSpreadZeroTimeFar": 5.0,
+     "ProjectileSpreadZeroTimeClose": 2.0,
+     "BloatBoxMin": {
+      "X": 25.0,
+      "Y": 25.0
+     },
+     "BloatBoxMax": {
+      "X": 175.0,
+      "Y": 100.0
+     }
+    },
+    "ValidBehaviors": {
+     "removed": [],
+     "added": [
+      "Class'/Script/Insurgency.BotBehavior_OutpostPrepare'",
+      "Class'/Script/Insurgency.BotBehavior_ClearObjective'"
+     ]
+    },
+    "BloatBoxMultiplierDistance": 2.5
+   },
+   "unknown_names": [],
+   "checks": [
+    "DefaultCategoryConfig.MaxDistance omesso nell'asset -> uguale al default del CDO (30000.0)",
+    "DefaultCategoryConfig.MinAttackDegreesClose omesso nell'asset -> uguale al default del CDO (20.0)"
+   ],
+   "effective": {
+    "HearAwareDistanceRadial": 3000.0,
+    "HearAwareDistanceGunshot": 5000.0,
+    "HearAwareDistanceSprintFootstep": 2000.0,
+    "HearAwareDistanceFootsteps": 500.0,
+    "HearAwareDistanceBreach": 1000.0,
+    "HearAwareDistanceDoor": 500.0,
+    "HearAwareDistanceRigExplosive": 500.0,
+    "HearDistanceFootstepsSprinting": 3500.0,
+    "HearDistanceFootstepsRunning": 2000.0,
+    "SightRangeAlert": 20000.0,
+    "SightRangeIdle": 5000.0,
+    "SightRangeWithinSmokeGrenade": 1500.0,
+    "SightRangeWithinSmokeGrenadeEye": 250.0,
+    "SightRangeSmokeEyeFrac": 0.8,
+    "TurnSpeedMaxAngleThreshold": 90.0,
+    "TurnSpeedMinAngleThreshold": 5.0,
+    "TurnSpeedMaxAngle": 60.0,
+    "TurnSpeedMinAngle": 90.0,
+    "AccuracyMultiplier": 1.0,
+    "SuppressionAccuracyMultiplier": 0.3,
+    "AttackDelayClose": 0.5,
+    "AttackDelayDistant": 1.5,
+    "AttackDelayMelee": 0.5,
+    "DistanceRange": 15000.0,
+    "CloseRange": 500.0,
+    "ChanceAtDistanceStanding": 5.0,
+    "ChanceAtCloseRangeStanding": 100.0,
+    "ChanceAtDistanceCrouched": 2.0,
+    "ChanceAtCloseRangeCrouched": 50.0,
+    "ChanceAtDistanceProne": 0.0,
+    "ChanceAtCloseRangeProne": 20.0,
+    "ChanceSprintMultiplier": 2.0,
+    "ChanceMovingMultiplier": 1.25,
+    "WeaponCategoryConfigs": {
+     "Launcher": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 0.0,
+      "ProjectileSpreadZeroTimeClose": 0.0,
+      "BloatBoxMin": {
+       "X": 150.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 200.0,
+       "Y": 100.0
+      }
+     },
+     "MarksmanRifle": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 0.2,
+      "MinAttackDegreesClose": 10.0,
+      "MaxAttackDegrees": 0.4,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 125.0,
+       "Y": 80.0
+      }
+     },
+     "BoltRifle": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 0.2,
+      "MinAttackDegreesClose": 10.0,
+      "MaxAttackDegrees": 0.5,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 125.0,
+       "Y": 80.0
+      }
+     },
+     "Shotgun": {
+      "MaxDistance": 15000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 5.0,
+      "ProjectileSpreadZeroTimeClose": 2.5,
+      "BloatBoxMin": {
+       "X": 75.0,
+       "Y": 75.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 150.0
+      }
+     },
+     "LightMachineGun": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 2.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 3.0,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 2.0,
+      "BloatBoxMin": {
+       "X": 50.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 150.0
+      }
+     },
+     "HeavyMachineGun": {
+      "MaxDistance": 50000.0,
+      "MinAttackDegrees": 2.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 3.0,
+      "ProjectileSpreadZeroTimeFar": 7.0,
+      "ProjectileSpreadZeroTimeClose": 2.0,
+      "BloatBoxMin": {
+       "X": 50.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 200.0,
+       "Y": 100.0
+      }
+     },
+     "SubmachineGun": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 1.5,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 100.0,
+       "Y": 75.0
+      }
+     }
+    },
+    "DefaultCategoryConfig": {
+     "MaxDistance": 30000.0,
+     "MinAttackDegrees": 1.0,
+     "MinAttackDegreesClose": 20.0,
+     "MaxAttackDegrees": 2.0,
+     "ProjectileSpreadZeroTimeFar": 5.0,
+     "ProjectileSpreadZeroTimeClose": 2.0,
+     "BloatBoxMin": {
+      "X": 25.0,
+      "Y": 25.0
+     },
+     "BloatBoxMax": {
+      "X": 175.0,
+      "Y": 100.0
+     }
+    },
+    "ValidBehaviors": [
+     "BotBehavior_Ambush",
+     "BotBehavior_AttackMelee",
+     "BotBehavior_AttackRanged",
+     "BotBehavior_ClearObjective",
+     "BotBehavior_DestroyObjective",
+     "BotBehavior_FireRocket",
+     "BotBehavior_FleeGrenade",
+     "BotBehavior_FlushTarget",
+     "BotBehavior_FollowSquadLeader",
+     "BotBehavior_Investigate",
+     "BotBehavior_MoveToObjective",
+     "BotBehavior_MoveToSeat",
+     "BotBehavior_OutpostPrepare",
+     "BotBehavior_Pursue",
+     "BotBehavior_RequestFireSupport",
+     "BotBehavior_Retreat",
+     "BotBehavior_SuppressTarget",
+     "BotBehavior_ThrowBackGrenade",
+     "BotBehavior_ThrowGrenade",
+     "BotBehavior_ThrowGrenadeAtWindows",
+     "BotBehavior_ThrowSmokeGrenade",
+     "BotBehavior_UseSmartActor",
+     "BotBehavior_Vehicle",
+     "BotBehavior_Wander"
+    ],
+    "DoorBreachAwareDistance": 3000.0,
+    "FragGrenadeMinDetonateTime": 1.5,
+    "bOnlyGrenadeUnreachable": false,
+    "bCanGrenadeWithLOS": false,
+    "GrenadeMinimumDistance": 1000.0,
+    "GrenadeInaccuracyMaxDistance": 1500.0,
+    "SquadGrenadeCooldown": 45.0,
+    "GrenadeInaccuracyMin": {
+     "X": 200.0,
+     "Y": 200.0
+    },
+    "GrenadeInaccuracyMax": {
+     "X": 400.0,
+     "Y": 400.0
+    },
+    "RocketMinimumDistance": 2000.0,
+    "RocketSquadCooldown": 45.0,
+    "RocketMinimumClusterSize": 2,
+    "ZeroTimeMultiplierEasy": 3.0,
+    "ZeroTimeMultiplierHard": 0.5,
+    "BloatBoxMultiplierEasy": 2.0,
+    "BloatBoxMultiplierHard": 0.5,
+    "BloatBoxMultiplierDistance": 2.5,
+    "BloatBoxMultiplierMaxDistance": 10000.0,
+    "BloatBoxMultiplierMinDistance": 2000.0,
+    "bBotIgnoresDamage": false,
+    "bBotHasInfiniteAmmo": false,
+    "bBotUsesVehicles": true,
+    "MemoryMaxAge": 90.0,
+    "CoverSuppressionToCowerCombat": 0.75,
+    "CoverSuppressionToCower": 0.5,
+    "CoverSuppressionToRecover": 0.25,
+    "CoverCowerMinTime": 2.5,
+    "AmbushBonusDistance": 2000.0,
+    "AmbushReactionTimeMultiplier": 1.6,
+    "AmbushAccuracyMultiplier": 1.25,
+    "AmbushTurnSpeedMultiplier": 1.8,
+    "MoraleRestoreTime": 10.0,
+    "MoraleLostOnHeadShot": 50.0,
+    "MoraleLostOnDeath": 15.0,
+    "MoraleLostOnGruesomeDeath": 35.0,
+    "MoraleToRetreat": 10.0,
+    "MoraleToRecover": 90.0
+   }
+  },
+  "HardcoreBotSkillConfig": {
+   "overrides": {
+    "TurnSpeedMaxAngle": 30.0,
+    "TurnSpeedMinAngle": 60.0,
+    "AccuracyMultiplier": 1.25,
+    "SuppressionAccuracyMultiplier": 0.1,
+    "AttackDelayClose": 0.4,
+    "AttackDelayDistant": 1.3,
+    "DistanceRange": 15000.0,
+    "CloseRange": 500.0,
+    "ChanceAtDistanceStanding": 5.0,
+    "ChanceAtDistanceCrouched": 2.0,
+    "WeaponCategoryConfigs": {
+     "EFirearmCategory::Launcher": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 0.0,
+      "ProjectileSpreadZeroTimeClose": 0.0,
+      "BloatBoxMin": {
+       "X": 150.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 200.0,
+       "Y": 100.0
+      }
+     },
+     "EFirearmCategory::MarksmanRifle": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 0.2,
+      "MinAttackDegreesClose": 10.0,
+      "MaxAttackDegrees": 0.4,
+      "ProjectileSpreadZeroTimeFar": 8.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 50.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 100.0
+      }
+     },
+     "EFirearmCategory::BoltRifle": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 0.2,
+      "MinAttackDegreesClose": 10.0,
+      "MaxAttackDegrees": 0.5,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 125.0,
+       "Y": 80.0
+      }
+     },
+     "EFirearmCategory::Shotgun": {
+      "MaxDistance": 15000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 5.0,
+      "ProjectileSpreadZeroTimeClose": 2.5,
+      "BloatBoxMin": {
+       "X": 75.0,
+       "Y": 75.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 150.0
+      }
+     },
+     "EFirearmCategory::LightMachineGun": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 2.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 3.0,
+      "ProjectileSpreadZeroTimeFar": 8.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 75.0,
+       "Y": 75.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 150.0
+      }
+     },
+     "EFirearmCategory::HeavyMachineGun": {
+      "MaxDistance": 50000.0,
+      "MinAttackDegrees": 2.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 3.0,
+      "ProjectileSpreadZeroTimeFar": 8.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 75.0,
+       "Y": 75.0
+      },
+      "BloatBoxMax": {
+       "X": 200.0,
+       "Y": 150.0
+      }
+     },
+     "EFirearmCategory::SubmachineGun": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 5.0,
+      "ProjectileSpreadZeroTimeClose": 1.5,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 100.0,
+       "Y": 75.0
+      }
+     }
+    },
+    "DefaultCategoryConfig": {
+     "MinAttackDegrees": 1.0,
+     "MaxAttackDegrees": 2.0,
+     "ProjectileSpreadZeroTimeFar": 4.0,
+     "ProjectileSpreadZeroTimeClose": 1.5,
+     "BloatBoxMin": {
+      "X": 25.0,
+      "Y": 25.0
+     },
+     "BloatBoxMax": {
+      "X": 175.0,
+      "Y": 100.0
+     }
+    },
+    "ValidBehaviors": {
+     "removed": [],
+     "added": [
+      "Class'/Script/Insurgency.BotBehavior_ClearObjective'"
+     ]
+    },
+    "ZeroTimeMultiplierEasy": 1.25,
+    "BloatBoxMultiplierEasy": 1.25,
+    "CoverSuppressionToCowerCombat": 0.1,
+    "CoverSuppressionToCower": 0.0,
+    "CoverSuppressionToRecover": 0.0,
+    "AmbushReactionTimeMultiplier": 2.2,
+    "AmbushAccuracyMultiplier": 1.6
+   },
+   "unknown_names": [],
+   "checks": [
+    "DefaultCategoryConfig.MaxDistance omesso nell'asset -> uguale al default del CDO (30000.0)",
+    "DefaultCategoryConfig.MinAttackDegreesClose omesso nell'asset -> uguale al default del CDO (20.0)"
+   ],
+   "effective": {
+    "HearAwareDistanceRadial": 3000.0,
+    "HearAwareDistanceGunshot": 5000.0,
+    "HearAwareDistanceSprintFootstep": 2000.0,
+    "HearAwareDistanceFootsteps": 500.0,
+    "HearAwareDistanceBreach": 1000.0,
+    "HearAwareDistanceDoor": 500.0,
+    "HearAwareDistanceRigExplosive": 500.0,
+    "HearDistanceFootstepsSprinting": 3500.0,
+    "HearDistanceFootstepsRunning": 2000.0,
+    "SightRangeAlert": 20000.0,
+    "SightRangeIdle": 5000.0,
+    "SightRangeWithinSmokeGrenade": 1500.0,
+    "SightRangeWithinSmokeGrenadeEye": 250.0,
+    "SightRangeSmokeEyeFrac": 0.8,
+    "TurnSpeedMaxAngleThreshold": 90.0,
+    "TurnSpeedMinAngleThreshold": 5.0,
+    "TurnSpeedMaxAngle": 30.0,
+    "TurnSpeedMinAngle": 60.0,
+    "AccuracyMultiplier": 1.25,
+    "SuppressionAccuracyMultiplier": 0.1,
+    "AttackDelayClose": 0.4,
+    "AttackDelayDistant": 1.3,
+    "AttackDelayMelee": 0.5,
+    "DistanceRange": 15000.0,
+    "CloseRange": 500.0,
+    "ChanceAtDistanceStanding": 5.0,
+    "ChanceAtCloseRangeStanding": 100.0,
+    "ChanceAtDistanceCrouched": 2.0,
+    "ChanceAtCloseRangeCrouched": 50.0,
+    "ChanceAtDistanceProne": 0.0,
+    "ChanceAtCloseRangeProne": 20.0,
+    "ChanceSprintMultiplier": 2.0,
+    "ChanceMovingMultiplier": 1.25,
+    "WeaponCategoryConfigs": {
+     "Launcher": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 0.0,
+      "ProjectileSpreadZeroTimeClose": 0.0,
+      "BloatBoxMin": {
+       "X": 150.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 200.0,
+       "Y": 100.0
+      }
+     },
+     "MarksmanRifle": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 0.2,
+      "MinAttackDegreesClose": 10.0,
+      "MaxAttackDegrees": 0.4,
+      "ProjectileSpreadZeroTimeFar": 8.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 50.0,
+       "Y": 50.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 100.0
+      }
+     },
+     "BoltRifle": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 0.2,
+      "MinAttackDegreesClose": 10.0,
+      "MaxAttackDegrees": 0.5,
+      "ProjectileSpreadZeroTimeFar": 6.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 125.0,
+       "Y": 80.0
+      }
+     },
+     "Shotgun": {
+      "MaxDistance": 15000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 5.0,
+      "ProjectileSpreadZeroTimeClose": 2.5,
+      "BloatBoxMin": {
+       "X": 75.0,
+       "Y": 75.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 150.0
+      }
+     },
+     "LightMachineGun": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 2.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 3.0,
+      "ProjectileSpreadZeroTimeFar": 8.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 75.0,
+       "Y": 75.0
+      },
+      "BloatBoxMax": {
+       "X": 150.0,
+       "Y": 150.0
+      }
+     },
+     "HeavyMachineGun": {
+      "MaxDistance": 50000.0,
+      "MinAttackDegrees": 2.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 3.0,
+      "ProjectileSpreadZeroTimeFar": 8.0,
+      "ProjectileSpreadZeroTimeClose": 3.0,
+      "BloatBoxMin": {
+       "X": 75.0,
+       "Y": 75.0
+      },
+      "BloatBoxMax": {
+       "X": 200.0,
+       "Y": 150.0
+      }
+     },
+     "SubmachineGun": {
+      "MaxDistance": 30000.0,
+      "MinAttackDegrees": 1.0,
+      "MinAttackDegreesClose": 20.0,
+      "MaxAttackDegrees": 2.0,
+      "ProjectileSpreadZeroTimeFar": 5.0,
+      "ProjectileSpreadZeroTimeClose": 1.5,
+      "BloatBoxMin": {
+       "X": 25.0,
+       "Y": 25.0
+      },
+      "BloatBoxMax": {
+       "X": 100.0,
+       "Y": 75.0
+      }
+     }
+    },
+    "DefaultCategoryConfig": {
+     "MaxDistance": 30000.0,
+     "MinAttackDegrees": 1.0,
+     "MinAttackDegreesClose": 20.0,
+     "MaxAttackDegrees": 2.0,
+     "ProjectileSpreadZeroTimeFar": 4.0,
+     "ProjectileSpreadZeroTimeClose": 1.5,
+     "BloatBoxMin": {
+      "X": 25.0,
+      "Y": 25.0
+     },
+     "BloatBoxMax": {
+      "X": 175.0,
+      "Y": 100.0
+     }
+    },
+    "ValidBehaviors": [
+     "BotBehavior_Ambush",
+     "BotBehavior_AttackMelee",
+     "BotBehavior_AttackRanged",
+     "BotBehavior_ClearObjective",
+     "BotBehavior_DestroyObjective",
+     "BotBehavior_FireRocket",
+     "BotBehavior_FleeGrenade",
+     "BotBehavior_FlushTarget",
+     "BotBehavior_FollowSquadLeader",
+     "BotBehavior_Investigate",
+     "BotBehavior_MoveToObjective",
+     "BotBehavior_MoveToSeat",
+     "BotBehavior_Pursue",
+     "BotBehavior_RequestFireSupport",
+     "BotBehavior_Retreat",
+     "BotBehavior_SuppressTarget",
+     "BotBehavior_ThrowBackGrenade",
+     "BotBehavior_ThrowGrenade",
+     "BotBehavior_ThrowGrenadeAtWindows",
+     "BotBehavior_ThrowSmokeGrenade",
+     "BotBehavior_UseSmartActor",
+     "BotBehavior_Vehicle",
+     "BotBehavior_Wander"
+    ],
+    "DoorBreachAwareDistance": 3000.0,
+    "FragGrenadeMinDetonateTime": 1.5,
+    "bOnlyGrenadeUnreachable": false,
+    "bCanGrenadeWithLOS": false,
+    "GrenadeMinimumDistance": 1000.0,
+    "GrenadeInaccuracyMaxDistance": 1500.0,
+    "SquadGrenadeCooldown": 45.0,
+    "GrenadeInaccuracyMin": {
+     "X": 200.0,
+     "Y": 200.0
+    },
+    "GrenadeInaccuracyMax": {
+     "X": 400.0,
+     "Y": 400.0
+    },
+    "RocketMinimumDistance": 2000.0,
+    "RocketSquadCooldown": 45.0,
+    "RocketMinimumClusterSize": 2,
+    "ZeroTimeMultiplierEasy": 1.25,
+    "ZeroTimeMultiplierHard": 0.5,
+    "BloatBoxMultiplierEasy": 1.25,
+    "BloatBoxMultiplierHard": 0.5,
+    "BloatBoxMultiplierDistance": 2.0,
+    "BloatBoxMultiplierMaxDistance": 10000.0,
+    "BloatBoxMultiplierMinDistance": 2000.0,
+    "bBotIgnoresDamage": false,
+    "bBotHasInfiniteAmmo": false,
+    "bBotUsesVehicles": true,
+    "MemoryMaxAge": 90.0,
+    "CoverSuppressionToCowerCombat": 0.1,
+    "CoverSuppressionToCower": 0.0,
+    "CoverSuppressionToRecover": 0.0,
+    "CoverCowerMinTime": 2.5,
+    "AmbushBonusDistance": 2000.0,
+    "AmbushReactionTimeMultiplier": 2.2,
+    "AmbushAccuracyMultiplier": 1.6,
+    "AmbushTurnSpeedMultiplier": 1.8,
+    "MoraleRestoreTime": 10.0,
+    "MoraleLostOnHeadShot": 50.0,
+    "MoraleLostOnDeath": 15.0,
+    "MoraleLostOnGruesomeDeath": 35.0,
+    "MoraleToRetreat": 10.0,
+    "MoraleToRecover": 90.0
+   }
+  }
+ }
+}

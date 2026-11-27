@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e0b">
+<title>SandLAN – Live</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header id="topbar"></header>
+<main class="page">
+  <section class="card">
+    <div class="hero">
+      <div class="stack grow" style="gap:6px">
+        <div class="row"><span class="pill" id="st">–</span><span class="muted small" id="st-sub"></span></div>
+        <div class="title" id="title">Server spento</div>
+        <div class="row" id="tags"></div>
+        <div class="sub" id="sub"></div>
+      </div>
+      <div class="stack" style="gap:6px;align-items:flex-end;justify-content:center">
+        <span class="muted small">Collegati dalla console del gioco (~)</span>
+        <span class="connect-box" id="connect" title="Clicca per copiare">–</span>
+        <a class="small" href="/admin" id="admin-link">Pannello admin →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><div class="v" id="k-humans">–</div><div class="l">Giocatori</div></div>
+    <div class="kpi"><div class="v" id="k-bots">–</div><div class="l">Bot in campo</div></div>
+    <div class="kpi" id="kc-tick"><div class="v" id="k-tick">–</div><div class="l">Tick al secondo</div></div>
+    <div class="kpi"><div class="v" id="k-cpu">–</div><div class="l">CPU server (1 core)</div></div>
+    <div class="kpi"><div class="v" id="k-ram">–</div><div class="l">RAM server</div></div>
+    <div class="kpi"><div class="v" id="k-time">–</div><div class="l">Durata scenario</div></div>
+  </section>
+
+  <section class="card">
+    <header><h2>Obiettivi</h2><span class="legend"><span><i style="background:var(--ins)"></i>Insorgenti</span><span><i style="background:var(--sec)"></i>Sicurezza</span></span></header>
+    <div class="objs" id="objs"><span class="muted small">nessuno scenario in corso</span></div>
+  </section>
+
+  <div class="grid-live">
+    <section class="card">
+      <header><h2>Cronaca della battaglia</h2></header>
+      <div class="feed" id="feed"><span class="muted small">Gli eventi della partita compaiono qui.</span></div>
+    </section>
+    <div class="stack" style="gap:14px">
+      <section class="card">
+        <header><h2>Giocatori</h2><span class="muted small" id="bots-line"></span></header>
+        <table class="table"><thead><tr><th>Nome</th><th class="num">Punti</th></tr></thead><tbody id="players"></tbody></table>
+      </section>
+      <section class="card">
+        <header><h2>Prestazioni</h2>
+          <span class="legend"><span><i style="background:var(--accent)"></i>tick</span><span><i style="background:var(--olive)"></i>CPU %</span><span><i style="background:#c06a5a"></i>bot</span></span></header>
+        <svg class="chart" id="chart"></svg>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="foot">SandLAN · Insurgency: Sandstorm su Balthasar · solo LAN</footer>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/live.js"></script>
+</body>
+</html>

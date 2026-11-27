@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e0b">
+<title>SandLAN – Admin</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header id="topbar"></header>
+<main class="page">
+  <section class="card login hidden" id="login">
+    <h2 style="margin-bottom:12px">Accesso amministratore</h2>
+    <form id="login-form" class="stack">
+      <label class="field">Utente <input type="text" id="login-user" autocomplete="username" required value="admin"></label>
+      <label class="field">Password <input type="password" id="login-pw" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Entra</button>
+    </form>
+  </section>
+
+  <div id="app" class="stack hidden" style="gap:14px">
+    <section class="card statusbar">
+      <span class="pill" id="st-proc">–</span>
+      <span class="muted small" id="st-info"></span>
+      <div class="actions">
+        <button class="primary" id="btn-start">Avvia server</button>
+        <button id="btn-restart">Riavvia</button>
+        <button class="danger" id="btn-stop">Ferma server</button>
+        <button class="ghost" id="btn-logout">Esci</button>
+      </div>
+    </section>
+    <div class="banner warn hidden" id="restart-banner">
+      <span class="grow">Alcune impostazioni (IA del motore o tick) valgono solo dopo un riavvio del server.</span>
+      <button class="small" id="btn-restart-2">Riavvia ora</button>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="partita" class="active">Partita</button>
+      <button data-tab="ia">Intelligenza artificiale</button>
+      <button data-tab="regole">Regole avanzate</button>
+      <button data-tab="live">Dal vivo</button>
+      <button data-tab="server">Server</button>
+      <button data-tab="diag">Diagnostica</button>
+      <button data-tab="log">Log</button>
+    </div>
+
+    <!-- ============================================ PARTITA -->
+    <section class="stack" data-pane="partita" style="gap:14px">
+      <section class="card stack">
+        <header><h2>Scenario</h2><span class="muted small" id="scen-current"></span></header>
+        <div class="row">
+          <select id="f-mode"><option value="">Tutte le modalità</option></select>
+          <select id="f-map"><option value="">Tutte le mappe</option></select>
+          <label class="check"><input type="checkbox" id="f-ins" checked> solo lato insorgenti / versus</label>
+          <input type="search" id="f-text" placeholder="Cerca…" class="grow">
+        </div>
+        <div class="scen-pick" id="scen-list"></div>
+        <div class="form-grid">
+          <div class="field">Illuminazione
+            <div class="row"><label class="check"><input type="radio" name="light" value="Day"> Giorno</label>
+            <label class="check"><input type="radio" name="light" value="Night"> Notte</label></div></div>
+          <label class="field">Hardcore <span class="row"><label class="check"><input type="checkbox" id="s-hardcore"> Checkpoint Hardcore</label></span>
+            <span class="hint">solo per gli scenari Checkpoint</span></label>
+          <label class="field">Giocatori umani max <input type="number" id="s-maxp" min="1" max="32"></label>
+          <label class="field">Password di gioco <input type="text" id="s-pass" placeholder="(nessuna)"></label>
+        </div>
+      </section>
+
+      <section class="card stack">
+        <header><h2>Forze in campo</h2><span class="muted small" id="forces-mode"></span></header>
+        <div class="form-grid" id="forces"></div>
+        <div class="stack" style="gap:4px">
+          <div class="row small"><span class="grow" id="bots-est">–</span><span class="muted" id="bots-lim"></span></div>
+          <div class="meter" id="bots-meter"><i style="width:0"></i></div>
+        </div>
+        <label class="check"><input type="checkbox" id="s-nohumans"> La battaglia comincia anche senza giocatori collegati (i bot combattono da soli)</label>
+      </section>
+
+      <section class="card stack">
+        <header><h2>Mutator</h2><span class="muted small">modificano le regole di base</span></header>
+        <div class="mut-list" id="mut-list"></div>
+      </section>
+
+      <section class="card stack">
+        <header><h2>Rotazione</h2>
+          <label class="check"><input type="checkbox" id="s-rot-on"> a fine partita passa allo scenario successivo</label></header>
+        <div class="rot-list" id="rot-list"></div>
+        <div class="row"><button class="small" id="rot-add">+ Aggiungi lo scenario selezionato</button>
+          <span class="muted small">Senza rotazione lo scenario si ripete.</span></div>
+      </section>
+
+      <section class="card row" style="position:sticky;bottom:8px;z-index:5;box-shadow:0 -6px 20px rgba(0,0,0,.4)">
+        <button class="primary" id="btn-apply">Salva e applica</button>
+        <button id="btn-save">Salva soltanto</button>
+        <button class="olive" id="btn-save-battle">Salva come battaglia…</button>
+        <span class="muted small grow" id="apply-hint">Con il server acceso "applica" cambia scenario subito, senza riavvio.</span>
+      </section>
+    </section>
+
+    <!-- ============================================ IA -->
+    <section class="stack hidden" data-pane="ia" style="gap:14px">
+      <section class="card stack">
+        <header><h2>Preset</h2><span class="muted small" id="ai-current"></span></header>
+        <div class="cards" id="ai-presets"></div>
+      </section>
+      <section class="card stack">
+        <header><h2>Comportamento tattico</h2><span class="muted small">leve delle modalità di gioco</span></header>
+        <div class="form-grid" id="ai-mode"></div>
+      </section>
+      <section class="card stack">
+        <header><h2>Percezione e decisioni</h2><span class="muted small">modulo IA di Unreal · richiede riavvio</span></header>
+        <div class="form-grid" id="ai-engine"></div>
+      </section>
+      <section class="card stack">
+        <header><h2>Il singolo soldato</h2><span class="muted small" id="bs-state"></span></header>
+        <p class="muted small" style="margin:0">Precisione, reazione, vista, udito, soppressione, morale e granate di ogni bot
+          (asset <code>BotSkillConfig</code>). Il pannello genera un pak caricato solo dal server: i giocatori non devono
+          installare nulla. Campo vuoto = valore del gioco (mostrato in grigio). Vale dal prossimo riavvio del server.</p>
+        <div class="form-grid">
+          <div class="field">Tempo per stringere la mira<div class="slider"><input type="range" id="bs-zerotime" min="0.5" max="2.5" step="0.05"><output id="bs-zerotime-o"></output></div>
+            <span class="hint">Moltiplica il tempo con cui ogni arma converge sul bersaglio. &gt;1 = più umano, &lt;1 = più rapido.</span></div>
+          <div class="field">Dispersione delle armi<div class="slider"><input type="range" id="bs-spread" min="0.5" max="2.5" step="0.05"><output id="bs-spread-o"></output></div>
+            <span class="hint">Moltiplica gli angoli di tiro consentiti per ogni categoria d'arma.</span></div>
+          <div class="field">Checkpoint Hardcore<label class="check"><input type="checkbox" id="bs-hardcore"> applica anche all'asset Hardcore</label>
+            <span class="hint">Spento: in Hardcore restano i valori ufficiali, già più severi.</span></div>
+        </div>
+        <div class="stack" id="bs-groups"></div>
+      </section>
+      <section class="card row" style="position:sticky;bottom:8px;z-index:5">
+        <button class="primary" id="ai-apply">Salva e applica</button>
+        <button id="ai-save">Salva soltanto</button>
+      </section>
+    </section>
+
+    <!-- ============================================ REGOLE -->
+    <section class="card stack hidden" data-pane="regole">
+      <header><h2>Tutte le proprietà delle modalità</h2></header>
+      <p class="muted small" style="margin:0">Ogni valore scritto qui finisce nel <code>Game.ini</code> del server e, se semplice,
+        anche nell'URL dei cambi scenario. L'ambito più specifico vince: modalità singola &gt; cooperative/versus &gt; tutte.</p>
+      <div class="row">
+        <select id="r-scope"></select>
+        <input type="search" id="r-filter" placeholder="Filtra (es. Bot, Respawn, Timer)…" class="grow">
+        <label class="check"><input type="checkbox" id="r-only"> solo modificate</label>
+      </div>
+      <div class="table-wrap"><table class="table propgrid">
+        <thead><tr><th>Proprietà</th><th>Tipo</th><th>Predefinito</th><th style="width:260px">Valore</th><th></th></tr></thead>
+        <tbody id="r-body"></tbody></table></div>
+      <div class="row"><button class="primary" id="r-apply">Salva e applica</button><button id="r-save">Salva soltanto</button>
+        <span class="muted small" id="r-count"></span></div>
+    </section>
+
+    <!-- ============================================ DAL VIVO -->
+    <section class="stack hidden" data-pane="live" style="gap:14px">
+      <section class="card stack">
+        <header><h2>Partita in corso</h2><span class="muted small" id="lv-sub"></span></header>
+        <div class="row"><input type="text" id="say-text" class="grow" maxlength="200" placeholder="Messaggio a tutti i giocatori"><button id="btn-say">Invia</button></div>
+        <div class="row">
+          <button id="btn-next">Scenario successivo</button>
+          <button id="btn-rr">Ricomincia il round</button>
+          <button id="btn-rr-swap">Ricomincia invertendo le squadre</button>
+          <button id="btn-travel-sel">Vai allo scenario selezionato in Partita</button>
+        </div>
+      </section>
+      <section class="card stack">
+        <header><h2>Giocatori</h2><span class="muted small" id="lv-bots"></span></header>
+        <table class="table"><thead><tr><th>Nome</th><th>ID / NetID</th><th class="num">Punti</th><th></th></tr></thead><tbody id="lv-players"></tbody></table>
+      </section>
+      <section class="card stack">
+        <header><h2>Proprietà della modalità dal vivo</h2><span class="muted small">valgono fino al prossimo cambio di scenario</span></header>
+        <div class="row"><input type="search" id="lp-filter" placeholder="Filtro (es. Bot, Enem, Respawn)" class="grow"><button id="lp-load">Leggi dal server</button></div>
+        <div class="table-wrap"><table class="table propgrid"><thead><tr><th>Proprietà</th><th>Tipo</th><th>Valore attuale</th><th style="width:220px">Nuovo valore</th><th></th></tr></thead><tbody id="lp-body"></tbody></table></div>
+      </section>
+      <section class="card stack">
+        <header><h2>Console RCON</h2></header>
+        <div class="row"><input type="text" id="rc-cmd" class="grow mono" placeholder="es. help, scenarios, listbans"><button id="rc-send">Esegui</button></div>
+        <pre class="logbox" id="rc-out" style="height:240px"></pre>
+      </section>
+    </section>
+
+    <!-- ============================================ SERVER -->
+    <section class="stack hidden" data-pane="server" style="gap:14px">
+      <section class="card stack">
+        <header><h2>Server</h2></header>
+        <div class="form-grid">
+          <label class="field">Nome del server <input type="text" id="sv-name" maxlength="60"></label>
+          <label class="field">Indirizzo LAN mostrato <input type="text" id="sv-host" placeholder="automatico"></label>
+          <label class="field">Priorità (nice) <input type="number" id="sv-nice" min="0" max="19"><span class="hint">5 = gentile con gli altri servizi di Balthasar</span></label>
+          <label class="field">Tick massimo <input type="number" id="sv-tick" min="0" max="120"><span class="hint">0 = predefinito (60)</span></label>
+          <label class="field">Bot consigliati <input type="number" id="sv-rec" min="2" max="200"></label>
+          <label class="field">Bot massimi <input type="number" id="sv-max" min="2" max="200"></label>
+          <label class="field wide">Filtri del log (-LogCmds) <input type="text" id="sv-logf" class="mono"><span class="hint">es. <code>LogGameplayEvents Log, LogSoldier off</code></span></label>
+        </div>
+        <div class="row"><button class="primary" id="sv-save">Salva</button><span class="muted small">Valgono al prossimo avvio del server.</span></div>
+      </section>
+      <section class="card stack">
+        <header><h2>Percorsi e porte</h2></header>
+        <table class="table"><tbody id="sv-info"></tbody></table>
+      </section>
+      <section class="card stack">
+        <header><h2>Password dell'amministratore</h2></header>
+        <div class="form-grid">
+          <label class="field">Password attuale <input type="password" id="pw-old" autocomplete="current-password"></label>
+          <label class="field">Nuova password <input type="password" id="pw-new" autocomplete="new-password"></label>
+        </div>
+        <div class="row"><button id="pw-save">Cambia password</button></div>
+      </section>
+    </section>
+
+    <!-- ============================================ DIAGNOSTICA -->
+    <section class="stack hidden" data-pane="diag" style="gap:14px">
+      <section class="kpis" id="sys-kpis"></section>
+      <section class="card">
+        <header><h2>Tick e bot</h2><span class="legend"><span><i style="background:var(--accent)"></i>tick/s</span><span><i style="background:#c06a5a"></i>bot</span><span><i style="background:#9fc2ff"></i>umani</span></span></header>
+        <svg class="chart" id="ch-tick"></svg>
+      </section>
+      <section class="card">
+        <header><h2>CPU e temperatura</h2><span class="legend"><span><i style="background:var(--olive)"></i>server (% di un core)</span><span><i style="background:#9fc2ff"></i>Balthasar (% totale)</span><span><i style="background:#ff8a6a"></i>°C</span></span></header>
+        <svg class="chart" id="ch-cpu"></svg>
+      </section>
+      <section class="card stack">
+        <header><h2>Riga di comando e file generati</h2><button class="small" id="pv-reload">Aggiorna</button></header>
+        <div class="field">Comando di avvio<pre class="logbox" id="pv-argv" style="height:auto;max-height:120px"></pre></div>
+        <div class="field">URL dei cambi scenario (con le proprietà)<pre class="logbox" id="pv-travel" style="height:auto;max-height:120px"></pre></div>
+        <div class="grid-2">
+          <div class="field">Game.ini<pre class="logbox" id="pv-game" style="height:320px"></pre></div>
+          <div class="stack"><div class="field">Engine.ini<pre class="logbox" id="pv-engine" style="height:90px"></pre></div>
+            <div class="field">MapCycleSandLAN.txt<pre class="logbox" id="pv-cycle" style="height:200px"></pre></div></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================ LOG -->
+    <section class="card stack hidden" data-pane="log">
+      <div class="row">
+        <input type="search" id="log-filter" placeholder="Filtra…" class="grow">
+        <label class="check"><input type="checkbox" id="log-noise" checked> nascondi i messaggi ripetitivi</label>
+        <label class="check"><input type="checkbox" id="log-follow" checked> segui</label>
+        <a class="btn small" href="/api/admin/logfile">Scarica Insurgency.log</a>
+      </div>
+      <div class="logbox" id="logbox"></div>
+    </section>
+  </div>
+</main>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>
