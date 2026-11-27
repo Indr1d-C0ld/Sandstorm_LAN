@@ -14,17 +14,19 @@
     const k = (v, l, cls = "") => `<div class="kpi ${cls}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
     $("#totals").innerHTML = [k(t.matches, "partite"), k(SL.fmtDur(t.seconds), "tempo di gioco"), k(t.wins, "vittorie", "good"),
       k(t.losses, "sconfitte", "bad"), k(t.wins + t.losses ? Math.round(100 * t.wins / (t.wins + t.losses)) + "%" : "–", "% vittorie"),
-      k(t.kills || "–", "uccisioni"), k(t.deaths || "–", "morti"), k(t.deaths ? (t.kills / t.deaths).toFixed(2) : "–", "rapporto U/M")].join("");
+      k(t.kills || "–", "tue uccisioni"), k(t.deaths || "–", "tue morti"), k(t.deaths ? (t.kills / t.deaths).toFixed(2) : "–", "rapporto U/M"),
+      k(s.losses?.["1"] ?? 0, "caduti insorgenti", "ins"), k(s.losses?.["0"] ?? 0, "caduti sicurezza", "sec")].join("");
     $("#by-scen").innerHTML = s.by_scenario.map(b => `<tr><td>${esc(title(b.key))}</td><td class="num">${b.matches}</td><td class="num">${b.wins}</td><td class="num">${b.losses}</td><td class="num">${SL.fmtDur(b.seconds)}</td></tr>`).join("")
       || '<tr><td colspan="5" class="muted small">ancora nessuna partita</td></tr>';
     $("#by-mode").innerHTML = s.by_mode.map(b => `<tr><td>${esc(meta.game.modes[b.key]?.label || b.key)}</td><td class="num">${b.matches}</td><td class="num">${pct(b)}</td><td class="num">${SL.fmtDur(b.seconds)}</td></tr>`).join("")
       || '<tr><td colspan="4" class="muted small">–</td></tr>';
     $("#by-light").innerHTML = s.by_lighting.map(b => `<tr><td>${b.key === "Night" ? "notte" : "giorno"}</td><td class="num">${b.matches}</td><td class="num">${pct(b)}</td><td class="num">${SL.fmtDur(b.seconds)}</td></tr>`).join("")
       || '<tr><td colspan="4" class="muted small">–</td></tr>';
-    $("#weapons").innerHTML = s.weapons.map(w => `<tr><td class="mono">${esc(w.weapon.replace(/^BP_/, "").replace(/_C$/, ""))}</td><td class="num">${w.kills}</td></tr>`).join("")
+    const mine = s.weapons.length > 0, wl = (mine ? s.weapons : s.weapons_all || []).slice(0, 12);
+    $("#weapons-note").textContent = mine ? "le tue uccisioni" : "tutte le uccisioni in battaglia, bot compresi";
+    $("#weapons").innerHTML = wl.map(w => `<tr><td class="mono">${esc(w.weapon)}</td><td class="num">${w.kills}</td></tr>`).join("")
       || '<tr><td class="muted small">nessun dato</td></tr>';
-    const days = s.days.map(d => [new Date(d.day + "T12:00:00").getTime() / 1000, d.minutes]);
-    SL.lineChart($("#days"), [{ values: days, color: "var(--accent)" }]);
+    SL.barChart($("#days"), s.days.map(d => ({ label: d.day.slice(8, 10) + "/" + d.day.slice(5, 7), value: d.minutes })));
   }
 
   async function loadMatches(reset) {
@@ -55,7 +57,8 @@
     $("#d-kpis").innerHTML = [k(RES[m.result] ? m.result === "win" ? "vittoria" : m.result === "loss" ? "sconfitta" : m.result : "–", "esito"),
       k(SL.fmtDur(m.ended - m.started), "durata"), k(m.bots_peak ?? "–", "bot max"), k(m.humans_peak ?? "–", "umani max"),
       k(m.tick_avg ?? "–", "tick medio"), k(m.tick_min ?? "–", "tick minimo"), k(m.cpu_avg != null ? Math.round(m.cpu_avg) + "%" : "–", "CPU media"),
-      k(m.kills?.human_kills ?? "–", "uccisioni")].join("");
+      k(m.kills?.human_kills ?? "–", "tue uccisioni"), k(m.kills?.losses?.["1"] ?? "–", "caduti insorgenti"),
+      k(m.kills?.losses?.["0"] ?? "–", "caduti sicurezza")].join("");
     $("#d-rounds").innerHTML = (m.rounds || []).map(r => `<tr><td>round ${r.round}</td><td>${r.winner != null ? "vinto da " + esc(SL.TEAM[r.winner] || r.winner) : "–"}</td><td class="muted small">${esc(r.reason || "")}</td></tr>`).join("")
       || '<tr><td class="muted small">nessun round registrato</td></tr>';
     $("#d-settings").textContent = JSON.stringify(m.settings, null, 1);

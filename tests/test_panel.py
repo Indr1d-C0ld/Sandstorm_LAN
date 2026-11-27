@@ -272,3 +272,21 @@ class TestUe4(unittest.TestCase):
             self.assertTrue(os.path.exists(bs2.pak_path))
             self.assertEqual(bs2.write_pak(bs2.validate({})), "")
             self.assertFalse(os.path.exists(bs2.pak_path))
+
+
+class TestKills(unittest.TestCase):
+    def test_actor_and_weapon(self):
+        from panel.core import parse_actor, weapon_name
+        a = parse_actor("Fuciliere[INVALID, team 1]")
+        self.assertEqual((a["name"], a["team"], a["human"]), ("Fuciliere", "1", False))
+        h = parse_actor("Indrid Cold[SteamNWI:76561198000000000, team 1]")
+        self.assertEqual((h["name"], h["human"]), ("Indrid Cold", True))
+        self.assertEqual(weapon_name("BP_Firearm_AKM_C_2147478528"), "AKM")
+        self.assertEqual(weapon_name("BP_Projectile_RocketRPG7_C_2147463474"), "RocketRPG7")
+
+    def test_kill_line(self):
+        r = LT.parse_line("[2026.11.27-02.39.15:154][945]LogGameplayEvents: Display: Fuciliere[INVALID, team 1] + "
+                          "Osservatore[INVALID, team 1] killed Supervisore[INVALID, team 0] with BP_Projectile_F1_C_21")
+        ev = LT.classify(r)
+        self.assertEqual(ev["kind"], "kill")
+        self.assertEqual(ev["args"][1], "Supervisore[INVALID, team 0]")

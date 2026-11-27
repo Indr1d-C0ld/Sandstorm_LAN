@@ -4,7 +4,7 @@
   const { $, $$, esc, api, toast } = SL;
   let meta = null, S = null, server = null, status = null, live = null, metrics = [], sys = null, proc = null;
   let selScenario = null;
-  const NOISE = /LogAI: Warning|LogStreaming|LogCosmetics|Cosmetic with id|GetComplexGroundTrace|LogSpawning|LogTemp|LogAudioCues|LogSoundscape/;
+  const NOISE = /LogRcon: \S+ << (listplayers|listgamemodeproperties MatchState|gamemodeproperty (MatchState|LastWinningTeam))$|LogRcon: Accepted connection|Unable to equip|LogAI: Warning|LogStreaming|LogCosmetics|Cosmetic with id|GetComplexGroundTrace|LogSpawning|LogTemp|LogAudioCues|LogSoundscape/;
 
   // ------------------------------------------------------------------ utilità
   const clone = o => JSON.parse(JSON.stringify(o));

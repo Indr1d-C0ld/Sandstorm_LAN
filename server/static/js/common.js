@@ -123,6 +123,26 @@ const SL = (() => {
     svg.innerHTML = g;
   }
 
+  /* Grafico a barre SVG: items = [{label, value}] */
+  function barChart(svg, items, opts = {}) {
+    const W = svg.clientWidth || 600, H = svg.clientHeight || 120, pl = 34, pr = 8, pt = 8, pb = 18;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    if (!items.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">nessun dato</text>`; return; }
+    const max = Math.max(...items.map(i => i.value), 1) * 1.1, n = items.length;
+    const bw = Math.max(2, Math.min(28, (W - pl - pr) / n - 3)), step = (W - pl - pr) / n;
+    const y = v => H - pb - v / max * (H - pt - pb);
+    let g = '<g class="grid">';
+    for (let i = 0; i <= 4; i++) { const v = max * i / 4; g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl - 4}" y="${y(v) + 3}" text-anchor="end">${Math.round(v)}</text>`; }
+    g += "</g>";
+    const every = Math.ceil(n / 10);
+    items.forEach((it, i) => {
+      const x = pl + i * step + (step - bw) / 2;
+      g += `<rect x="${x.toFixed(1)}" y="${y(it.value).toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - pb - y(it.value)).toFixed(1)}" rx="2" fill="${opts.color || "var(--accent)"}"><title>${esc(it.label)}: ${it.value}</title></rect>`;
+      if (i % every === 0) g += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle">${esc(it.label)}</text>`;
+    });
+    svg.innerHTML = g;
+  }
+
   function scenarioTags(s, extra = {}) {
     const t = [];
     if (extra.mode_label) t.push(`<span class="badge ${extra.coop ? "coop" : ""}">${esc(extra.mode_label)}</span>`);
@@ -134,5 +154,5 @@ const SL = (() => {
   }
 
   return { $, $$, esc, api, toast, meta, STATE_TXT, STATE_CLS, MATCH_TXT, TEAM, fmtClock, fmtTime, fmtDate, fmtDur,
-    LiveSocket, setConn, copyText, lineChart, scenarioTags };
+    LiveSocket, setConn, copyText, lineChart, barChart, scenarioTags };
 })();

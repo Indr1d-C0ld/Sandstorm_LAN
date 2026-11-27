@@ -32,6 +32,29 @@ POST_STATES = ("GameOver", "WaitingPostMatch")      # stati osservati: …RoundA
 URL_SAFE = re.compile(r"^[A-Za-z0-9_.\-]+$")
 
 
+ACTOR_RE = re.compile(r"^(.*)\[([^,\]]*), team (\d+)\]$")
+
+
+def parse_actor(txt: str) -> dict:
+    """'Fuciliere[INVALID, team 1]' -> nome, netid, squadra, umano (i bot hanno NetID INVALID)."""
+    txt = txt.strip()
+    m = ACTOR_RE.match(txt)
+    if not m:
+        return {"name": txt, "netid": "", "team": "", "human": False}
+    netid = m.group(2).strip()
+    return {"name": m.group(1).strip(), "netid": netid, "team": m.group(3),
+            "human": bool(netid) and netid.upper() != "INVALID"}
+
+
+def weapon_name(bp: str) -> str:
+    """'BP_Firearm_AKM_C_2147478528' -> 'AKM'; 'BP_Projectile_F1_C_…' -> 'F1'."""
+    if bp.startswith("BP_Character") or bp.startswith("Character"):
+        return "corpo a corpo"
+    w = re.sub(r"_C(_\d+)?$", "", bp.strip())
+    w = re.sub(r"^BP_(Firearm|Projectile|Explosive|Grenade|Melee|Weapon)_", "", w)
+    return re.sub(r"^BP_", "", w) or bp
+
+
 class PanelError(Exception):
     def __init__(self, msg, status=400):
         super().__init__(msg)
@@ -75,6 +98,7 @@ class Controller:
         self._lock = asyncio.Lock()
         self._mode_checked = 0.0
         self._last_sys = None
+        self._rounds_done: dict[int, float | None] = {}   # round -> scenario (inizio) già registrati
 
     # ------------------------------------------------------------------ utilità
     def _secret(self, name: str) -> str:
@@ -273,6 +297,14 @@ class Controller:
         tr = int(self.gcfg.get("tick_rate") or 0)
         if tr:
             sec["/Script/OnlineSubsystemUtils.IpNetDriver"] = {"NetServerMaxTickRate": tr}
+        # -LogCmds da solo non basta (il gioco reimposta le categorie): la stessa regola in [Core.Log]
+        levels = {}
+        for part in str(self.gcfg.get("log_filters") or "").split(","):
+            bits = part.split()
+            if len(bits) == 2 and re.match(r"^\w+$", bits[0]) and re.match(r"^\w+$", bits[1]):
+                levels[bits[0]] = bits[1]
+        if levels:
+            sec["Core.Log"] = levels
         return sec
 
     def mapcycle_lines(self, s: dict | None = None) -> list[str]:
@@ -408,7 +440,11 @@ class Controller:
             self.event("panel", "il server è terminato da solo: controlla il log")
         asyncio.ensure_future(self.rcon.close())
 
+    def _mask(self, text: str) -> str:
+        return text.replace(self.rcon_pw, "••••") if self.rcon_pw in text else text
+
     def _on_sup_line(self, item):
+        item["text"] = self._mask(item["text"])
         self.loglines.append(item)
         self.broadcast({"t": "log", "line": item}, admin_only=True)
 
@@ -479,7 +515,7 @@ class Controller:
 
     def _on_log_line(self, line: str):
         rec = LT.parse_line(line)
-        item = {"ts": rec["t"] if rec else time.time(), "src": "log", "text": line}
+        item = {"ts": rec["t"] if rec else time.time(), "src": "log", "text": self._mask(line)}
         self.loglines.append(item)
         self.broadcast({"t": "log", "line": item}, admin_only=True)
         if not rec:
@@ -492,8 +528,10 @@ class Controller:
             self._tick_from(rec)
         elif k == "state":
             self.live["match_state"] = a[1]
-            if a[1] == "RoundActive" and a[0] == "PreRound":
-                n = (self.live.get("round") or 0) + 1
+            cur = self.live.get("round")
+            fresh = cur is None or self._rounds_done.get(cur) == self.live.get("since")
+            if a[1] == "RoundActive" and a[0] == "PreRound" and fresh:
+                n = (cur or 0) + 1
                 self.live["round"] = n
                 if self.match is not None:
                     self.match["rounds"].append({"round": n, "start": t})
@@ -504,19 +542,14 @@ class Controller:
                 self.event("state", "fine partita", t)
                 asyncio.ensure_future(self._after_match())
         elif k == "round_start":
-            self.live["round"] = int(a[0])
-            if self.match:
-                self.match["rounds"].append({"round": int(a[0]), "start": t})
-            self.event("round", f"round {a[0]} iniziato", t)
+            # stesso round già aperto dal cambio di stato PreRound -> RoundActive: niente doppione
+            if self.live.get("round") != int(a[0]):
+                self.live["round"] = int(a[0])
+                if self.match is not None:
+                    self.match["rounds"].append({"round": int(a[0]), "start": t})
+                self.event("round", f"round {a[0]}: combattimento", t)
         elif k == "round_over":
-            team = int(a[1])
-            if self.match:
-                r = next((x for x in reversed(self.match["rounds"]) if x["round"] == int(a[0])), None)
-                if not r:
-                    r = {"round": int(a[0]), "start": None}
-                    self.match["rounds"].append(r)
-                r.update({"end": t, "winner": team, "reason": a[2]})
-            self.event("round", f"round {a[0]} vinto da {TEAM_NAMES.get(team, team)} ({a[2]})", t, team=team)
+            self._record_round(int(a[0]), int(a[1]), t, a[2])
         elif k == "objective":
             name, old, new = a[0], int(a[1]), int(a[2])
             self.live["objectives"][name] = new
@@ -553,19 +586,32 @@ class Controller:
                     self.match["ticks"].append(tick)
 
     def _on_kill(self, a, t):
-        killer, victim, weapon = a
-        killer = re.sub(r"^\W+", "", killer).strip()
-        humans = {p["name"] for p in self.live.get("players", []) if not p["bot"]}
+        """`A[netid, team 1] + B[…] killed C[netid, team 0] with BP_Firearm_AKM_C_123` (LogGameplayEvents)."""
+        killers = [parse_actor(x) for x in a[0].split(" + ")]
+        victim = parse_actor(a[1])
+        weapon = weapon_name(a[2])
+        killer = killers[0]
+        kl = self.live.setdefault("losses", {"0": 0, "1": 0})
+        if victim["team"] in ("0", "1"):
+            kl[victim["team"]] = kl.get(victim["team"], 0) + 1
+        self.live["kills_total"] = self.live.get("kills_total", 0) + 1
         if self.match is not None:
             k = self.match["kills"]
             k["total"] += 1
-            if killer in humans:
+            k.setdefault("losses", {"0": 0, "1": 0})
+            if victim["team"] in ("0", "1"):
+                k["losses"][victim["team"]] += 1
+            k.setdefault("weapons_all", {})
+            k["weapons_all"][weapon] = k["weapons_all"].get(weapon, 0) + 1
+            if killer["human"] and killer["team"] != victim["team"]:
                 k["human_kills"] += 1
                 k["weapons"][weapon] = k["weapons"].get(weapon, 0) + 1
-            if victim in humans:
+            if victim["human"]:
                 k["human_deaths"] += 1
-        if killer in humans or victim in humans:
-            self.event("kill", f"{killer} ha ucciso {victim} ({weapon})", t)
+        if killer["human"] or victim["human"]:
+            friendly = " (fuoco amico)" if killer["team"] == victim["team"] else ""
+            self.event("kill", f"{killer['name']} ha ucciso {victim['name']} con {weapon}{friendly}", t,
+                       team=int(killer["team"]) if killer["team"].isdigit() else None)
 
     # ------------------------------------------------------------------ partite (storico)
     def _open_match(self, scenario: str, t: float):
@@ -574,12 +620,14 @@ class Controller:
         sc = self.gd.scenario(scenario) or {"level": "?", "mode": None}
         mode = "INSCheckpointHardcoreGameMode" if p.get("hardcore") else sc.get("mode")
         self.live.update({"scenario": scenario, "mode": mode, "lighting": p.get("lighting") or "Day",
-                          "round": None, "objectives": {}, "since": t})
+                          "round": None, "objectives": {}, "since": t, "losses": {"0": 0, "1": 0},
+                          "kills_total": 0})
         self.match = {"started": t, "scenario": scenario, "level": sc.get("level"), "mode": mode,
                       "lighting": p.get("lighting") or "Day", "mutators": p.get("mutators") or [],
                       "rounds": [], "objectives": [], "events": [], "players": {}, "ticks": [], "cpus": [],
                       "rss_peak": 0, "bots_peak": 0, "humans_peak": 0,
-                      "kills": {"total": 0, "human_kills": 0, "human_deaths": 0, "weapons": {}},
+                      "kills": {"total": 0, "human_kills": 0, "human_deaths": 0, "weapons": {}, "weapons_all": {},
+                                "losses": {"0": 0, "1": 0}},
                       "settings": {"overrides": self.gd.effective_overrides(self.session.get("overrides") or {}, mode)
                                    if mode else {}, "ai_preset": self.session.get("ai_preset")}}
         self.pending = None
@@ -627,15 +675,22 @@ class Controller:
             team = int(parse_property(await self.rcon.command("gamemodeproperty LastWinningTeam")) or 255)
         except (RconError, ValueError, TypeError):
             team = 255
-        n = self.live.get("round") or 1
+        self._record_round(self.live.get("round") or 1, team, t, None)
+
+    def _record_round(self, n: int, team: int, t: float, reason: str | None):
+        """Esito di un round, dal log ("Round N Over") o da LastWinningTeam: registrato una volta sola."""
+        if self._rounds_done.get(n) is not None and self._rounds_done.get(n) == self.live.get("since"):
+            return
+        self._rounds_done[n] = self.live.get("since")
         if self.match is not None:
             r = next((x for x in reversed(self.match["rounds"]) if x["round"] == n), None)
             if not r:
                 r = {"round": n, "start": None}
                 self.match["rounds"].append(r)
-            r.update({"end": t, "winner": team})
+            r.update({"end": t, "winner": team, "reason": reason})
         mine = team == self.human_team(self.live.get("scenario"))
         self.event("round", f"round {n} vinto da {TEAM_NAMES.get(team, team)}" +
+                   (f" ({reason})" if reason else "") +
                    (" — vittoria!" if mine else " — sconfitta" if team in (0, 1) else ""), t, team=team)
 
     async def _after_match(self):

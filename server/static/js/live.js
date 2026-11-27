@@ -32,6 +32,9 @@
     $("#k-cpu").textContent = lv.cpu != null ? Math.round(lv.cpu) + "%" : "–";
     $("#k-ram").textContent = lv.rss_mb != null ? (lv.rss_mb / 1024).toFixed(1) + " GB" : "–";
     $("#k-time").textContent = lv.since && status?.running ? SL.fmtClock(Date.now() / 1000 - lv.since) : "–";
+    const loss = lv.losses || {};
+    $("#k-loss-ins").textContent = status?.running && lv.scenario ? loss["1"] ?? 0 : "–";
+    $("#k-loss-sec").textContent = status?.running && lv.scenario ? loss["0"] ?? 0 : "–";
     const objs = lv.objectives || [];
     $("#objs").innerHTML = objs.length ? objs.map(o => `<span class="obj t${o.owner}" title="${esc(SL.TEAM[o.owner] || o.owner)}">${esc(o.name.replace(/^O[CD]/, "").replace(/^Checkpoint_|^Push/, ""))}</span>`).join("")
       : '<span class="muted small">nessuno scenario in corso</span>';
@@ -65,7 +68,7 @@
     const s = await SL.api("/api/state");
     status = s.status; live = s.live; connect = s.connect; metrics = s.metrics || [];
     $("#feed").innerHTML = "";
-    (s.events || []).slice().reverse().forEach(e => addEvent(e, false));
+    (s.events || []).filter(e => e.kind !== "rcon").sort((a, b) => b.t - a.t).forEach(e => addEvent(e, false));
     if (!s.events?.length) $("#feed").innerHTML = '<span class="muted small">Gli eventi della partita compaiono qui.</span>';
     render(); chart();
     $("#connect").onclick = () => status?.running && SL.copyText(`open ${connect}`);

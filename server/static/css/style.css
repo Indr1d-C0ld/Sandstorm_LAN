@@ -174,7 +174,7 @@ label.field.changed input, label.field.changed select { border-color: #6a5414; }
 .kpi { background: var(--card-2); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 10px 12px; }
 .kpi .v { font: 800 22px var(--sans); font-variant-numeric: tabular-nums; }
 .kpi .l { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
-.kpi.good .v { color: var(--green); } .kpi.warn .v { color: var(--warn); } .kpi.bad .v { color: var(--red); }
+.kpi.good .v { color: var(--green); } .kpi.ins .v { color: var(--ins); } .kpi.sec .v { color: var(--sec); } .kpi.warn .v { color: var(--warn); } .kpi.bad .v { color: var(--red); }
 .objs { display: flex; gap: 6px; flex-wrap: wrap; }
 .obj { min-width: 44px; padding: 6px 8px; border-radius: 6px; text-align: center; font: 700 12px var(--mono);
   border: 1px solid var(--line-2); background: var(--card-2); color: var(--text-2); }
@@ -230,3 +230,13 @@ svg.chart text { fill: var(--muted); font: 10px var(--sans); }
 footer.foot { color: var(--muted); font-size: 12px; text-align: center; padding: 20px; }
 .guide h2 { margin: 18px 0 8px; } .guide p, .guide li { color: var(--text-2); max-width: 900px; }
 .guide code { color: var(--accent-2); }
+
+/* ------------------------------------------------------------ telefono */
+@media (max-width: 700px) {
+  .page { padding: 12px 10px 30px; }
+  .card.row[style*="sticky"] { padding: 8px 10px; gap: 6px; }
+  .card.row[style*="sticky"] .muted { display: none; }
+  .card.row[style*="sticky"] button { padding: 6px 10px; font-size: 12.5px; }
+  .statusbar .actions { margin-left: 0; }
+  .topbar { gap: 10px; padding: 0 10px; }
+}

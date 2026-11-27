@@ -81,6 +81,8 @@ class History:
         by_mode: dict[str, dict] = {}
         by_light: dict[str, dict] = {}
         weapons: dict[str, int] = {}
+        weapons_all: dict[str, int] = {}
+        losses = {"0": 0, "1": 0}
         days: dict[str, int] = {}
         for scen, level, mode, light, result, st, en, kills, players, objectives, tick in rows:
             dur = max(0, (en or st) - st)
@@ -105,6 +107,10 @@ class History:
             tot["deaths"] += kl.get("human_deaths", 0)
             for w, n in (kl.get("weapons") or {}).items():
                 weapons[w] = weapons.get(w, 0) + n
+            for w, n in (kl.get("weapons_all") or {}).items():
+                weapons_all[w] = weapons_all.get(w, 0) + n
+            for tm, n in (kl.get("losses") or {}).items():
+                losses[tm] = losses.get(tm, 0) + n
             day = time.strftime("%Y-%m-%d", time.localtime(st))
             days[day] = days.get(day, 0) + round(dur / 60)
         return {"totals": tot,
@@ -112,4 +118,7 @@ class History:
                 "by_mode": sorted(by_mode.values(), key=lambda b: -b["matches"]),
                 "by_lighting": sorted(by_light.values(), key=lambda b: -b["matches"]),
                 "weapons": sorted(({"weapon": k, "kills": v} for k, v in weapons.items()), key=lambda x: -x["kills"])[:30],
+                "weapons_all": sorted(({"weapon": k, "kills": v} for k, v in weapons_all.items()),
+                                      key=lambda x: -x["kills"])[:30],
+                "losses": losses,
                 "days": [{"day": k, "minutes": v} for k, v in sorted(days.items())][-90:]}
