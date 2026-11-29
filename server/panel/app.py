@@ -156,6 +156,20 @@ async def api_info(request):
               "game_port": int(ctl.gcfg["port"]), "status": ctl.status()})
 
 
+@routes.get("/api/sonda")
+async def api_sonda(request):
+    """Per la spia della landing di Balthasar: 200 se il server di gioco gira; altrimenti 503 con
+    X-Balthasar-Interruttore («in pausa»). Il server si accende solo a richiesta: spento e' normale."""
+    st = ctl_of(request).status()
+    h = {"Cache-Control": "no-store"}
+    if st.get("running"):
+        return web.Response(text="acceso\n", headers=h)
+    stato = str(st.get("state") or "spento")
+    h["X-Balthasar-Interruttore"] = "sandlan-" + stato
+    h["Retry-After"] = "3600"
+    return web.Response(status=503, text=stato + "\n", headers=h)
+
+
 @routes.get("/api/state")
 async def api_state(request):
     ctl = ctl_of(request)
