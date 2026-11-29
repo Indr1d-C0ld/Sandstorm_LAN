@@ -346,6 +346,11 @@ class TestBalance(unittest.TestCase):
         self.assertEqual((v["SoloWaves"], v["SoloReinforcementTime"]), ("100", "8"))
         self.assertNotIn("RespawnDelay", self.ctl.class_values(s, "INSPushGameMode"))
 
+    def test_classes_unlocked(self):
+        s = self.ctl.validate_session({})
+        for cls in ("INSCheckpointGameMode", "INSPushGameMode", "INSOutpostGameMode"):
+            self.assertEqual(self.ctl.class_values(s, cls)["bRestrictClassByPlayerLevel"], "False")
+
     def test_min_players_only_versus(self):
         s = self.ctl.validate_session({"overrides": {"*": {"MinimumPlayers": "0"}}})
         self.assertNotIn("MinimumPlayers", s["overrides"].get("*", {}))

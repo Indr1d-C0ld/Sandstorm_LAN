@@ -51,6 +51,10 @@ DEFAULTS = {
         # proprietà delle modalità -> Game.ini, per ambito: "*" (tutte), "coop", "versus" o una
         # classe (es. "INSCheckpointGameMode"); il più specifico vince
         "overrides": {
+            "*": {
+                # senza esperienza (niente partite classificate) alcune classi resterebbero bloccate
+                "bRestrictClassByPlayerLevel": "False",
+            },
             "coop": {
                 "FriendlyBotQuota": "8",
                 "SoloEnemies": "24",

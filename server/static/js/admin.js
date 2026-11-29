@@ -229,8 +229,25 @@
       if (!propDef(cls, n)) continue;
       h += `<div class="field">${esc(n)}<label class="check"><input type="checkbox" id="rb-${n}" data-scope="${sc}" ${String(effective(cls, n)).toLowerCase() === "true" ? "checked" : ""}> ${esc(l)}</label></div>`;
     }
+    // equipaggiamento: classi e punti equipaggiamento
+    h += `<div class="field wide" style="margin-top:6px"><b style="color:var(--text)">Equipaggiamento</b></div>`;
+    if (propDef(cls, "bRestrictClassByPlayerLevel")) {
+      h += `<div class="field">Classi<label class="check"><input type="checkbox" id="eq-classes" ${String(effective(cls, "bRestrictClassByPlayerLevel")).toLowerCase() === "true" ? "" : "checked"}>
+        tutte disponibili subito</label><span class="hint">Senza esperienza alcune classi resterebbero bloccate dal livello del giocatore.</span></div>`;
+    }
+    for (const [n, l, hi] of [["InitialSupply", "Punti equipaggiamento iniziali", "Il budget per armi e accessori a inizio partita."],
+                              ["MaximumSupply", "Punti equipaggiamento massimi", "Fin dove possono crescere (Outpost li dà a ogni ondata)."]]) {
+      if (propDef(cls, n)) h += slider("eq-" + n, l, Number(effective(cls, n) ?? 0), 0, 100, 1, hi, propDef(cls, n)?.default);
+    }
     $("#forces").innerHTML = h;
     $$("#forces input[type=range]:not([disabled])").forEach(r => r.oninput = () => {
+      if (r.id.startsWith("eq-")) {
+        const n = r.id.slice(3); $("#" + r.id + "-o").textContent = r.value; setOv(cls, n, r.value);
+        if (n === "InitialSupply" && +r.value > Number(effective(cls, "MaximumSupply") || 0)) {
+          setOv(cls, "MaximumSupply", r.value); const m = $("#eq-MaximumSupply"); if (m) { m.value = r.value; $("#eq-MaximumSupply-o").textContent = r.value; }
+        }
+        return;
+      }
       const isRs = r.id.startsWith("rs-"), n = r.id.slice(3);
       $("#" + r.id + "-o").textContent = r.value;
       if (isRs) { const d = rs.find(x => x[0] === n); setOv(d[1] === "cls" ? cls : fam, n, r.value); }
@@ -240,6 +257,7 @@
     });
     $$("#forces input[type=checkbox]").forEach(c => c.onchange = () => {
       if (c.id === "fo-balance") { S.balance_team = c.checked; renderForces(); return; }
+      if (c.id === "eq-classes") { setOv("*", "bRestrictClassByPlayerLevel", c.checked ? "False" : "True"); return; }
       if (c.id.startsWith("rb-")) { setOv(c.dataset.scope === "cls" ? cls : fam, c.id.slice(3), c.checked ? "True" : "False"); return; }
       const n = c.id.slice(3);
       setOv(n === "bAllowFriendlyFire" ? "*" : n === "bAutoBalanceTeams" ? "versus" : fam, n, c.checked ? "True" : "False");

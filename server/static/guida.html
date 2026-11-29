@@ -61,6 +61,17 @@
         30 secondi). Il solo cambio di scenario è immediato.</li>
     </ul>
 
+    <h2>Equipaggiamento</h2>
+    <ul>
+      <li><b>Classi</b>: il gioco blocca alcune classi finché il giocatore non sale di livello, e qui non si fa esperienza
+        (niente partite classificate). Il pannello spegne il vincolo (<code>bRestrictClassByPlayerLevel</code>): tutte le classi
+        sono disponibili da subito.</li>
+      <li><b>Armi e accessori</b> non dipendono dal livello: li limita solo il budget dei <b>punti equipaggiamento</b>
+        (<code>InitialSupply</code>/<code>MaximumSupply</code>: 15 nelle versus, 20 in Checkpoint, 2 in Outpost che li dà a ogni
+        ondata). Si alzano in Partita › Forze in campo › Equipaggiamento; il mutator <i>AllYouCanEat</i> li rende illimitati.</li>
+      <li>Gli elementi estetici (uniformi, volti) dipendono dal profilo sui server del gioco: dal server non si sbloccano.</li>
+    </ul>
+
     <h2>Quanti bot</h2>
     <p>L'IA gira su un solo core: su Balthasar (i7-4770TE) il server tiene i 60 tick fino a circa <b>90-100 bot</b>, poi rallenta
       (112 bot: 49 tick, 128: 36). Il pannello avvisa sopra 90 e non accetta più di 120 bot stimati; il tick reale è sempre

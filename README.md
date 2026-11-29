@@ -8,7 +8,7 @@ con IA dei bot regolabile a fondo, fino al singolo soldato.
 ![Server sotto Wine](https://img.shields.io/badge/server-Wine%2010-8fa35a)
 ![Unreal Engine 4.25](https://img.shields.io/badge/Unreal%20Engine-4.25-333)
 ![Versione 1.1.0](https://img.shields.io/github/v/release/Indr1d-C0ld/Sandstorm_LAN?label=versione)
-![Test](https://img.shields.io/badge/test-29%20superati-5cc46a)
+![Test](https://img.shields.io/badge/test-30%20superati-5cc46a)
 ![Dipendenze frontend](https://img.shields.io/badge/frontend-zero%20dipendenze-d9a441)
 
 > **In English, briefly.** SandLAN runs the Windows dedicated server of *Insurgency: Sandstorm*
@@ -75,6 +75,7 @@ In breve, cosa sa fare:
 | **Sempre insorgenti** | scenari dal lato degli insorgenti e niente scambio di squadra tra i round |
 | **Battaglie campali** | fino a ~90 bot a 60 tick su un i7 del 2013, con stima del carico prima di partire |
 | **IA realistica** | tattica, percezione e singolo soldato (mira, reazione, soppressione, morale…) |
+| **Tutto disponibile** | tutte le classi da subito, anche senza esperienza; punti equipaggiamento regolabili |
 | **Squadra bilanciata** | da solo contro 30 nemici hai 29 compagni; si rientra dopo 8 secondi, con 100 rinforzi |
 | **Regole al volo** | scenario cambiato subito, regole con un riavvio di 30 s, proprietà dal vivo via RCON |
 | **Dal vivo** | obiettivi, round, caduti per fazione, cronaca, tick reale, CPU e temperatura |
@@ -113,8 +114,9 @@ Le schede dell'admin:
   28 mutator e rotazione. In *Forze in campo* si scelgono nemici, bot per squadra, difficoltà e
   fuoco amico, con il **bilanciamento** della tua squadra (compagni = nemici − giocatori), i
   **rientri in battaglia** (attesa, rinforzi, ondate) e la stima dei bot rispetto al limite della
-  macchina. Per le versus c'è anche l'opzione per far iniziare la battaglia senza giocatori. Da qui
-  si salva una battaglia nella libreria.
+  macchina. Nella sezione **Equipaggiamento** si sbloccano tutte le classi e si regolano i punti
+  equipaggiamento. Per le versus c'è anche l'opzione per far iniziare la battaglia senza giocatori.
+  Da qui si salva una battaglia nella libreria.
 - **Intelligenza artificiale**: preset, comportamento tattico, percezione e decisioni, il singolo
   soldato (circa 70 parametri in 9 gruppi, più due moltiplicatori globali di mira).
 - **Regole avanzate**: tutte le proprietà delle modalità per ambito (tutte, cooperative, versus o
@@ -250,7 +252,7 @@ Lo script non copia mai `config.json` né `data/`.
 ```bash
 systemctl --user status sandlan-panel       # stato del pannello
 journalctl --user -u sandlan-panel -f       # log del pannello
-python3 -m unittest discover -s tests       # test (29)
+python3 -m unittest discover -s tests       # test (30)
 ```
 
 ## Uso
@@ -414,6 +416,13 @@ valgono (`SoloWaves` è 1), quindi alla prima morte si resta a guardare o si per
 accende `bBots`, bilancia la squadra e dà 100 rinforzi con rientro dopo 8 secondi; tutto si regola
 in *Partita › Forze in campo › Rientri in battaglia*.
 
+**Senza partite classificate non salgo mai di livello: le classi restano bloccate?** No. Il gioco
+limita alcune classi in base al livello del giocatore (`bRestrictClassByPlayerLevel`), e il pannello
+spegne questo vincolo in tutte le modalità. Armi e accessori non dipendono dal livello: li limitano
+solo i punti equipaggiamento (`InitialSupply`/`MaximumSupply`), che si alzano in *Forze in campo ›
+Equipaggiamento*; il mutator *AllYouCanEat* li rende illimitati. Gli elementi estetici dipendono dal
+profilo sui server del gioco e dal server dedicato non si sbloccano.
+
 **Quanti bot posso mettere?** Dipende dalla CPU, perché l'IA usa un core. La Diagnostica mostra il
 tick reale: sopra 50 è fluido, sotto 30 si sente.
 
@@ -432,6 +441,9 @@ dopo i tentativi sbagliati. Esporlo fuori casa richiede almeno un proxy HTTPS.
 
 ## Storico delle versioni
 
+- **1.3.0**: tutte le classi disponibili da subito (vincolo di livello spento, dato che senza
+  partite classificate non si fa esperienza) e sezione *Equipaggiamento* in *Forze in campo* con i
+  punti equipaggiamento iniziali e massimi della modalità.
 - **1.2.0**:
   - squadra bilanciata in cooperativa: `bBots` acceso dal pannello (senza, il gioco non schiera
     compagni), compagni = nemici − 1, rinforzi "Solo" (100) e rientro dopo 8 s, partita non persa
