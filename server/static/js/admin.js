@@ -151,13 +151,13 @@
     $("#s-hardcore").onchange = e => { S.hardcore = e.target.checked; renderForces(); };
     $("#s-maxp").value = S.maxplayers; $("#s-maxp").oninput = e => { S.maxplayers = +e.target.value || 1; updateEstimate(); };
     $("#s-pass").value = S.game_password || ""; $("#s-pass").oninput = e => { S.game_password = e.target.value; };
-    $("#s-nohumans").checked = getOv("*", "MinimumPlayers") === "0";
-    $("#s-nohumans").onchange = e => setOv("*", "MinimumPlayers", e.target.checked ? "0" : null);
+    $("#s-nohumans").checked = getOv("versus", "MinimumPlayers") === "0";
+    $("#s-nohumans").onchange = e => setOv("versus", "MinimumPlayers", e.target.checked ? "0" : null);
   }
 
   const COOP_FORCES = [
     ["FriendlyBotQuota", "Compagni (bot alleati)", 0, 40, 1, "Bot della tua squadra."],
-    ["SoloEnemies", "Nemici con un solo giocatore", 0, 100, 1, "Bot nemici attivi quando giochi da solo."],
+    ["SoloEnemies", "Nemici giocando da solo", 0, 100, 1, "Nemici in campo contemporaneamente quando sei l'unico giocatore."],
     ["MinimumEnemies", "Nemici minimi (più giocatori)", 0, 100, 1, ""],
     ["MaximumEnemies", "Nemici massimi (più giocatori)", 0, 100, 1, "Con più umani il numero cresce fino a qui."],
     ["AIDifficulty", "Difficoltà dei nemici", 0, 1, 0.05, "0 = reclute, 1 = élite. Si somma al preset IA."],
@@ -167,6 +167,25 @@
     return `<div class="field">${esc(label)}<div class="slider"><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}-o">${val}</output></div>
       <span class="hint">${esc(hint)}${def !== undefined ? ` Predefinito: ${esc(def)}.` : ""}</span></div>`;
   }
+  // rientri: [proprietà, ambito ("fam" = coop/versus, "cls" = la modalità), etichetta, min, max, passo, spiegazione]
+  const RESPAWN = {
+    coop: [["SoloReinforcementTime", "fam", "Rientro dopo la morte (s)", 0, 60, 1, "Attesa prima di tornare in battaglia, finché ci sono rinforzi."],
+           ["SoloWaves", "fam", "Rinforzi disponibili", 0, 255, 1, "Quante volte puoi rientrare: 100 o più = praticamente illimitati."],
+           ["SoloWaveIncrementOnObjectiveCapture", "fam", "Rinforzi in più a ogni obiettivo", 0, 20, 1, ""],
+           ["RespawnDelay", "cls", "Ondata di rientro dei compagni (s)", 0, 120, 1, "Ogni quanto rientrano i caduti della tua squadra (Checkpoint)."],
+           ["RespawnDPR", "cls", "Quota di caduti per l'ondata", 0, 1, 0.05, "Frazione della squadra che deve essere caduta perché parta l'ondata: 0 = subito."],
+           ["CounterAttackRespawnDelay", "cls", "Ondata durante i contrattacchi (s)", 0, 120, 1, ""]],
+    INSPushGameMode: [["AttackerWaveTimer", "cls", "Ondata degli attaccanti (s)", 5, 120, 1, "Ogni quanto rientrano i caduti della squadra che attacca."],
+                      ["DefenderWaveTimer", "cls", "Ondata dei difensori (s)", 5, 120, 1, ""],
+                      ["AttackerWavesPerObjective", "cls", "Ondate per obiettivo (attaccanti)", 1, 50, 1, ""]],
+  };
+  function enemiesFor(cls, humans) {
+    const num = n => Number(effective(cls, n) || 0);
+    const lo = num("MinimumEnemies"), hi = num("MaximumEnemies"), sc = Math.max(2, num("MaxPlayersToScaleEnemyCount") || 8);
+    if (humans <= 1) return balanced() || num("FriendlyBotQuota") > 0 ? num("SoloEnemies") : lo;
+    return Math.round(lo + (hi - lo) * (Math.min(humans, sc) - 1) / (sc - 1));
+  }
+  const balanced = () => S.balance_team !== false;
   function renderForces() {
     const cls = modeOf(S.scenario, S.hardcore);
     if (!cls) return;
@@ -175,27 +194,63 @@
     let h = "";
     const fam = coop ? "coop" : "versus";
     if (coop) {
-      for (const [n, l, mi, ma, st, hi] of COOP_FORCES) h += slider("fo-" + n, l, Number(effective(cls, n) ?? 0), mi, ma, st, hi, propDef(cls, n)?.default);
+      h += `<div class="field wide">Bilanciamento<label class="check"><input type="checkbox" id="fo-balance" ${balanced() ? "checked" : ""}>
+        la mia squadra ha tanti uomini quanti i nemici (compagni bot = nemici − giocatori, ricalcolato se entra qualcuno)</label></div>`;
+      for (const [n, l, mi, ma, st, hi] of COOP_FORCES) {
+        if (n === "FriendlyBotQuota" && balanced()) {
+          const f = Math.max(0, enemiesFor(cls, 1) - 1);
+          h += `<div class="field">${esc(l)}<div class="slider"><input type="range" disabled min="0" max="100" value="${f}"><output id="fo-friends-o">${f}</output></div>
+            <span class="hint">Calcolati in automatico: nemici − 1 giocando da solo.</span></div>`;
+          continue;
+        }
+        h += slider("fo-" + n, l, Number(effective(cls, n) ?? 0), mi, ma, st, hi, propDef(cls, n)?.default);
+      }
     } else {
       h += `<div class="field">Bot<label class="check"><input type="checkbox" id="fo-bBots" ${String(effective(cls, "bBots")).toLowerCase() === "true" ? "checked" : ""}> riempi le squadre con i bot</label></div>`;
       for (const [n, l, mi, ma, st, hi] of VS_FORCES) h += slider("fo-" + n, l, Number(effective(cls, n) ?? 0), mi, ma, st, hi, propDef(cls, n)?.default);
+      h += `<div class="field">Bilanciamento<label class="check"><input type="checkbox" id="fo-bAutoBalanceTeams" ${String(effective(cls, "bAutoBalanceTeams")).toLowerCase() === "true" ? "checked" : ""}> squadre bilanciate in automatico</label>
+        <span class="hint">Chi entra prende il posto di un bot della sua squadra.</span></div>`;
     }
     h += `<div class="field">Fuoco amico<label class="check"><input type="checkbox" id="fo-bAllowFriendlyFire" ${String(effective(cls, "bAllowFriendlyFire")).toLowerCase() === "true" ? "checked" : ""}> attivo</label></div>`;
     h += slider("fo-FriendlyFireModifier", "Danno da fuoco amico", Number(effective(cls, "FriendlyFireModifier") ?? 0.2), 0, 1, 0.05, "Frazione del danno normale.", propDef(cls, "FriendlyFireModifier")?.default);
+    const rs = coop ? RESPAWN.coop : (RESPAWN[cls] || []);
+    const boolRs = coop ? [["bCounterAttackReinforce", "cls", "si rientra anche durante i contrattacchi"],
+                           ["bLoseWhenAllPlayersDead", "fam", "la partita è persa appena cadono tutti i giocatori umani (togli per continuare finché combattono i compagni)"]] : [];
+    const note = cls === "INSFirefightGameMode"
+      ? "In Firefight non si rientra: i caduti tornano solo quando la squadra conquista un obiettivo. È la regola della modalità."
+      : "Questa modalità fa rientrare a ondate con i suoi tempi (vedi Regole avanzate).";
+    h += `<div class="field wide" style="margin-top:6px"><b style="color:var(--text)">Rientri in battaglia</b>` +
+      (rs.length ? "" : `<span class="hint">${note}</span>`) + `</div>`;
+    for (const [n, sc, l, mi, ma, st, hi] of rs) {
+      if (!propDef(cls, n)) continue;
+      h += slider("rs-" + n, l, Number(effective(cls, n) ?? 0), mi, ma, st, hi, propDef(cls, n)?.default);
+    }
+    for (const [n, sc, l] of boolRs) {
+      if (!propDef(cls, n)) continue;
+      h += `<div class="field">${esc(n)}<label class="check"><input type="checkbox" id="rb-${n}" data-scope="${sc}" ${String(effective(cls, n)).toLowerCase() === "true" ? "checked" : ""}> ${esc(l)}</label></div>`;
+    }
     $("#forces").innerHTML = h;
-    $$("#forces input[type=range]").forEach(r => r.oninput = () => {
-      const n = r.id.slice(3); $("#" + r.id + "-o").textContent = r.value;
-      setOv(["FriendlyFireModifier"].includes(n) ? "*" : fam, n, r.value); updateEstimate();
+    $$("#forces input[type=range]:not([disabled])").forEach(r => r.oninput = () => {
+      const isRs = r.id.startsWith("rs-"), n = r.id.slice(3);
+      $("#" + r.id + "-o").textContent = r.value;
+      if (isRs) { const d = rs.find(x => x[0] === n); setOv(d[1] === "cls" ? cls : fam, n, r.value); }
+      else setOv(n === "FriendlyFireModifier" ? "*" : fam, n, r.value);
+      if (balanced() && coop && $("#fo-friends-o")) $("#fo-friends-o").textContent = Math.max(0, enemiesFor(cls, 1) - 1);
+      updateEstimate();
     });
     $$("#forces input[type=checkbox]").forEach(c => c.onchange = () => {
-      const n = c.id.slice(3); setOv(n === "bAllowFriendlyFire" ? "*" : fam, n, c.checked ? "True" : "False"); updateEstimate();
+      if (c.id === "fo-balance") { S.balance_team = c.checked; renderForces(); return; }
+      if (c.id.startsWith("rb-")) { setOv(c.dataset.scope === "cls" ? cls : fam, c.id.slice(3), c.checked ? "True" : "False"); return; }
+      const n = c.id.slice(3);
+      setOv(n === "bAllowFriendlyFire" ? "*" : n === "bAutoBalanceTeams" ? "versus" : fam, n, c.checked ? "True" : "False");
+      updateEstimate();
     });
     updateEstimate();
   }
   function estimate() {
     const cls = modeOf(S.scenario, S.hardcore);
     const num = n => Number(effective(cls, n) || 0);
-    if (isCoop(cls)) return num("FriendlyBotQuota") + Math.max(num("SoloEnemies"), S.maxplayers > 1 ? num("MaximumEnemies") : 0);
+    if (isCoop(cls)) return (balanced() ? Math.max(0, enemiesFor(cls, 1) - 1) : num("FriendlyBotQuota")) + enemiesFor(cls, 1);
     return String(effective(cls, "bBots")).toLowerCase() === "true" ? 2 * num("BotQuota") : 0;
   }
   function updateEstimate() {

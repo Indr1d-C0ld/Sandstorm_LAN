@@ -79,7 +79,7 @@ class Controller:
         self.sup = Supervisor(int(g["port"]), self.wine_env(), cfg["log_lines"],
                               on_line=self._on_sup_line, on_exit=self._on_exit)
         self.rcon = Rcon("127.0.0.1", int(g["rcon_port"]), self.rcon_pw)
-        self.tail = LT.LogTail(self.log_path(), self._on_log_line)
+        self.tail = LT.LogTail(self.log_path(), self._on_log_line, on_caught_up=self._on_log_caught_up)
         self.hist = History(os.path.join(cfg.data_dir, "sandlan.db"))
         self.proc_s, self.sys_s = ProcSampler(), SystemSampler()
         self.clients: set = set()
@@ -205,6 +205,12 @@ class Controller:
                             "hardcore": _bool(r.get("hardcore")) and gd.scenarios[r["scenario"]]["mode"] == "INSCheckpointGameMode"})
         out["rotation"] = rot[:64]
         out["rotation_enabled"] = _bool(out.get("rotation_enabled"))
+        out["balance_team"] = _bool(out.get("balance_team", True))
+        # "comincia senza giocatori" nelle cooperative farebbe partire il round con la squadra vuota
+        # (eliminata subito): vale solo per le versus
+        ov_all = (out.get("overrides") or {}).get("*") or {}
+        if "MinimumPlayers" in ov_all:
+            out.setdefault("overrides", {}).setdefault("versus", {})["MinimumPlayers"] = ov_all.pop("MinimumPlayers")
         out["game_password"] = str(out.get("game_password") or "")[:40]
         if out["game_password"] and not URL_SAFE.match(out["game_password"]):
             raise PanelError("password di gioco: solo lettere, cifre, punto, trattino e trattino basso")
@@ -241,10 +247,45 @@ class Controller:
         self._check_bots(out)
         return out
 
+    def _num(self, vals: dict, cls: str, name: str) -> int:
+        v = vals.get(name)
+        if v is None:
+            p = self.gd.prop(cls, name)
+            v = p["default"] if p else 0
+        try:
+            return int(float(v))
+        except (TypeError, ValueError):
+            return 0
+
+    def coop_enemies(self, vals: dict, cls: str, humans: int) -> int:
+        """Nemici attesi in cooperativa. Verificato su Balthasar (build 148558): con bBots=True il gioco
+        usa la logica "Solo" (nemici = SoloEnemies, compagni = FriendlyBotQuota, rinforzi Solo*);
+        senza bBots niente compagni e nemici da MinimumEnemies, fino a MaximumEnemies con più giocatori."""
+        lo, hi = self._num(vals, cls, "MinimumEnemies"), self._num(vals, cls, "MaximumEnemies")
+        if str(vals.get("bBots", "")).lower() == "true" and humans <= 1:
+            return self._num(vals, cls, "SoloEnemies")
+        if humans <= 1:
+            return lo
+        scale = max(2, self._num(vals, cls, "MaxPlayersToScaleEnemyCount"))
+        return round(lo + (hi - lo) * (min(humans, scale) - 1) / (scale - 1))
+
+    def class_values(self, s: dict, cls: str, humans: int = 1) -> dict:
+        """Proprietà effettive di una modalità, con la squadra bilanciata se richiesto: nelle
+        cooperative i compagni bot sono i nemici attesi meno i giocatori umani."""
+        vals = self.gd.effective_overrides(s.get("overrides") or {}, cls)
+        if self.gd.is_coop(cls) and self.gd.prop(cls, "FriendlyBotQuota"):
+            if s.get("balance_team", True):
+                vals["bBots"] = "True"
+                vals["FriendlyBotQuota"] = str(max(0, self.coop_enemies(vals, cls, humans) - max(1, humans)))
+            elif self._num(vals, cls, "FriendlyBotQuota") > 0:
+                vals["bBots"] = "True"          # senza bBots il gioco non schiera compagni
+        return vals
+
     def estimate_bots(self, s: dict, sid: str | None = None, hardcore=None) -> int:
+        """Bot in campo giocando da soli (con più giocatori i nemici crescono fino a MaximumEnemies)."""
         sid = sid or s["scenario"]
         cls = self.gd.mode_class(sid, s.get("hardcore") if hardcore is None else hardcore)
-        eff = self.gd.effective_overrides(s.get("overrides") or {}, cls)
+        eff = self.class_values(s, cls)
 
         def num(name):
             v = eff.get(name)
@@ -256,8 +297,7 @@ class Controller:
             except ValueError:
                 return 0
         if self.gd.is_coop(cls):
-            enemies = max(num("SoloEnemies"), num("MaximumEnemies") if s.get("maxplayers", 1) > 1 else 0)
-            return num("FriendlyBotQuota") + enemies
+            return num("FriendlyBotQuota") + self.coop_enemies(eff, cls, 1)
         bots = eff.get("bBots", (self.gd.prop(cls, "bBots") or {}).get("default", "False"))
         return 2 * num("BotQuota") if str(bots).lower() == "true" else 0
 
@@ -285,7 +325,7 @@ class Controller:
         s = s or self.session
         sec = {}
         for cls in self.gd.modes:
-            vals = self.gd.effective_overrides(s.get("overrides") or {}, cls)
+            vals = self.class_values(s, cls)
             if vals:
                 sec[f"/Script/Insurgency.{cls}"] = vals
         for name, vals in (s.get("ai") or {}).items():
@@ -351,7 +391,7 @@ class Controller:
             opts.append("Mutators=" + ",".join(s["mutators"]))
         if with_overrides:
             cls = self.gd.mode_class(e["scenario"], e.get("hardcore"))
-            for k, v in self.gd.effective_overrides(s.get("overrides") or {}, cls).items():
+            for k, v in self.class_values(s, cls).items():
                 if URL_SAFE.match(str(v)):
                     opts.append(f"{k}={v}")
         return sc["level"] + "?" + "?".join(opts) + (s.get("extra_url") or "")
@@ -407,13 +447,14 @@ class Controller:
             self._last_rcon_mark = None
             self.set_state("starting")
             await self.rcon.close()
+            launched = time.time()
             try:
                 await self.sup.start(self.argv(url), cwd=self.cfg.game_root)
             except (OSError, RuntimeError) as e:
                 self.set_state("stopped")
                 raise PanelError(f"avvio non riuscito: {e}", 500)
             self.session_id = self.hist.session_start(" ".join(self.sup.cmdline))
-            self.tail.start(fresh=True)
+            self.tail.start(fresh=True, since=launched)
             self.event("panel", f"avvio del server: {self.gd.scenarios[s['scenario']]['title']}")
 
     async def stop(self):
@@ -513,15 +554,19 @@ class Controller:
                 del self.match["events"][:100]
         self.broadcast({"t": "event", "event": ev})
 
-    def _on_log_line(self, line: str):
+    def _on_log_line(self, line: str, backlog: bool = False):
         rec = LT.parse_line(line)
         item = {"ts": rec["t"] if rec else time.time(), "src": "log", "text": self._mask(line)}
         self.loglines.append(item)
-        self.broadcast({"t": "log", "line": item}, admin_only=True)
+        if not backlog:
+            self.broadcast({"t": "log", "line": item}, admin_only=True)
         if not rec:
             return
         ev = LT.classify(rec)
         if not ev:
+            return
+        if backlog:
+            self._replay(ev)
             return
         k, a, t = ev["kind"], ev["args"], ev["t"]
         if k == "rcon":
@@ -572,6 +617,39 @@ class Controller:
         elif k == "leave":
             self.event("join", f"uscito: {a[0]}", t)
 
+    def _replay(self, ev: dict):
+        """Riga scritta prima che il pannello si (ri)avviasse: ricostruisce solo lo stato attuale."""
+        k, a, t = ev["kind"], ev["args"], ev["t"]
+        lv = self.live
+        if k == "scenario":
+            sc = self.gd.scenario(a[0]) or {}
+            lv.update({"scenario": a[0], "mode": sc.get("mode"), "lighting": lv.get("lighting") or "Day",
+                       "round": None, "objectives": {}, "since": t, "losses": {"0": 0, "1": 0},
+                       "kills_total": 0, "match_state": None})
+        elif k == "state":
+            lv["match_state"] = a[1]
+            if a[1] == "RoundActive" and a[0] == "PreRound":
+                lv["round"] = (lv.get("round") or 0) + 1
+        elif k == "round_start":
+            lv["round"] = int(a[0])
+        elif k == "objective":
+            lv["objectives"][a[0]] = int(a[2])
+        elif k == "kill":
+            victim = parse_actor(a[1])
+            if victim["team"] in ("0", "1"):
+                lv.setdefault("losses", {"0": 0, "1": 0})
+                lv["losses"][victim["team"]] = lv["losses"].get(victim["team"], 0) + 1
+            lv["kills_total"] = lv.get("kills_total", 0) + 1
+
+    def _on_log_caught_up(self):
+        """Fine della rilettura: la partita in corso diventa quella da registrare, da qui in avanti."""
+        sc = self.live.get("scenario")
+        if not sc or self.match is not None:
+            return
+        since = self.live.get("since") or time.time()
+        self._open_match(sc, since, quiet=True)
+        self.event("panel", "ripresa la partita in corso: " + (self.gd.scenarios.get(sc, {}).get("title") or sc))
+
     def _tick_from(self, rec: dict):
         """Tick reale dai contatori di frame delle righe LogRcon (una ogni POLL_S)."""
         prev, self._last_rcon_mark = self._last_rcon_mark, (rec["t"], rec["frame"])
@@ -614,24 +692,28 @@ class Controller:
                        team=int(killer["team"]) if killer["team"].isdigit() else None)
 
     # ------------------------------------------------------------------ partite (storico)
-    def _open_match(self, scenario: str, t: float):
+    def _open_match(self, scenario: str, t: float, quiet: bool = False):
         self._close_match("nuovo scenario")
         p = self.pending if self.pending and self.pending.get("scenario") == scenario else {}
         sc = self.gd.scenario(scenario) or {"level": "?", "mode": None}
         mode = "INSCheckpointHardcoreGameMode" if p.get("hardcore") else sc.get("mode")
-        self.live.update({"scenario": scenario, "mode": mode, "lighting": p.get("lighting") or "Day",
-                          "round": None, "objectives": {}, "since": t, "losses": {"0": 0, "1": 0},
-                          "kills_total": 0})
+        if not quiet:                      # ripresa: lo stato ricostruito dal log resta com'è
+            self.live.update({"scenario": scenario, "mode": mode, "lighting": p.get("lighting") or "Day",
+                              "round": None, "objectives": {}, "since": t, "losses": {"0": 0, "1": 0},
+                              "kills_total": 0})
         self.match = {"started": t, "scenario": scenario, "level": sc.get("level"), "mode": mode,
                       "lighting": p.get("lighting") or "Day", "mutators": p.get("mutators") or [],
                       "rounds": [], "objectives": [], "events": [], "players": {}, "ticks": [], "cpus": [],
                       "rss_peak": 0, "bots_peak": 0, "humans_peak": 0,
                       "kills": {"total": 0, "human_kills": 0, "human_deaths": 0, "weapons": {}, "weapons_all": {},
                                 "losses": {"0": 0, "1": 0}},
-                      "settings": {"overrides": self.gd.effective_overrides(self.session.get("overrides") or {}, mode)
+                      "settings": {"overrides": self.class_values(self.session, mode)
                                    if mode else {}, "ai_preset": self.session.get("ai_preset")}}
         self.pending = None
         self._mode_checked = 0
+        if quiet:
+            self.broadcast_live()
+            return
         self.event("scenario", "scenario: " + (self.gd.scenarios.get(scenario, {}).get("title") or scenario), t)
         self.broadcast_live()
 
@@ -646,7 +728,8 @@ class Controller:
         if not m:
             return
         ended = time.time()
-        if ended - m["started"] < 60:
+        # come UTLAN: nello storico solo le partite giocate (almeno un umano, almeno un minuto)
+        if ended - m["started"] < 60 or not m["humans_peak"]:
             return
         team = self.human_team(m["scenario"])
         wins = sum(1 for r in m["rounds"] if r.get("winner") == team)
@@ -700,14 +783,12 @@ class Controller:
             return
         await asyncio.sleep(8)
         if self.state == "running" and self.live.get("match_state") in POST_STATES:
+            # le regole si leggono da Game.ini all'avvio: con regole cambiate si riparte da capo
+            self.event("panel", "fine partita: riavvio per applicare le regole nuove")
             try:
-                if self.session["rotation_enabled"]:
-                    await self.next_scenario()
-                else:
-                    await self.travel({"scenario": self.session["scenario"], "lighting": self.session["lighting"],
-                                       "hardcore": self.session["hardcore"]})
+                await self.restart()
             except PanelError as e:
-                log.warning("cambio scenario a fine partita: %s", e)
+                log.warning("riavvio a fine partita: %s", e)
 
     def _url_overrides_changed(self) -> bool:
         return INI.render(self.game_ini_sections()) != self.booted_ini

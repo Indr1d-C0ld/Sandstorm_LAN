@@ -8,7 +8,7 @@ con IA dei bot regolabile a fondo, fino al singolo soldato.
 ![Server sotto Wine](https://img.shields.io/badge/server-Wine%2010-8fa35a)
 ![Unreal Engine 4.25](https://img.shields.io/badge/Unreal%20Engine-4.25-333)
 ![Versione 1.1.0](https://img.shields.io/github/v/release/Indr1d-C0ld/Sandstorm_LAN?label=versione)
-![Test](https://img.shields.io/badge/test-25%20superati-5cc46a)
+![Test](https://img.shields.io/badge/test-29%20superati-5cc46a)
 ![Dipendenze frontend](https://img.shields.io/badge/frontend-zero%20dipendenze-d9a441)
 
 > **In English, briefly.** SandLAN runs the Windows dedicated server of *Insurgency: Sandstorm*
@@ -16,8 +16,8 @@ con IA dei bot regolabile a fondo, fino al singolo soldato.
 > server stays off until you start it from the page. Players always fight on the insurgent side
 > against large numbers of bots, up to about 90 at a full 60 Hz tick on an old i7. The bots are
 > tuned for realistic behaviour rather than inhuman aim. Reverse engineering the server binary
-> showed what can be changed: the panel edits every game-mode property via `Game.ini`, the travel
-> URL or live RCON. It also patches the per-soldier AI data asset (`BotSkillConfig`: aim, reaction
+> showed what can be changed: the panel edits every game-mode property via `Game.ini` or live RCON,
+> balances your squad with as many bot teammates as there are enemies and lets you respawn quickly. It also patches the per-soldier AI data asset (`BotSkillConfig`: aim, reaction
 > time, sight, hearing, suppression, morale, grenades) by rewriting the cooked UE 4.25 package
 > into a server-only `.pak`. Clients need nothing. Stdlib-only Python plus aiohttp, no frontend
 > dependencies, GPL-3.0. The UI and docs are in Italian.
@@ -58,8 +58,10 @@ SandLAN è un pannello web (Python, aiohttp; HTML/CSS/JS senza dipendenze) che:
   servizio sempre acceso che consuma pochissimo e il gioco si accende dalla pagina;
 - **configura tutto**: scenario, giorno o notte, Hardcore, mutator, rotazione, forze in campo e
   ognuna delle 92–137 proprietà delle 9 modalità;
-- **applica le modifiche senza riavvii** quando possibile: le proprietà passano nell'URL del
-  cambio scenario, oppure cambiano dal vivo via RCON;
+- **bilancia la tua squadra**: in cooperativa i compagni bot sono tanti quanti i nemici, e dopo la
+  morte si rientra in pochi secondi invece di aspettare la fine dell'obiettivo;
+- **applica le modifiche** con un riavvio rapido quando cambiano le regole, al volo quando cambia solo lo
+  scenario, oppure dal vivo via RCON per la partita in corso;
 - **regola l'IA su tre livelli**: tattica, percezione e singolo soldato. Il singolo soldato si
   modifica con un pak generato al volo e caricato solo dal server;
 - **segue la battaglia dal vivo**: obiettivi, round, cronaca, giocatori, bot, tick reale, CPU,
@@ -73,7 +75,8 @@ In breve, cosa sa fare:
 | **Sempre insorgenti** | scenari dal lato degli insorgenti e niente scambio di squadra tra i round |
 | **Battaglie campali** | fino a ~90 bot a 60 tick su un i7 del 2013, con stima del carico prima di partire |
 | **IA realistica** | tattica, percezione e singolo soldato (mira, reazione, soppressione, morale…) |
-| **Senza riavvii** | le regole cambiano con il cambio scenario o dal vivo via RCON |
+| **Squadra bilanciata** | da solo contro 30 nemici hai 29 compagni; si rientra dopo 8 secondi, con 100 rinforzi |
+| **Regole al volo** | scenario cambiato subito, regole con un riavvio di 30 s, proprietà dal vivo via RCON |
 | **Dal vivo** | obiettivi, round, caduti per fazione, cronaca, tick reale, CPU e temperatura |
 | **Statistiche** | storico con cronaca di ogni partita, esiti, armi più letali, perdite |
 | **Ovunque in casa** | pagine leggibili anche dal telefono, nessuna dipendenza esterna |
@@ -107,10 +110,11 @@ che si usa come UTLAN: si accende, si sceglie la battaglia, si gioca.
 Le schede dell'admin:
 
 - **Partita**: 119 scenari con filtri, illuminazione, Checkpoint Hardcore, giocatori, password,
-  28 mutator e rotazione. In *Forze in campo* si scelgono compagni, nemici, bot per squadra,
-  difficoltà e fuoco amico, con la stima dei bot rispetto al limite della macchina e un'opzione
-  per far iniziare la battaglia anche senza giocatori. Da qui si salva anche una battaglia nella
-  libreria.
+  28 mutator e rotazione. In *Forze in campo* si scelgono nemici, bot per squadra, difficoltà e
+  fuoco amico, con il **bilanciamento** della tua squadra (compagni = nemici − giocatori), i
+  **rientri in battaglia** (attesa, rinforzi, ondate) e la stima dei bot rispetto al limite della
+  macchina. Per le versus c'è anche l'opzione per far iniziare la battaglia senza giocatori. Da qui
+  si salva una battaglia nella libreria.
 - **Intelligenza artificiale**: preset, comportamento tattico, percezione e decisioni, il singolo
   soldato (circa 70 parametri in 9 gruppi, più due moltiplicatori globali di mira).
 - **Regole avanzate**: tutte le proprietà delle modalità per ambito (tutte, cooperative, versus o
@@ -246,7 +250,7 @@ Lo script non copia mai `config.json` né `data/`.
 ```bash
 systemctl --user status sandlan-panel       # stato del pannello
 journalctl --user -u sandlan-panel -f       # log del pannello
-python3 -m unittest discover -s tests       # test (25)
+python3 -m unittest discover -s tests       # test (29)
 ```
 
 ## Uso
@@ -286,9 +290,18 @@ browser ──HTTP/WebSocket──► pannello (aiohttp, porta 8027, servizio sy
   pannello ricava caduti per fazione, armi e le uccisioni dei giocatori umani, riconosciuti dal
   NetID. La password RCON non compare mai nelle pagine.
 - **Le proprietà delle modalità** vengono scritte nella sezione di ogni modalità concreta, per
-  ambito: tutte, cooperative, versus o una singola modalità. Vanno nel `Game.ini` e, se semplici,
-  anche nell'URL del `travel`, così valgono subito. A fine partita, se le impostazioni sono
-  cambiate dall'avvio, è il pannello a scegliere lo scenario successivo con l'URL completo.
+  ambito: tutte, cooperative, versus o una singola modalità, nel `Game.ini` letto all'avvio.
+  L'URL del `travel` ne applica solo poche (`bBots`, `MinimumEnemies`, `MinimumPlayers`…), e
+  `FriendlyBotQuota` impostato via RCON torna al valore iniziale a ogni round. Per questo, quando
+  cambiano le regole, "Salva e applica" riavvia il server (circa 30 s), e lo stesso avviene a fine
+  partita se le regole sono cambiate. Il solo cambio di scenario resta immediato.
+- **Squadra e rientri in cooperativa** (verificato su Balthasar): i compagni bot compaiono solo con
+  `bBots=True`, che in Checkpoint il gioco tiene spento. Con `bBots` attivo il gioco usa la logica
+  "Solo": nemici = `SoloEnemies`, compagni = `FriendlyBotQuota`, rientri secondo `SoloWaves` e
+  `SoloReinforcementTime`. Il pannello accende `bBots`, calcola `FriendlyBotQuota = SoloEnemies − 1`
+  e spegne `bLoseWhenAllPlayersDead`, così la partita continua finché combattono i compagni.
+  "Comincia senza giocatori" vale solo nelle versus: in cooperativa farebbe partire il round con la
+  squadra vuota, persa in partenza.
 - **Sempre insorgenti**: nelle modalità versus il pannello imposta `SwitchTeamsEveryRound=0`.
   L'esito dei round si legge da `LastWinningTeam`.
 - **Il pak del soldato**: il pannello legge `DefaultBotSkillConfig` (e, se richiesto,
@@ -395,6 +408,12 @@ monta solo lui.
 **Posso giocare con amici, non solo contro i bot?** Sì: è un normale server LAN. Le modalità
 cooperative mettono gli umani contro l'IA, quelle versus riempiono le squadre di bot.
 
+**Perché da solo non avevo compagni bot, e dopo la morte aspettavo la fine dell'obiettivo?** In
+Checkpoint il gioco tiene spento `bBots`: senza, non schiera compagni e i rinforzi "Solo" non
+valgono (`SoloWaves` è 1), quindi alla prima morte si resta a guardare o si perde. Il pannello
+accende `bBots`, bilancia la squadra e dà 100 rinforzi con rientro dopo 8 secondi; tutto si regola
+in *Partita › Forze in campo › Rientri in battaglia*.
+
 **Quanti bot posso mettere?** Dipende dalla CPU, perché l'IA usa un core. La Diagnostica mostra il
 tick reale: sopra 50 è fluido, sotto 30 si sente.
 
@@ -413,6 +432,13 @@ dopo i tentativi sbagliati. Esporlo fuori casa richiede almeno un proxy HTTPS.
 
 ## Storico delle versioni
 
+- **1.2.0**:
+  - squadra bilanciata in cooperativa: `bBots` acceso dal pannello (senza, il gioco non schiera
+    compagni), compagni = nemici − 1, rinforzi "Solo" (100) e rientro dopo 8 s, partita non persa
+    alla morte del giocatore; sezione *Rientri in battaglia* anche per le ondate del Push;
+  - "comincia senza giocatori" solo per le versus (in cooperativa svuotava la squadra);
+  - regole cambiate = riavvio rapido (l'URL del `travel` ne applica solo poche);
+  - storico senza doppioni dopo i riavvii del pannello e solo con partite giocate da umani.
 - **1.1.0**:
   - caduti per fazione e armi più letali letti dal log (`LogGameplayEvents`), anche tra soli bot;
   - round registrati una volta sola, da qualunque fonte arrivi l'esito;

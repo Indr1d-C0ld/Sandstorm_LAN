@@ -15,3 +15,6 @@ __pycache__/
 *.pyc
 *.tmp
 .venv/
+
+# materiale per i social (non fa parte del progetto)
+docs/social/

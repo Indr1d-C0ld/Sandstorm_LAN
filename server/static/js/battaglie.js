@@ -7,7 +7,7 @@
   function forces(b) {
     const ov = b.overrides || {};
     const c = ov.coop || {}, v = ov.versus || {};
-    if (c.FriendlyBotQuota || c.SoloEnemies) return `${c.FriendlyBotQuota ?? "?"} compagni contro ${c.SoloEnemies ?? "?"} nemici`;
+    if (c.SoloEnemies) return `${c.SoloEnemies} nemici, squadra bilanciata`;
     if (v.BotQuota) return `${v.BotQuota} per squadra (${2 * v.BotQuota} bot)`;
     return "";
   }

@@ -44,6 +44,23 @@
       viene riempita fino a <i>Bot per squadra</i>, e ne nascono vere battaglie campali. Entrando scegli la squadra degli insorgenti.
       Con "la battaglia comincia anche senza giocatori" i bot combattono anche prima che tu entri.</p>
 
+    <h2>Squadra bilanciata e rientri</h2>
+    <ul>
+      <li><b>Cooperative</b> (Checkpoint, Outpost): i compagni bot compaiono solo con <code>bBots=True</code>, che il gioco tiene
+        spento e il pannello accende da sé. Con <i>Bilanciamento</i> attivo (predefinito) i compagni sono tanti quanti i nemici
+        meno te: da solo contro 30 nemici hai 29 compagni.</li>
+      <li>Con <code>bBots</code> attivo il gioco usa la logica "Solo": i nemici sono <code>SoloEnemies</code>, e i rientri seguono
+        <code>SoloWaves</code> (quante volte puoi rientrare, predefinito 100) e <code>SoloReinforcementTime</code> (dopo quanti
+        secondi, predefinito 8). Con <code>bLoseWhenAllPlayersDead</code> spento la partita non finisce alla tua morte finché
+        combattono i compagni.</li>
+      <li><b>Versus</b> (Push, Frontline…): le squadre si bilanciano da sole (chi entra prende il posto di un bot) e si rientra a
+        ondate a tempo, regolabili nel Push. In Firefight non si rientra: è la regola della modalità.</li>
+      <li>"La battaglia comincia anche senza giocatori" vale solo per le versus: in cooperativa farebbe partire il round con la
+        squadra vuota, persa in partenza.</li>
+      <li>Le regole delle modalità si leggono all'avvio del server: quando cambiano, "Salva e applica" riavvia il server (circa
+        30 secondi). Il solo cambio di scenario è immediato.</li>
+    </ul>
+
     <h2>Quanti bot</h2>
     <p>L'IA gira su un solo core: su Balthasar (i7-4770TE) il server tiene i 60 tick fino a circa <b>90-100 bot</b>, poi rallenta
       (112 bot: 49 tick, 128: 36). Il pannello avvisa sopra 90 e non accetta più di 120 bot stimati; il tick reale è sempre

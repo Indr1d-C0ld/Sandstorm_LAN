@@ -13,8 +13,8 @@ import time
 
 BUILTIN = [
     {"id": "notte-hideout", "name": "Notte a Hideout",
-     "description": "Cellula insorgente nella cittadina, di notte. Una squadra di 10 compagni contro un reparto "
-                    "di sicurezza ben addestrato che rastrella vicolo per vicolo e contrattacca dopo ogni perdita.",
+     "description": "Cellula insorgente nella cittadina, di notte, contro un reparto di sicurezza ben "
+                    "addestrato che rastrella vicolo per vicolo e contrattacca dopo ogni perdita.",
      "scenario": "Scenario_Hideout_Checkpoint_Insurgents", "lighting": "Night", "hardcore": False,
      "mutators": [], "ai_preset": "realistico",
      "overrides": {"coop": {"FriendlyBotQuota": "10", "SoloEnemies": "30", "MinimumEnemies": "24", "MaximumEnemies": "36"}}},
@@ -23,13 +23,13 @@ BUILTIN = [
                     "campi, con veicoli e supporto di fuoco. La battaglia comincia anche prima che tu entri.",
      "scenario": "Scenario_Farmhouse_Push_Insurgents", "lighting": "Day", "hardcore": False,
      "mutators": [], "ai_preset": "realistico",
-     "overrides": {"versus": {"bBots": "True", "BotQuota": "40"}, "*": {"MinimumPlayers": "0"}}},
+     "overrides": {"versus": {"bBots": "True", "BotQuota": "40", "MinimumPlayers": "0"}}},
     {"id": "fronte-crossing", "name": "Il fronte di Crossing",
      "description": "Frontline nella gola: la linea si sposta a ogni obiettivo. 35 per parte, guerriglieri "
                     "male equipaggiati contro un esercito regolare.",
      "scenario": "Scenario_Crossing_Frontline", "lighting": "Day", "hardcore": False,
      "mutators": ["Guerrillas"], "ai_preset": "realistico",
-     "overrides": {"versus": {"bBots": "True", "BotQuota": "35"}, "*": {"MinimumPlayers": "0"}}},
+     "overrides": {"versus": {"bBots": "True", "BotQuota": "35", "MinimumPlayers": "0"}}},
     {"id": "raffineria-notte", "name": "Assalto notturno alla raffineria",
      "description": "Push di notte tra serbatoi e tubazioni: gli insorgenti attaccano un presidio di veterani.",
      "scenario": "Scenario_Refinery_Push_Insurgents", "lighting": "Night", "hardcore": False,
@@ -42,23 +42,23 @@ BUILTIN = [
      "mutators": [], "ai_preset": "realistico",
      "overrides": {"coop": {"FriendlyBotQuota": "8", "SoloEnemies": "28", "MinimumEnemies": "20", "MaximumEnemies": "32"}}},
     {"id": "summit-notte", "name": "Summit al buio",
-     "description": "Villaggio di montagna di notte: pochi compagni, molte posizioni difese, imboscate frequenti.",
+     "description": "Villaggio di montagna di notte: molte posizioni difese, imboscate frequenti, veterani.",
      "scenario": "Scenario_Summit_Checkpoint_Insurgents", "lighting": "Night", "hardcore": False,
      "mutators": [], "ai_preset": "veterani",
      "overrides": {"coop": {"FriendlyBotQuota": "6", "SoloEnemies": "26", "MinimumEnemies": "20", "MaximumEnemies": "30"}}},
     {"id": "grande-offensiva-tell", "name": "Grande offensiva a Tell",
-     "description": "Checkpoint su larga scala sul sito archeologico: 16 compagni, oltre 50 nemici tra "
-                    "difese e contrattacchi. Pensata per il limite di Balthasar.",
+     "description": "Checkpoint su larga scala sul sito archeologico: oltre 40 nemici tra difese e "
+                    "contrattacchi e altrettanti compagni. Pensata per il limite di Balthasar.",
      "scenario": "Scenario_Tell_Checkpoint_Insurgents", "lighting": "Day", "hardcore": False,
      "mutators": [], "ai_preset": "realistico",
-     "overrides": {"coop": {"FriendlyBotQuota": "16", "SoloEnemies": "50", "MinimumEnemies": "40", "MaximumEnemies": "60"},
+     "overrides": {"coop": {"FriendlyBotQuota": "16", "SoloEnemies": "44", "MinimumEnemies": "44", "MaximumEnemies": "54"},
                    "INSCheckpointGameMode": {"FinalCacheBotQuotaMultiplier": "1.3"}}},
     {"id": "firefight-ministry", "name": "Scontro al Ministero",
      "description": "Firefight senza rientri nel complesso ministeriale: 20 per parte, chi cade aspetta che "
                     "la squadra conquisti un obiettivo.",
      "scenario": "Scenario_Ministry_Firefight_A", "lighting": "Day", "hardcore": False,
      "mutators": [], "ai_preset": "realistico",
-     "overrides": {"versus": {"bBots": "True", "BotQuota": "20"}, "*": {"MinimumPlayers": "0"}}},
+     "overrides": {"versus": {"bBots": "True", "BotQuota": "20", "MinimumPlayers": "0"}}},
     {"id": "tideway-fiume", "name": "Lungo il fiume a Tideway",
      "description": "Checkpoint tra palmeti e canali, all'alba della ribellione: equipaggiamenti improvvisati.",
      "scenario": "Scenario_Tideway_Checkpoint_Insurgents", "lighting": "Day", "hardcore": False,
@@ -136,7 +136,8 @@ class Library:
         for scope, props in (b.get("overrides") or {}).items():
             ov.setdefault(scope, {}).update(props)
         # MinimumPlayers=0 vale solo per le battaglie che lo chiedono
-        if "MinimumPlayers" not in (b.get("overrides") or {}).get("*", {}):
-            ov.get("*", {}).pop("MinimumPlayers", None)
+        if "MinimumPlayers" not in (b.get("overrides") or {}).get("versus", {}):
+            ov.get("versus", {}).pop("MinimumPlayers", None)
+        ov.get("*", {}).pop("MinimumPlayers", None)
         s["overrides"] = {k: v for k, v in ov.items() if v}
         return s

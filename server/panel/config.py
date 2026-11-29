@@ -46,6 +46,7 @@ DEFAULTS = {
         "mutators": [],
         "rotation": [],                 # [{scenario, lighting, hardcore}]
         "rotation_enabled": False,
+        "balance_team": True,           # cooperative: compagni bot = nemici - giocatori umani
         "extra_url": "",
         # proprietà delle modalità -> Game.ini, per ambito: "*" (tutte), "coop", "versus" o una
         # classe (es. "INSCheckpointGameMode"); il più specifico vince
@@ -53,9 +54,18 @@ DEFAULTS = {
             "coop": {
                 "FriendlyBotQuota": "8",
                 "SoloEnemies": "24",
+                "bBots": "True",                  # senza bBots il gioco non schiera compagni bot
+                "SoloWaves": "100",               # rinforzi (logica "Solo", attiva con bBots): ~illimitati
+                "SoloReinforcementTime": "8",     # secondi prima di rientrare dopo la morte
+                "bLoseWhenAllPlayersDead": "False",   # la partita continua finché combattono i compagni
                 "MinimumEnemies": "16",
                 "MaximumEnemies": "32",
                 "AIDifficulty": "0.6",
+            },
+            "INSCheckpointGameMode": {
+                "RespawnDelay": "10",             # ondate di rientro più frequenti (gioco: 20 s)
+                "bCounterAttackReinforce": "True",  # si rientra anche durante i contrattacchi
+                "CounterAttackRespawnDelay": "10",
             },
             "versus": {
                 "bBots": "True",

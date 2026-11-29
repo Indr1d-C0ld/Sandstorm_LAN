@@ -59,18 +59,23 @@ def classify(rec: dict) -> dict | None:
 
 
 class LogTail:
-    def __init__(self, path: str, on_line, poll: float = 0.5):
-        self.path, self.on_line, self.poll = path, on_line, poll
+    def __init__(self, path: str, on_line, poll: float = 0.5, on_caught_up=None):
+        self.path, self.on_line, self.poll, self.on_caught_up = path, on_line, poll, on_caught_up
+        self._backlog_until = 0          # byte già scritti all'avvio della lettura: righe "arretrate"
+        self._caught_up = True
         self._task: asyncio.Task | None = None
         self._ino = None
         self._pos = 0
         self._buf = b""
         self.not_before = 0.0          # ignora file più vecchi (log di una sessione passata)
 
-    def start(self, fresh: bool = True):
+    def start(self, fresh: bool = True, since: float | None = None):
         self.stop()
-        self.not_before = time.time() - 5 if fresh else 0.0
+        # server appena avviato: solo un log nato da ora (quello della sessione precedente va ignorato)
+        self.not_before = (since or time.time()) if fresh else 0.0
         self._ino, self._pos, self._buf = None, 0, b""
+        self._backlog_until, self._caught_up = 0, fresh
+        self._resume = not fresh
         self._task = asyncio.create_task(self._run())
 
     def stop(self):
@@ -95,6 +100,8 @@ class LogTail:
             if st.st_mtime < self.not_before:
                 return
             self._ino, self._pos, self._buf = st.st_ino, 0, b""
+            if getattr(self, "_resume", False):        # il log di una partita già in corso
+                self._backlog_until, self._resume = st.st_size, False
         elif st.st_size < self._pos:
             self._pos, self._buf = 0, b""
         if st.st_size == self._pos:
@@ -104,7 +111,13 @@ class LogTail:
             chunk = f.read(min(st.st_size - self._pos, 4 << 20))
             self._pos += len(chunk)
         data = self._buf + chunk
+        offset = self._pos - len(data)               # posizione nel file del primo byte di data
         lines = data.split(b"\n")
         self._buf = lines.pop()
         for raw in lines:
-            self.on_line(raw.decode("utf-8", "replace").rstrip("\r"))
+            offset += len(raw) + 1
+            self.on_line(raw.decode("utf-8", "replace").rstrip("\r"), offset <= self._backlog_until)
+        if not self._caught_up and self._pos >= self._backlog_until:
+            self._caught_up = True
+            if self.on_caught_up:
+                self.on_caught_up()

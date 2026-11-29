@@ -286,13 +286,14 @@ async def _apply(ctl: Controller, mode: str) -> str:
     """Applica la sessione salvata al server acceso: travel (subito, senza riavvio) o riavvio."""
     if not ctl.sup.running or mode == "none":
         return "salvato"
-    if mode == "restart" or ctl.state != "running":
+    # le proprietà delle modalità si leggono da Game.ini all'avvio (l'URL ne applica solo poche):
+    # se cambiano le regole si riavvia, se cambia solo lo scenario basta il travel
+    if mode == "restart" or ctl.state != "running" or ctl.restart_needed():
         await ctl.restart()
-        return "riavviato"
+        return "server riavviato con le regole nuove"
     s = ctl.session
     await ctl.travel({"scenario": s["scenario"], "lighting": s["lighting"], "hardcore": s["hardcore"]})
-    return "applicato con cambio di scenario" + (" (alcune impostazioni IA richiedono un riavvio)"
-                                                  if ctl.restart_needed() else "")
+    return "applicato con cambio di scenario"
 
 
 @routes.post("/api/admin/settings")

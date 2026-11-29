@@ -45,6 +45,27 @@ class TestRcon(unittest.TestCase):
 
 
 class TestLog(unittest.TestCase):
+    def test_tail_backlog(self):
+        """Riavvio del pannello con il server acceso: le righe già scritte sono arretrate."""
+        async def run():
+            with tempfile.TemporaryDirectory() as d:
+                p = os.path.join(d, "Insurgency.log")
+                with open(p, "w") as f:
+                    f.write("vecchia 1\r\nvecchia 2\r\n")
+                got, caught = [], []
+                t = LT.LogTail(p, lambda line, backlog: got.append((line, backlog)), poll=0.05,
+                               on_caught_up=lambda: caught.append(True))
+                t.start(fresh=False)
+                await asyncio.sleep(0.2)
+                with open(p, "a") as f:
+                    f.write("nuova\r\n")
+                await asyncio.sleep(0.2)
+                t.stop()
+                return got, caught
+        got, caught = asyncio.run(run())
+        self.assertEqual(got, [("vecchia 1", True), ("vecchia 2", True), ("nuova", False)])
+        self.assertEqual(caught, [True])
+
     def test_parse_and_classify(self):
         r = LT.parse_line("[2026.11.27-00.35.41:401][411]LogObjectives: Ownership of objective 'OCPushA' changed from 255 to 0")
         self.assertEqual(r["frame"], 411)
@@ -63,7 +84,7 @@ class TestLog(unittest.TestCase):
             with tempfile.TemporaryDirectory() as d:
                 p = os.path.join(d, "Insurgency.log")
                 got = []
-                t = LT.LogTail(p, got.append, poll=0.05)
+                t = LT.LogTail(p, lambda line, backlog: got.append(line), poll=0.05)
                 t.start(fresh=False)
                 with open(p, "w") as f:
                     f.write("uno\r\ndue\r\n")
@@ -169,7 +190,7 @@ class TestController(unittest.TestCase):
 
     def test_bot_limit(self):
         with self.assertRaises(PanelError):
-            self.ctl.validate_session({"overrides": {"coop": {"FriendlyBotQuota": "40", "SoloEnemies": "100"}}})
+            self.ctl.validate_session({"overrides": {"coop": {"SoloEnemies": "100"}}})
         s = self.ctl.validate_session({"scenario": "Scenario_Farmhouse_Push_Insurgents"})
         self.assertEqual(self.ctl.estimate_bots(s), 32)
 
@@ -290,3 +311,43 @@ class TestKills(unittest.TestCase):
         ev = LT.classify(r)
         self.assertEqual(ev["kind"], "kill")
         self.assertEqual(ev["args"][1], "Supervisore[INVALID, team 0]")
+
+
+class TestBalance(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        cfg = Config(os.path.join(self.tmp.name, "config.json"))
+        cfg.data["data_dir"] = os.path.join(self.tmp.name, "data")
+        cfg.data["game"]["root"] = os.path.join(self.tmp.name, "game")
+        self.ctl = Controller(cfg)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_friends_follow_enemies(self):
+        s = self.ctl.validate_session({"overrides": {"coop": {"SoloEnemies": "30", "FriendlyBotQuota": "5",
+                                                              "MinimumEnemies": "20", "MaximumEnemies": "40"}}})
+        cls = "INSCheckpointGameMode"
+        self.assertEqual(self.ctl.class_values(s, cls)["FriendlyBotQuota"], "29")   # SoloEnemies - 1
+        self.assertEqual(self.ctl.class_values(s, cls)["bBots"], "True")
+        self.assertEqual(self.ctl.estimate_bots(s), 59)
+        # con 4 giocatori: nemici tra 20 e 40 (scala su 8), compagni = nemici - 4
+        self.assertEqual(self.ctl.class_values(s, cls, humans=4)["FriendlyBotQuota"], str(round(20 + 20 * 3 / 7) - 4))
+        self.assertIn("bBots=True", self.ctl.build_url(s, with_overrides=True))
+        s2 = self.ctl.validate_session({"balance_team": False, "overrides": s["overrides"]})
+        self.assertEqual(self.ctl.class_values(s2, cls)["FriendlyBotQuota"], "5")
+        self.assertEqual(self.ctl.class_values(s2, cls)["bBots"], "True")     # compagni > 0 -> bBots
+
+    def test_respawn_defaults(self):
+        s = self.ctl.validate_session({})
+        v = self.ctl.class_values(s, "INSCheckpointGameMode")
+        self.assertEqual((v["RespawnDelay"], v["bCounterAttackReinforce"], v["bLoseWhenAllPlayersDead"]),
+                         ("10", "True", "False"))
+        self.assertEqual((v["SoloWaves"], v["SoloReinforcementTime"]), ("100", "8"))
+        self.assertNotIn("RespawnDelay", self.ctl.class_values(s, "INSPushGameMode"))
+
+    def test_min_players_only_versus(self):
+        s = self.ctl.validate_session({"overrides": {"*": {"MinimumPlayers": "0"}}})
+        self.assertNotIn("MinimumPlayers", s["overrides"].get("*", {}))
+        self.assertEqual(self.ctl.class_values(s, "INSPushGameMode")["MinimumPlayers"], "0")
+        self.assertNotIn("MinimumPlayers", self.ctl.class_values(s, "INSCheckpointGameMode"))
